@@ -32,7 +32,7 @@
       </button>
 
       <button onclick="switchDesk('front')" data-nav="front" class="nav-btn px-2.5 py-2 rounded-xl text-left text-xs md:text-sm font-semibold bg-amber-500/15 text-amber-500 shrink-0">Front</button>
-      <button onclick="switchDesk('exam')" data-nav="exam" class="nav-btn px-2.5 py-2 rounded-xl text-left text-xs md:text-sm font-medium shrink-0">🎯 Exam (60)</button>
+      <button onclick="switchDesk('exam')" data-nav="exam" class="nav-btn px-2.5 py-2 rounded-xl text-left text-xs md:text-sm font-medium shrink-0">📝 Exam</button>
       <button onclick="switchDesk('deutsch')" data-nav="deutsch" class="nav-btn px-2.5 py-2 rounded-xl text-left text-xs md:text-sm font-medium shrink-0">Deutsch</button>
       <button onclick="switchDesk('ielts')" data-nav="ielts" class="nav-btn px-2.5 py-2 rounded-xl text-left text-xs md:text-sm font-medium shrink-0">IELTS</button>
       <button onclick="switchDesk('calendar')" data-nav="calendar" class="nav-btn px-2.5 py-2 rounded-xl text-left text-xs md:text-sm font-medium shrink-0">Calendar</button>
@@ -104,18 +104,6 @@
           </div>
         </div>
 
-        <!-- Quick Standardized Exam Banner -->
-        <div class="bg-gradient-to-r from-amber-500/15 via-teal-500/10 to-slate-800/40 border border-amber-500/30 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <div class="text-xs font-bold text-amber-500 uppercase tracking-wider">Simulasi Ujian Terstandarisasi</div>
-            <div class="font-bold text-sm md:text-base">60 Soal Lengkap (15 Listening · 15 Reading · 15 Writing · 15 Speaking)</div>
-          </div>
-          <div class="flex gap-2">
-            <button onclick="switchDesk('exam'); startExam('deutsch60')" class="px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">🇩🇪 Goethe A2</button>
-            <button onclick="switchDesk('exam'); startExam('ielts60')" class="px-3.5 py-2 rounded-xl bg-teal-600 text-white text-xs font-bold">🇬🇧 IELTS Academic</button>
-          </div>
-        </div>
-
         <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5">
           <div class="flex justify-between items-center mb-3">
             <h2 id="missionTitle" class="font-bold">Day 1 Mission</h2>
@@ -136,43 +124,64 @@
         </div>
       </section>
 
-      <!-- EXAM DESK (60 QUESTIONS STANDARDIZED) -->
+      <!-- EXAM SIMULATION DESK (60 SOAL: 15R, 15L, 15W, 15S) -->
       <section id="desk-exam" class="desk hidden space-y-4">
-        <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5 space-y-4">
-          <div class="flex flex-wrap justify-between items-center gap-3">
-            <div>
-              <h2 class="font-bold text-lg">🎯 Standardized Exam Simulator (60 Soal)</h2>
-              <p class="text-xs text-slate-400">15 Listening (Audio 🔊) · 15 Reading · 15 Writing · 15 Speaking</p>
+        <!-- Exam Lobby -->
+        <div id="examLobby" class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5 space-y-4">
+          <div>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-500 font-bold">STANDARDIZED MODULE · 60 SOAL</span>
+            <h2 class="text-xl font-bold mt-2">Simulasi Ujian Lengkap</h2>
+            <p class="text-xs text-slate-400 mt-1">15 Reading · 15 Listening (Audio) · 15 Writing · 15 Speaking · Total 60 Menit</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 space-y-2">
+              <div class="font-bold text-rose-400">🔥 Mode Strict (Real Exam)</div>
+              <p class="text-xs text-slate-400">Timer berjalan terus dan <strong>TIDAK BISA di-pause</strong>. Melatih mental ujian sesungguhnya.</p>
+              <button onclick="startExam('strict')" class="w-full py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">Mulai Mode Strict</button>
             </div>
-            <div class="flex gap-2">
-              <button onclick="startExam('deutsch60')" class="px-3.5 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">Mulai Goethe A2 (60)</button>
-              <button onclick="startExam('ielts60')" class="px-3.5 py-2 rounded-xl bg-teal-600 text-white text-xs font-bold">Mulai IELTS (60)</button>
+            <div class="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-2">
+              <div class="font-bold text-emerald-400">☕ Mode Santuy (Bisa Pause)</div>
+              <p class="text-xs text-slate-400">Timer <strong>bisa di-pause & dilanjutkan</strong> kapan saja saat kamu butuh istirahat.</p>
+              <button onclick="startExam('santuy')" class="w-full py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Mulai Mode Santuy</button>
             </div>
           </div>
-
-          <div id="examActiveBox" class="hidden space-y-4 pt-3 border-t border-slate-200 dark:border-borderdark">
-            <div class="flex flex-wrap justify-between items-center gap-2 text-xs">
-              <span id="examTitleBadge" class="font-bold text-amber-500"></span>
-              <div class="flex items-center gap-2">
-                <span id="examProgressTxt" class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 font-semibold">Terjawab: 0/60</span>
-                <span id="examTimerTxt" class="font-mono px-2.5 py-1 rounded-lg bg-rose-500/15 text-rose-400 font-bold">60:00</span>
-                <button onclick="submitExam()" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-bold">Selesai & Nilai</button>
-              </div>
-            </div>
-
-            <!-- Section Tabs -->
-            <div id="examSectionTabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs font-bold"></div>
-
-            <!-- Questions Container -->
-            <div id="examQuestionsList" class="space-y-3"></div>
-          </div>
-
-          <div id="examResultBox" class="hidden p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 space-y-2"></div>
+          <div id="examHistoryBox" class="pt-2 space-y-1.5 text-xs"></div>
         </div>
 
-        <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5">
-          <h3 class="font-bold text-sm mb-2">Riwayat Skor Simulasi Ujian</h3>
-          <div id="examHistoryList" class="space-y-1.5 text-xs"></div>
+        <!-- Active Exam Runner -->
+        <div id="examRunner" class="hidden bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-200 dark:border-borderdark">
+            <div class="flex items-center gap-2">
+              <span id="examModeBadge" class="text-xs px-2.5 py-1 rounded-full font-bold">STRICT</span>
+              <span id="examClock" class="font-mono text-lg font-bold px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800">60:00</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="examPauseBtn" onclick="toggleExamPause()" class="hidden px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">⏸ Pause</button>
+              <button onclick="submitExam()" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold">Selesai & Nilai</button>
+            </div>
+          </div>
+
+          <!-- Section Tabs -->
+          <div id="examSecTabs" class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 text-xs font-bold"></div>
+
+          <!-- Pause Overlay -->
+          <div id="examPausedOverlay" class="hidden py-12 text-center space-y-3 rounded-2xl bg-slate-100 dark:bg-slate-800/80">
+            <div class="text-3xl">☕</div>
+            <div class="font-bold">Ujian Di-Pause (Mode Santuy)</div>
+            <button onclick="toggleExamPause()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">▶ Lanjutkan Ujian</button>
+          </div>
+
+          <!-- Questions Container -->
+          <div id="examQuestionsWrap" class="space-y-3"></div>
+        </div>
+
+        <!-- Exam Result -->
+        <div id="examResultBox" class="hidden bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5 space-y-4 text-center">
+          <div class="text-xs uppercase tracking-wider text-amber-500 font-bold">Hasil Simulasi Ujian</div>
+          <div id="examFinalScore" class="text-3xl font-extrabold">0 / 60</div>
+          <div id="examBandEst" class="text-sm text-teal-400 font-bold">Estimated Band: 0.0</div>
+          <div id="examBreakdown" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
+          <button onclick="resetExamToLobby()" class="px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">Kembali ke Lobby Ujian</button>
         </div>
       </section>
 
@@ -190,31 +199,13 @@
           <h2 class="font-bold text-lg mb-3">IELTS Syllabus — Tap any lesson</h2>
           <div id="ieltsSyllabusList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-sm"></div>
         </div>
-
         <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5 space-y-3">
           <h2 class="font-bold">Writing Lab</h2>
-          <div class="flex flex-wrap gap-1.5">
-            <button onclick="insertPhrase('Proponents of this view argue that ')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800">+ Proponents argue...</button>
-            <button onclick="insertPhrase('Conversely, it is often contended that ')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800">+ Conversely...</button>
-            <button onclick="insertPhrase('In my view, a balanced approach ')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800">+ In my view...</button>
-          </div>
           <textarea id="essayBox" rows="5" oninput="countWords()" placeholder="Write your IELTS Task 2 response..." class="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-borderdark text-sm"></textarea>
           <div class="flex flex-wrap justify-between items-center gap-2">
             <span id="wordStat" class="text-xs text-slate-400">Words: 0 (Target: 250+)</span>
             <button onclick="copyEssayAI()" class="px-3 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-semibold">Copy for Free AI Grading</button>
           </div>
-        </div>
-
-        <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5 space-y-2">
-          <h2 class="font-bold">Mock Band Calculator</h2>
-          <div class="grid grid-cols-4 gap-2">
-            <input id="mL" type="number" step="0.5" min="0" max="9" placeholder="L" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm" />
-            <input id="mR" type="number" step="0.5" min="0" max="9" placeholder="R" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm" />
-            <input id="mW" type="number" step="0.5" min="0" max="9" placeholder="W" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm" />
-            <input id="mS" type="number" step="0.5" min="0" max="9" placeholder="S" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm" />
-          </div>
-          <button onclick="saveMock()" class="px-3 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-semibold">Save Mock Score</button>
-          <div id="mockHistory" class="text-xs space-y-1 pt-2"></div>
         </div>
       </section>
 
@@ -238,10 +229,10 @@
       <section id="desk-vocab" class="desk hidden space-y-4">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5 text-center space-y-3">
-            <div class="flex justify-between items-center gap-2">
+            <div class="flex justify-between items-center">
               <span id="cardLang" class="text-xs px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-500 font-semibold">Deutsch</span>
               <div class="flex gap-1.5">
-                <button onclick="toggleVocabReverse()" id="vocabRevBtn" class="text-xs px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 font-semibold">⇄ Vocab → Arti</button>
+                <button onclick="toggleVocabDirection()" id="vocabDirBtn" class="text-xs px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 font-semibold">⇄ Word → Arti</button>
                 <button onclick="speakWord()" class="text-xs px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800">🔊</button>
               </div>
             </div>
@@ -258,14 +249,14 @@
           </div>
 
           <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5 space-y-2">
-            <h2 class="font-bold">Add New Flashcard</h2>
+            <h2 class="font-bold">Add New Vocab</h2>
             <select id="newVLang" class="w-full p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm">
               <option value="Deutsch">Deutsch</option>
               <option value="IELTS">IELTS</option>
             </select>
-            <input id="newVWord" placeholder="Word (include der/die/das)" class="w-full p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm" />
-            <input id="newVMean" placeholder="Arti & contoh kalimat" class="w-full p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm" />
-            <button onclick="addCard()" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">Save Card</button>
+            <input id="newVWord" placeholder="Kosakata baru (misal: der Tisch)" class="w-full p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm" />
+            <input id="newVMean" placeholder="Arti dalam Bahasa Indonesia" class="w-full p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm" />
+            <button onclick="addCard()" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">Save Vocab</button>
           </div>
         </div>
         <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5">
@@ -287,743 +278,4 @@
           <textarea id="noteBody" rows="3" placeholder="Write note..." class="w-full p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm"></textarea>
           <button onclick="saveNote()" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">Save Note</button>
         </div>
-        <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5 space-y-3">
-          <div class="flex justify-between items-center">
-            <h2 class="font-bold">Saved Notes</h2>
-            <select id="noteFilter" onchange="renderNotes()" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs">
-              <option value="All">All</option>
-              <option value="Deutsch Grammar">Deutsch Grammar</option>
-              <option value="IELTS Writing">IELTS Writing</option>
-              <option value="Mistakes Log">Mistakes Log</option>
-            </select>
-          </div>
-          <div id="notesContainer" class="space-y-2"></div>
-        </div>
-      </section>
-    </main>
-  </div>
-
-  <!-- PROFILE & AVATAR MODAL -->
-  <div id="profileModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl max-w-md w-full p-5 space-y-4">
-      <div class="flex justify-between items-center">
-        <h2 class="text-lg font-bold">Profile & Study Buddy</h2>
-        <button onclick="closeProfileModal()" class="text-slate-400 hover:text-white text-xl font-bold px-2">×</button>
-      </div>
-      <div>
-        <label class="text-xs text-slate-400 block mb-2">Choose Your Avatar</label>
-        <div id="avatarPicker" class="grid grid-cols-6 gap-2"></div>
-      </div>
-      <div class="space-y-2.5">
-        <div>
-          <label class="text-xs text-slate-400">Your Name</label>
-          <input id="pName" type="text" placeholder="Your Name" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-borderdark text-sm" />
-        </div>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="text-xs text-slate-400">Current Day (1–75)</label>
-            <input id="pDay" type="number" min="1" max="75" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-borderdark text-sm" />
-          </div>
-          <div>
-            <label class="text-xs text-slate-400">IELTS Target Band</label>
-            <input id="pTarget" type="text" placeholder="7.0" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-borderdark text-sm" />
-          </div>
-        </div>
-      </div>
-      <button onclick="saveProfile()" class="w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm">Save Profile</button>
-    </div>
-  </div>
-
-  <!-- INTERACTIVE DAILY QUEST MODAL (NOTEPAD MATERI + FLASHCARDS BOLAK-BALIK + QUIZ) -->
-  <div id="lessonModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 space-y-4">
-      <div class="flex justify-between items-start gap-3">
-        <div>
-          <span id="lBadge" class="text-xs px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-500 font-bold">A1</span>
-          <h2 id="lTitle" class="text-lg font-bold mt-2">Lesson Title</h2>
-          <p id="lSummary" class="text-xs text-slate-400 mt-1"></p>
-        </div>
-        <button onclick="closeLesson()" class="text-slate-400 hover:text-white text-xl font-bold px-2">×</button>
-      </div>
-
-      <!-- Quest Tabs -->
-      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
-        <button onclick="switchLessonTab('notes')" id="ltab-notes" class="py-2 rounded-lg bg-amber-500 text-slate-950">📓 Notepad Materi</button>
-        <button onclick="switchLessonTab('cards')" id="ltab-cards" class="py-2 rounded-lg text-slate-400">🗂️ Flashcards</button>
-        <button onclick="switchLessonTab('quiz')" id="ltab-quiz" class="py-2 rounded-lg text-slate-400">⚡ Quiz & Media</button>
-      </div>
-
-      <!-- TAB 1: NOTEPAD MATERI PANJANG -->
-      <div id="lpanel-notes" class="space-y-3">
-        <div class="rounded-2xl bg-amber-50 dark:bg-slate-900/90 border border-amber-300/40 dark:border-amber-500/30 p-4 space-y-3">
-          <div class="flex justify-between items-center border-b border-amber-500/20 pb-2 text-xs">
-            <span class="font-bold text-amber-600 dark:text-amber-400">📓 Catatan Belajar Hari Ini</span>
-            <span id="lMasteryCount" class="font-bold text-emerald-500">0/0 Paham</span>
-          </div>
-          <div id="lPoints" class="space-y-2.5 text-sm leading-relaxed"></div>
-        </div>
-
-        <div class="pt-1 space-y-1.5">
-          <label class="text-xs font-bold text-amber-500">✍️ Tambahan Catatan Pribadimu (Auto-save)</label>
-          <textarea id="lPersonalNote" rows="3" oninput="savePersonalLessonNote()" placeholder="Tulis contoh kalimat buatanmu sendiri atau hal yang mau diingat..." class="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-borderdark text-xs"></textarea>
-        </div>
-      </div>
-
-      <!-- TAB 2: DAILY QUEST FLASHCARDS (BOLAK-BALIK) -->
-      <div id="lpanel-cards" class="hidden space-y-3 text-center">
-        <div class="flex flex-wrap justify-between items-center gap-2 text-xs">
-          <span id="lqCardCounter" class="text-slate-400 font-semibold">Card 1 / 1</span>
-          <div class="flex flex-wrap gap-1.5">
-            <button onclick="toggleLessonReverse()" id="lqRevBtn" class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 font-semibold">⇄ Vocab → Arti</button>
-            <button onclick="speakLessonCard()" class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 font-semibold">🔊</button>
-            <button onclick="addLessonCardToVocab()" class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-500 font-bold">+ Save</button>
-          </div>
-        </div>
-        <div onclick="flipLessonCard()" class="min-h-[160px] flex flex-col items-center justify-center p-6 rounded-2xl bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900 border border-amber-500/30 cursor-pointer select-none">
-          <div id="lqCardTag" class="text-[10px] uppercase tracking-wider font-bold text-amber-500 mb-2">Kosakata</div>
-          <div id="lqCardText" class="text-base md:text-xl font-bold leading-snug"></div>
-          <div class="text-[11px] text-slate-400 mt-4">(Tap kartu untuk balik 🔄)</div>
-        </div>
-        <div class="flex justify-between items-center">
-          <button onclick="moveLessonCard(-1)" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">← Prev</button>
-          <button onclick="moveLessonCard(1)" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">Next →</button>
-        </div>
-      </div>
-
-      <!-- TAB 3: QUIZ & MEDIA -->
-      <div id="lpanel-quiz" class="hidden space-y-4">
-        <div class="flex flex-wrap gap-2">
-          <a id="lYt" href="#" target="_blank" class="flex-1 text-center px-3 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">▶ Watch on YouTube</a>
-          <a id="lWeb" href="#" target="_blank" class="flex-1 text-center px-3 py-2.5 rounded-xl bg-teal-600 text-white text-xs font-bold">🌐 Open Web Material</a>
-        </div>
-        <div class="space-y-3">
-          <div class="text-xs font-bold uppercase tracking-wider text-amber-500">Quick Lesson Quiz</div>
-          <div id="lQuizBox" class="space-y-3 text-sm"></div>
-        </div>
-      </div>
-
-      <div class="flex justify-between items-center pt-3 border-t border-slate-200 dark:border-borderdark">
-        <button onclick="saveLessonToNotes()" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-semibold">+ Kirim ke Note Desk</button>
-        <button id="lCompleteBtn" onclick="completeLessonMission()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">✓ Complete Quest (+20 XP)</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="toast" class="fixed top-4 right-4 z-50 hidden px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-lg"></div>
-
-  <script src="syllabus.js"></script>
-  <script src="exam.js"></script>
-  <script>
-    const STORE_KEY = 'cmd_center_75_v4';
-    const AVATARS = ['🦊','🦉','🐱','🐼','🐻','🤖','🐸','🦁','🐨','🐧','🦄','🐙'];
-    const starterCards = [
-      { lang:'Deutsch', word:'der Tisch', mean:'Meja (maskulin) — Der Tisch ist groß.' },
-      { lang:'Deutsch', word:'die Sprache', mean:'Bahasa (feminin) — Deutsch ist eine schöne Sprache.' },
-      { lang:'Deutsch', word:'das Buch', mean:'Buku (netral) — Ich lese das Buch.' },
-      { lang:'IELTS', word:'mitigate', mean:'Mengurangi dampak buruk — mitigate climate risks' },
-      { lang:'IELTS', word:'ubiquitous', mean:'Ada di mana-mana — smartphones are ubiquitous' }
-    ];
-
-    function buildCal() {
-      const c = {};
-      for (let d = 1; d <= 75; d++) {
-        c[d] = window.SYLLABUS ? window.SYLLABUS.getDayPlan(d) : [
-          { text:`Deutsch Day ${d}`, done:false, track:'d', desk:'deutsch' },
-          { text:`IELTS Day ${d}`, done:false, track:'i', desk:'ielts' }
-        ];
-      }
-      return c;
-    }
-
-    let db = JSON.parse(localStorage.getItem(STORE_KEY) || 'null') || {
-      dark: true, lowEnergy: false, xp: 0,
-      profile: { name:'Student', day:1, target:'7.0', avatar:'🦊' },
-      cal: buildCal(),
-      vocab: starterCards,
-      notes: [{ cat:'Deutsch Grammar', title:'Golden Rule', body:'Always memorize German nouns with der, die, or das.' }],
-      mocks: [],
-      examHistory: [],
-      lessonNotes: {},
-      lessonMastery: {}
-    };
-    if (!db.examHistory) db.examHistory = [];
-    if (!db.lessonNotes) db.lessonNotes = {};
-    if (!db.lessonMastery) db.lessonMastery = {};
-
-    let selDay = db.profile.day || 1, cIdx = 0, flipped = false, vocabReversed = false;
-    let tempAvatar = db.profile.avatar || '🦊';
-    let activeLesson = null, activeLessonType = 'deutsch', activeMissionRef = null;
-    let lessonCards = [], lqIdx = 0, lqFlipped = false, lqReversed = false;
-
-    // Exam State
-    let curExamKey = null, curExamSec = 0, examAnswers = {}, examSecLeft = 3600, examTimer = null;
-
-    let pomoSec = 1500, pomoRun = null;
-    let audioCtx = null, activeNodes = [], audioPlaying = false;
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg; t.classList.remove('hidden');
-      setTimeout(() => t.classList.add('hidden'), 2200);
-    }
-    function persist() { localStorage.setItem(STORE_KEY, JSON.stringify(db)); }
-
-    // EXAM ENGINE (60 QUESTIONS)
-    function startExam(key) {
-      if (!window.EXAMS || !window.EXAMS[key]) return alert('Pastikan file exam.js sudah ada di repository.');
-      curExamKey = key;
-      curExamSec = 0;
-      examAnswers = {};
-      examSecLeft = 3600;
-      clearInterval(examTimer);
-      document.getElementById('examResultBox').classList.add('hidden');
-      document.getElementById('examActiveBox').classList.remove('hidden');
-      document.getElementById('examTitleBadge').textContent = window.EXAMS[key].title;
-      examTimer = setInterval(() => {
-        examSecLeft--;
-        document.getElementById('examTimerTxt').textContent = fmtTime(Math.max(0, examSecLeft));
-        if (examSecLeft <= 0) submitExam();
-      }, 1000);
-      renderExamUI();
-      showToast('Simulasi 60 soal dimulai! Fokus 🎯');
-    }
-
-    function renderExamUI() {
-      const ex = window.EXAMS[curExamKey];
-      const answeredCount = Object.keys(examAnswers).length;
-      document.getElementById('examProgressTxt').textContent = `Terjawab: ${answeredCount}/60`;
-
-      document.getElementById('examSectionTabs').innerHTML = ex.sections.map((s, si) => `
-        <button onclick="curExamSec=${si}; renderExamUI()" class="p-2 rounded-xl border ${si===curExamSec ? 'bg-amber-500 text-slate-950 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-borderdark'}">${s.name}</button>
-      `).join('');
-
-      const sec = ex.sections[curExamSec];
-      document.getElementById('examQuestionsList').innerHTML = sec.items.map((item, qi) => {
-        const qKey = `${curExamSec}-${qi}`;
-        const chosen = examAnswers[qKey];
-        const num = curExamSec * 15 + qi + 1;
-        return `
-          <div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/70 space-y-2.5">
-            <div class="flex justify-between items-center gap-2">
-              <span class="text-xs font-bold text-amber-500">Soal #${num}</span>
-              ${item.audio ? `<button type="button" onclick="speakExamAudio('${item.audio.replace(/'/g,"\\'")}')" class="px-2.5 py-1 rounded-lg bg-teal-600 text-white text-xs font-bold">🔊 Putar Audio</button>` : ''}
-            </div>
-            ${item.passage ? `<div class="p-3 rounded-lg bg-white dark:bg-slate-900 text-xs italic border-l-4 border-amber-500">${item.passage}</div>` : ''}
-            <div class="text-sm font-semibold">${item.q}</div>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              ${item.opts.map(o => `
-                <button type="button" onclick="pickExamAns('${qKey}','${o.replace(/'/g,"\\'")}')" class="text-left px-3 py-2 rounded-xl text-xs border transition ${chosen===o ? 'bg-amber-500 text-slate-950 font-bold border-amber-500' : 'bg-white dark:bg-cardbg border-slate-300 dark:border-borderdark'}">${o}</button>
-              `).join('')}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function speakExamAudio(txt) {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(txt);
-      u.lang = window.EXAMS[curExamKey].lang;
-      u.rate = 0.95;
-      speechSynthesis.speak(u);
-    }
-
-    function pickExamAns(qKey, val) {
-      examAnswers[qKey] = val;
-      renderExamUI();
-    }
-
-    function submitExam() {
-      clearInterval(examTimer);
-      const ex = window.EXAMS[curExamKey];
-      let totalCorrect = 0;
-      const breakdown = ex.sections.map((sec, si) => {
-        let ok = 0;
-        sec.items.forEach((it, qi) => { if (examAnswers[`${si}-${qi}`] === it.ans) ok++; });
-        totalCorrect += ok;
-        return `${sec.name.split(' ')[0]}: ${ok}/15`;
-      });
-
-      const pct = Math.round((totalCorrect / 60) * 100);
-      let grade = '';
-      if (curExamKey === 'ielts60') {
-        const band = Math.min(9, Math.max(4, Math.round((4 + (totalCorrect / 60) * 5) * 2) / 2));
-        grade = `Estimasi IELTS Band ${band.toFixed(1)}`;
-      } else {
-        grade = pct >= 60 ? `LULUS Goethe A2 (${pct}/100)` : `Belum Lulus (${pct}/100 — butuh ≥60)`;
-      }
-
-      db.examHistory.unshift({ date: new Date().toLocaleDateString(), title: ex.title, score: `${totalCorrect}/60`, grade, detail: breakdown.join(' · ') });
-      db.xp += 50;
-      persist(); renderAll();
-
-      const res = document.getElementById('examResultBox');
-      res.innerHTML = `
-        <div class="font-bold text-emerald-400 text-base">🎉 Hasil Simulasi: ${totalCorrect} / 60 (${pct}%) — ${grade}</div>
-        <div class="text-xs text-slate-300">${breakdown.join(' · ')}</div>
-        <div class="text-xs text-amber-400 font-semibold">+50 XP ditambahkan ke profilmu!</div>
-      `;
-      res.classList.remove('hidden');
-      showToast('Ujian selesai! +50 XP 🎉');
-    }
-
-    function renderExamHistory() {
-      const box = document.getElementById('examHistoryList');
-      if (!db.examHistory.length) {
-        box.innerHTML = '<div class="text-slate-400">Belum ada riwayat ujian. Mulai simulasi 60 soal di atas!</div>';
-        return;
-      }
-      box.innerHTML = db.examHistory.map(h => `
-        <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/70">
-          <div class="font-bold">${h.title} — <span class="text-amber-500">${h.grade}</span> (${h.score})</div>
-          <div class="text-slate-400 mt-0.5">${h.date} · ${h.detail}</div>
-        </div>
-      `).join('');
-    }
-
-    // Focus Audio Engine
-    function stopFocusAudio() {
-      activeNodes.forEach(n => { try { n.stop ? n.stop() : n.disconnect(); } catch(e){} });
-      activeNodes = []; audioPlaying = false;
-      document.getElementById('soundToggleBtn').textContent = 'Play';
-    }
-    function startFocusAudio() {
-      stopFocusAudio();
-      const mode = document.getElementById('soundSelect').value;
-      if (mode === 'none') return;
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!audioCtx) audioCtx = new AC();
-      if (audioCtx.state === 'suspended') audioCtx.resume();
-      const master = audioCtx.createGain();
-      master.gain.value = 0.14; master.connect(audioCtx.destination);
-      activeNodes.push(master);
-      if (mode === 'binaural') {
-        const oscL = audioCtx.createOscillator(), oscR = audioCtx.createOscillator();
-        oscL.frequency.value = 200; oscR.frequency.value = 210;
-        oscL.connect(master); oscR.connect(master);
-        oscL.start(); oscR.start(); activeNodes.push(oscL, oscR);
-      } else {
-        const bufSize = audioCtx.sampleRate * 2;
-        const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
-        const data = buf.getChannelData(0);
-        let last = 0;
-        for (let i = 0; i < bufSize; i++) {
-          const white = Math.random() * 2 - 1;
-          data[i] = (last + 0.03 * white) / 1.03; last = data[i]; data[i] *= 3.2;
-        }
-        const src = audioCtx.createBufferSource(); src.buffer = buf; src.loop = true;
-        const filter = audioCtx.createBiquadFilter(); filter.type = 'lowpass';
-        filter.frequency.value = mode === 'rain' ? 950 : 380;
-        src.connect(filter).connect(master); src.start(); activeNodes.push(src);
-      }
-      audioPlaying = true; document.getElementById('soundToggleBtn').textContent = 'Mute';
-    }
-    function changeSound() { if (audioPlaying || pomoRun) startFocusAudio(); }
-    function toggleAudioManual() {
-      if (audioPlaying) stopFocusAudio();
-      else {
-        if (document.getElementById('soundSelect').value === 'none') document.getElementById('soundSelect').value = 'binaural';
-        startFocusAudio();
-      }
-    }
-
-    // Pomodoro
-    function fmtTime(s) { return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); }
-    function togglePomodoro() {
-      const btn = document.getElementById('pomoMainBtn');
-      if (pomoRun) {
-        clearInterval(pomoRun); pomoRun = null;
-        btn.textContent = '▶ Resume'; btn.className = 'px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-semibold';
-        stopFocusAudio(); return;
-      }
-      if (document.getElementById('soundSelect').value !== 'none') startFocusAudio();
-      btn.textContent = '⏸ Pause'; btn.className = 'px-3 py-1.5 rounded-xl bg-rose-600 text-white font-semibold';
-      pomoRun = setInterval(() => {
-        pomoSec--; document.getElementById('pomoClock').textContent = fmtTime(pomoSec);
-        if (pomoSec <= 0) { restartPomodoro(); db.xp += 30; persist(); renderAll(); showToast('Pomodoro done! +30 XP 🎉'); }
-      }, 1000);
-    }
-    function restartPomodoro() {
-      clearInterval(pomoRun); pomoRun = null; pomoSec = 1500;
-      document.getElementById('pomoClock').textContent = '25:00';
-      const btn = document.getElementById('pomoMainBtn');
-      btn.textContent = '▶ Start'; btn.className = 'px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-semibold';
-      stopFocusAudio();
-    }
-
-    // Profile Modal
-    function openProfileModal() {
-      tempAvatar = db.profile.avatar || '🦊';
-      document.getElementById('pName').value = db.profile.name;
-      document.getElementById('pDay').value = db.profile.day;
-      document.getElementById('pTarget').value = db.profile.target;
-      renderAvatarPicker();
-      document.getElementById('profileModal').classList.remove('hidden');
-    }
-    function closeProfileModal() { document.getElementById('profileModal').classList.add('hidden'); }
-    function renderAvatarPicker() {
-      document.getElementById('avatarPicker').innerHTML = AVATARS.map(a => `
-        <button type="button" onclick="pickAvatar('${a}')" class="text-2xl p-2 rounded-xl bg-slate-100 dark:bg-slate-800 ${a===tempAvatar ? 'ring-2 ring-amber-500 bg-amber-500/20' : ''}">${a}</button>
-      `).join('');
-    }
-    function pickAvatar(a) { tempAvatar = a; renderAvatarPicker(); }
-    function saveProfile() {
-      db.profile.name = document.getElementById('pName').value.trim() || 'Student';
-      db.profile.day = Math.min(75, Math.max(1, parseInt(document.getElementById('pDay').value) || 1));
-      db.profile.target = document.getElementById('pTarget').value.trim() || '7.0';
-      db.profile.avatar = tempAvatar;
-      selDay = db.profile.day;
-      persist(); renderAll(); closeProfileModal(); showToast('Profile saved! ✓');
-    }
-
-    function updateAvatarMood(streak) {
-      const todayTasks = db.cal[db.profile.day] || [];
-      const doneCount = todayTasks.filter(t => t.done).length;
-      const allDone = todayTasks.length > 0 && doneCount === todayTasks.length;
-      let badge = '💢', ring = 'ring-rose-500', moodTxt = 'Mad! Study Day ' + db.profile.day + '!', moodColor = 'text-rose-400';
-      if (allDone) { badge = '🌟'; ring = 'ring-emerald-500'; moodTxt = 'Super proud! Streak ' + streak + 'd'; moodColor = 'text-emerald-400'; }
-      else if (doneCount > 0) { badge = '😊'; ring = 'ring-amber-500'; moodTxt = 'Happy! Keep going!'; moodColor = 'text-amber-400'; }
-      ['deskAvatarEmoji','mobAvatarEmoji'].forEach(id => document.getElementById(id).textContent = db.profile.avatar);
-      ['deskMoodBadge','mobMoodBadge'].forEach(id => document.getElementById(id).textContent = badge);
-      ['deskAvatarWrap','mobAvatarWrap'].forEach(id => {
-        const el = document.getElementById(id);
-        el.classList.remove('ring-rose-500','ring-amber-500','ring-emerald-500'); el.classList.add(ring);
-      });
-      document.getElementById('deskProfileName').textContent = db.profile.name;
-      const dMood = document.getElementById('deskMoodText');
-      dMood.textContent = moodTxt; dMood.className = 'text-[11px] font-semibold truncate ' + moodColor;
-      document.getElementById('headerMoodLine').textContent = `${db.profile.name} · Day ${db.profile.day} · ${moodTxt}`;
-      document.getElementById('streakStatus').textContent = doneCount > 0 ? 'Avatar is happy today!' : 'Avatar is mad — check 1 task!';
-    }
-
-    function switchDesk(id) {
-      document.querySelectorAll('.desk').forEach(d => d.classList.add('hidden'));
-      document.getElementById('desk-' + id).classList.remove('hidden');
-      document.querySelectorAll('.nav-btn').forEach(b => {
-        const active = b.dataset.nav === id;
-        b.className = 'nav-btn px-2.5 py-2 rounded-xl text-left text-xs md:text-sm shrink-0 ' + (active ? 'font-semibold bg-amber-500/15 text-amber-500' : 'font-medium');
-      });
-      const names = { front:'Front Desk', exam:'Exam Simulator (60 Soal)', deutsch:'Deutsch Desk', ielts:'IELTS Desk', calendar:'75-Day Calendar', vocab:'Vocab Desk', notes:'Note Desk' };
-      document.getElementById('deskTitle').textContent = names[id];
-      if (id === 'calendar') renderCal();
-    }
-
-    // DAILY QUEST MODAL
-    function switchLessonTab(tab) {
-      ['notes','cards','quiz'].forEach(t => {
-        document.getElementById('lpanel-' + t).classList.toggle('hidden', t !== tab);
-        document.getElementById('ltab-' + t).className = 'py-2 rounded-lg ' + (t === tab ? 'bg-amber-500 text-slate-950' : 'text-slate-400');
-      });
-    }
-
-    function renderLessonPoints() {
-      if (!activeLesson) return;
-      const mastered = db.lessonMastery[activeLesson.id] || [];
-      document.getElementById('lMasteryCount').textContent = `${mastered.length}/${activeLesson.points.length} Paham`;
-      document.getElementById('lPoints').innerHTML = activeLesson.points.map((p, idx) => {
-        const ok = mastered.includes(idx);
-        return `
-          <button type="button" onclick="togglePointMastery(${idx})" class="w-full text-left p-3 rounded-xl border transition flex items-start gap-2.5 ${ok ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-white/70 dark:bg-slate-800/70 border-amber-500/15 hover:border-amber-500/50'}">
-            <span class="mt-0.5 text-sm">${ok ? '✅' : '📝'}</span>
-            <span class="${ok ? 'text-emerald-600 dark:text-emerald-300' : ''}">${p}</span>
-          </button>
-        `;
-      }).join('');
-    }
-    function togglePointMastery(idx) {
-      const list = db.lessonMastery[activeLesson.id] || [];
-      const pos = list.indexOf(idx);
-      if (pos >= 0) list.splice(pos, 1); else list.push(idx);
-      db.lessonMastery[activeLesson.id] = list;
-      persist(); renderLessonPoints();
-    }
-    function savePersonalLessonNote() {
-      if (!activeLesson) return;
-      db.lessonNotes[activeLesson.id] = document.getElementById('lPersonalNote').value;
-      persist();
-    }
-
-    function toggleLessonReverse() {
-      lqReversed = !lqReversed; lqFlipped = false;
-      document.getElementById('lqRevBtn').textContent = lqReversed ? '⇄ Arti → Vocab' : '⇄ Vocab → Arti';
-      renderLessonCard();
-    }
-    function renderLessonCard() {
-      if (!lessonCards.length) return;
-      lqIdx = (lqIdx + lessonCards.length) % lessonCards.length;
-      const c = lessonCards[lqIdx];
-      const showFront = lqReversed ? lqFlipped : !lqFlipped;
-      document.getElementById('lqCardCounter').textContent = `Card ${lqIdx + 1} / ${lessonCards.length}`;
-      document.getElementById('lqCardTag').textContent = showFront ? 'Kosakata Baru' : 'Arti & Contoh';
-      document.getElementById('lqCardText').textContent = showFront ? c.front : c.back;
-    }
-    function flipLessonCard() { lqFlipped = !lqFlipped; renderLessonCard(); }
-    function moveLessonCard(step) { lqFlipped = false; lqIdx += step; renderLessonCard(); }
-    function speakLessonCard() {
-      if (!lessonCards.length) return;
-      const u = new SpeechSynthesisUtterance(lessonCards[lqIdx].front);
-      u.lang = activeLessonType === 'deutsch' ? 'de-DE' : 'en-GB';
-      speechSynthesis.speak(u);
-    }
-    function addLessonCardToVocab() {
-      if (!lessonCards.length) return;
-      const c = lessonCards[lqIdx];
-      db.vocab.unshift({ lang: activeLessonType === 'deutsch' ? 'Deutsch' : 'IELTS', word: c.front, mean: c.back });
-      persist(); renderVocab(); showToast('Disimpan ke Vocab Desk! 🗂️');
-    }
-
-    function openLesson(type, id, day = null, taskIdx = null) {
-      if (!window.SYLLABUS) return alert('Pastikan syllabus.js ada di repository.');
-      const mod = window.SYLLABUS.getLesson(type, id);
-      activeLesson = mod; activeLessonType = type;
-      activeMissionRef = (day !== null && taskIdx !== null) ? { day, taskIdx } : null;
-
-      document.getElementById('lBadge').textContent = `${type.toUpperCase()} · ${mod.level}`;
-      document.getElementById('lTitle').textContent = mod.title;
-      document.getElementById('lSummary').textContent = mod.summary;
-      document.getElementById('lPersonalNote').value = db.lessonNotes[mod.id] || '';
-      document.getElementById('lYt').href = mod.yt;
-      document.getElementById('lWeb').href = mod.web;
-
-      renderLessonPoints();
-      lessonCards = mod.cards || [{ front: mod.title, back: mod.summary }];
-      lqIdx = 0; lqFlipped = false;
-      renderLessonCard();
-
-      document.getElementById('lQuizBox').innerHTML = mod.quiz.map((q, qi) => `
-        <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/60 space-y-2">
-          <div class="font-semibold text-xs">Q${qi+1}: ${q.q}</div>
-          <div class="flex flex-wrap gap-1.5">
-            ${q.opts.map(o => `<button onclick="checkLessonQ(this, '${o.replace(/'/g,"\\'")}', '${q.ans.replace(/'/g,"\\'")}')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-cardbg border border-slate-300 dark:border-borderdark text-xs">${o}</button>`).join('')}
-          </div>
-          <div class="q-msg text-xs font-semibold"></div>
-        </div>
-      `).join('');
-
-      document.getElementById('lCompleteBtn').classList.toggle('hidden', !activeMissionRef);
-      switchLessonTab('notes');
-      document.getElementById('lessonModal').classList.remove('hidden');
-    }
-
-    function checkLessonQ(btn, chosen, ans) {
-      const msg = btn.parentElement.nextElementSibling;
-      msg.textContent = chosen === ans ? '✓ Correct!' : '✗ Try again.';
-      msg.className = 'q-msg text-xs font-semibold ' + (chosen === ans ? 'text-emerald-400' : 'text-rose-400');
-    }
-    function completeLessonMission() {
-      if (activeMissionRef) {
-        const t = db.cal[activeMissionRef.day][activeMissionRef.taskIdx];
-        if (!t.done) { t.done = true; db.xp += 20; persist(); renderAll(); showToast('Quest complete! +20 XP'); }
-      }
-      closeLesson();
-    }
-    function saveLessonToNotes() {
-      if (!activeLesson) return;
-      const personal = db.lessonNotes[activeLesson.id] ? `\n\nCatatan Pribadi:\n${db.lessonNotes[activeLesson.id]}` : '';
-      db.notes.unshift({ cat: activeLessonType === 'deutsch' ? 'Deutsch Grammar' : 'IELTS Writing', title: activeLesson.title, body: '• ' + activeLesson.points.join('\n• ') + personal });
-      persist(); renderNotes(); showToast('Tersimpan di Note Desk! 📝');
-    }
-    function closeLesson() { document.getElementById('lessonModal').classList.add('hidden'); }
-
-    function toggleTheme() { db.dark = !db.dark; document.documentElement.classList.toggle('dark', db.dark); persist(); }
-    function toggleLowEnergy() { db.lowEnergy = !db.lowEnergy; persist(); renderAll(); }
-    function toggleTask(day, idx) {
-      const t = db.cal[day][idx]; t.done = !t.done;
-      db.xp = Math.max(0, db.xp + (t.done ? 15 : -15));
-      persist(); renderAll();
-    }
-    function launchTask(day, idx) {
-      const t = db.cal[day][idx];
-      if (t.lessonType && t.lessonId) openLesson(t.lessonType, t.lessonId, day, idx);
-      else switchDesk(t.desk || 'vocab');
-    }
-
-    function renderAll() {
-      document.documentElement.classList.toggle('dark', db.dark);
-      document.getElementById('xpBadge').textContent = db.xp + ' XP';
-      document.getElementById('energyBtn').textContent = 'Low-Energy: ' + (db.lowEnergy ? 'ON (15m)' : 'OFF');
-      document.getElementById('modePill').textContent = db.lowEnergy ? 'Low-Energy (15m)' : 'Standard';
-      document.getElementById('targetSpan').textContent = db.profile.target;
-      document.getElementById('missionTitle').textContent = `Day ${db.profile.day} Mission`;
-
-      let streak = 0, dAll = 0, dOk = 0, iAll = 0, iOk = 0;
-      for (let d = 1; d <= 75; d++) {
-        const list = db.cal[d] || [];
-        if (list.some(x => x.done)) streak++;
-        list.forEach(x => {
-          if (x.track === 'd') { dAll++; if (x.done) dOk++; }
-          if (x.track === 'i') { iAll++; if (x.done) iOk++; }
-        });
-      }
-      document.getElementById('streakVal').textContent = streak + (streak === 1 ? ' Day' : ' Days');
-      const dPct = dAll ? Math.round((dOk / dAll) * 100) : 0;
-      const iPct = iAll ? Math.round((iOk / iAll) * 100) : 0;
-      document.getElementById('dPct').textContent = dPct + '%'; document.getElementById('dBar').style.width = dPct + '%';
-      document.getElementById('iPct').textContent = iPct + '%'; document.getElementById('iBar').style.width = iPct + '%';
-      updateAvatarMood(streak);
-
-      const tasks = db.cal[db.profile.day] || [];
-      const shown = db.lowEnergy ? tasks.slice(0, 1) : tasks;
-      document.getElementById('missionList').innerHTML = shown.map((t, i) => `
-        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/70">
-          <label class="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${db.profile.day},${i})" />
-            <span class="${t.done ? 'line-through text-slate-400' : ''}">${t.text}</span>
-          </label>
-          <button onclick="launchTask(${db.profile.day},${i})" class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-500 text-xs font-bold shrink-0">Open Quest →</button>
-        </div>
-      `).join('');
-
-      const hm = document.getElementById('heatmapGrid'); hm.innerHTML = '';
-      for (let d = 1; d <= 75; d++) {
-        const list = db.cal[d] || [], ok = list.filter(x => x.done).length;
-        let bg = 'bg-slate-200 dark:bg-slate-800 text-slate-500';
-        if (ok > 0 && ok === list.length) bg = 'bg-emerald-500 text-slate-950 font-bold';
-        else if (ok > 0) bg = 'bg-amber-500 text-slate-950 font-bold';
-        const cell = document.createElement('button');
-        cell.className = `h-7 rounded text-[10px] ${bg}`; cell.textContent = d;
-        cell.onclick = () => { selDay = d; switchDesk('calendar'); };
-        hm.appendChild(cell);
-      }
-
-      if (window.SYLLABUS) {
-        document.getElementById('deutschSyllabusList').innerHTML = window.SYLLABUS.deutschModules.map(m => `
-          <button onclick="openLesson('deutsch','${m.id}')" class="text-left p-3 rounded-xl bg-slate-100 dark:bg-slate-800/70 hover:ring-2 hover:ring-amber-500">
-            <span class="text-[10px] font-bold text-amber-500">${m.level}</span>
-            <div class="font-semibold">${m.title}</div>
-            <div class="text-xs text-slate-400 mt-0.5">${m.summary}</div>
-          </button>
-        `).join('');
-        document.getElementById('ieltsSyllabusList').innerHTML = window.SYLLABUS.ieltsModules.map(m => `
-          <button onclick="openLesson('ielts','${m.id}')" class="text-left p-3 rounded-xl bg-slate-100 dark:bg-slate-800/70 hover:ring-2 hover:ring-teal-500">
-            <span class="text-[10px] font-bold text-teal-400">${m.level}</span>
-            <div class="font-semibold">${m.title}</div>
-            <div class="text-xs text-slate-400 mt-0.5">${m.summary}</div>
-          </button>
-        `).join('');
-      }
-      renderMocks(); renderVocab(); renderNotes(); renderCal(); renderExamHistory();
-    }
-
-    function insertPhrase(txt) { const box = document.getElementById('essayBox'); box.value += (box.value && !box.value.endsWith(' ') ? ' ' : '') + txt; countWords(); }
-    function countWords() { const t = document.getElementById('essayBox').value.trim(); document.getElementById('wordStat').textContent = `Words: ${t ? t.split(/\s+/).length : 0} (Target: 250+)`; }
-    function copyEssayAI() { navigator.clipboard.writeText(`Please grade my IELTS Task 2 essay using official Band descriptors and give 3 concrete improvements:\n\n${document.getElementById('essayBox').value.trim()}`); showToast('Copied for AI Grading!'); }
-
-    function saveMock() {
-      const vals = ['mL','mR','mW','mS'].map(id => parseFloat(document.getElementById(id).value));
-      if (vals.some(isNaN)) return alert('Enter all 4 scores.');
-      const band = Math.round((vals.reduce((a,b)=>a+b,0)/4)*2)/2;
-      db.mocks.unshift({ date: new Date().toLocaleDateString(), vals, band });
-      persist(); renderMocks(); showToast('Mock saved!');
-    }
-    function renderMocks() {
-      document.getElementById('mockHistory').innerHTML = db.mocks.map(m =>
-        `<div class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800">Band <strong>${m.band.toFixed(1)}</strong> (${m.date} · L:${m.vals[0]} R:${m.vals[1]} W:${m.vals[2]} S:${m.vals[3]})</div>`
-      ).join('');
-    }
-
-    function renderCal() {
-      const grid = document.getElementById('calButtons'); grid.innerHTML = '';
-      for (let d = 1; d <= 75; d++) {
-        const list = db.cal[d] || [], ok = list.filter(x => x.done).length;
-        let cls = 'bg-slate-100 dark:bg-slate-800';
-        if (ok > 0 && ok === list.length) cls = 'bg-emerald-500/20 text-emerald-400 border-emerald-500';
-        else if (ok > 0) cls = 'bg-amber-500/20 text-amber-400 border-amber-500';
-        const b = document.createElement('button');
-        b.className = `p-2 rounded-xl border border-slate-300 dark:border-borderdark text-xs font-bold ${cls} ${d===selDay ? 'ring-2 ring-amber-500' : ''}`;
-        b.textContent = 'D' + d; b.onclick = () => { selDay = d; renderCal(); };
-        grid.appendChild(b);
-      }
-      document.getElementById('calDayHeading').textContent = `Day ${selDay} Tasks`;
-      document.getElementById('calDayTasks').innerHTML = (db.cal[selDay]||[]).map((t, i) => `
-        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/60">
-          <label class="flex items-center gap-2 cursor-pointer">
-            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${selDay},${i})" />
-            <span class="${t.done ? 'line-through text-slate-400' : ''}">${t.text}</span>
-          </label>
-          <button onclick="launchTask(${selDay},${i})" class="text-xs text-amber-500 font-bold shrink-0">Open →</button>
-        </div>
-      `).join('');
-    }
-    function addCalTask() {
-      const inp = document.getElementById('customTaskIn'); if (!inp.value.trim()) return;
-      db.cal[selDay].push({ text: inp.value.trim(), done:false, track:'d', desk:'notes' });
-      inp.value = ''; persist(); renderAll();
-    }
-
-    function toggleVocabReverse() {
-      vocabReversed = !vocabReversed; flipped = false;
-      document.getElementById('vocabRevBtn').textContent = vocabReversed ? '⇄ Arti → Vocab' : '⇄ Vocab → Arti';
-      renderVocab();
-    }
-    function renderVocab() {
-      if (!db.vocab.length) return;
-      cIdx = (cIdx + db.vocab.length) % db.vocab.length;
-      const c = db.vocab[cIdx];
-      document.getElementById('cardLang').textContent = c.lang;
-      document.getElementById('cardFront').textContent = vocabReversed ? c.mean : c.word;
-      document.getElementById('cardBack').textContent = vocabReversed ? c.word : c.mean;
-      document.getElementById('cardBack').classList.toggle('hidden', !flipped);
-      document.getElementById('cardCounter').textContent = `${cIdx+1} / ${db.vocab.length}`;
-      document.getElementById('vocabDeckList').innerHTML = db.vocab.map((v, i) => `
-        <div class="flex justify-between items-center p-2 rounded-xl bg-slate-100 dark:bg-slate-800/60">
-          <div><span class="text-xs font-bold text-amber-500">[${v.lang}]</span> <strong>${v.word}</strong> — <span class="text-slate-400 text-xs">${v.mean}</span></div>
-          <button onclick="delCard(${i})" class="text-xs text-rose-400 px-2">×</button>
-        </div>
-      `).join('');
-    }
-    function flipCard() { flipped = !flipped; renderVocab(); }
-    function moveCard(step) { flipped = false; cIdx += step; renderVocab(); }
-    function speakWord() {
-      const c = db.vocab[cIdx];
-      const u = new SpeechSynthesisUtterance(c.word);
-      u.lang = c.lang === 'Deutsch' ? 'de-DE' : 'en-GB';
-      speechSynthesis.speak(u);
-    }
-    function addCard() {
-      const lang = document.getElementById('newVLang').value;
-      const word = document.getElementById('newVWord').value.trim();
-      const mean = document.getElementById('newVMean').value.trim();
-      if (!word || !mean) return;
-      db.vocab.unshift({ lang, word, mean });
-      document.getElementById('newVWord').value = ''; document.getElementById('newVMean').value = '';
-      cIdx = 0; flipped = false; persist(); renderVocab(); showToast('Card added!');
-    }
-    function delCard(i) { db.vocab.splice(i, 1); persist(); renderVocab(); }
-
-    function saveNote() {
-      const cat = document.getElementById('noteCat').value;
-      const title = document.getElementById('noteTitle').value.trim();
-      const body = document.getElementById('noteBody').value.trim();
-      if (!title || !body) return;
-      db.notes.unshift({ cat, title, body });
-      document.getElementById('noteTitle').value = ''; document.getElementById('noteBody').value = '';
-      persist(); renderNotes(); showToast('Note saved!');
-    }
-    function renderNotes() {
-      const f = document.getElementById('noteFilter').value;
-      const list = db.notes.filter(n => f === 'All' || n.cat === f);
-      document.getElementById('notesContainer').innerHTML = list.map(n => `
-        <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/70">
-          <div class="flex justify-between text-xs mb-1"><strong>${n.title}</strong><span class="text-amber-500">${n.cat}</span></div>
-          <p class="text-xs text-slate-300 whitespace-pre-wrap">${n.body}</p>
-        </div>
-      `).join('');
-    }
-
-    function exportData() {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type:'application/json' }));
-      a.download = 'study-hub-backup.json'; a.click();
-    }
-    function importData(e) {
-      const f = e.target.files[0]; if (!f) return;
-      const r = new FileReader();
-      r.onload = ev => { try { db = JSON.parse(ev.target.result); persist(); renderAll(); showToast('Backup restored!'); } catch { alert('Invalid JSON'); } };
-      r.readAsText(f);
-    }
-
-    renderAll();
-  </script>
-</body>
-</html>
+        <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p
