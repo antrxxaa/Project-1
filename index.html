@@ -3,308 +3,623 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Project 101</title>
+  <title>Deutsch + IELTS Command Center</title>
   <link rel="manifest" href="manifest.json" />
   <meta name="theme-color" content="#0E1320" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
       darkMode: 'class',
       theme: {
         extend: {
-          fontFamily: {
-            sans: ['Inter', 'system-ui', 'sans-serif'],
-            display: ['Space Grotesk', 'system-ui', 'sans-serif'],
-          },
           colors: {
-            slatebg: '#0B101B',
-            cardbg: '#131B2E',
-            cardhover: '#19233B',
-            borderdark: '#23304A',
-            amberacc: '#F59E0B',
-            deutsch: '#EAB308',
-            ielts: '#14B8A6',
-            emeraldacc: '#10B981',
+            bgdark: '#0E1320',
+            cardbg: '#161D2C',
+            borderdark: '#2A3348'
           }
         }
       }
     };
   </script>
-  <style>
-    :root {
-      color-scheme: dark;
-    }
-    html:not(.dark) {
-      color-scheme: light;
-    }
-    body {
-      font-family: 'Inter', system-ui, sans-serif;
-      overflow-x: hidden;
-    }
-    h1, h2, h3, h4, .font-display {
-      font-family: 'Space Grotesk', system-ui, sans-serif;
-    }
-    /* Smooth custom scrollbars */
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: transparent; }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.25); border-radius: 999px; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.45); }
-
-    /* 3D Flashcard Flip */
-    .perspective-1000 { perspective: 1000px; }
-    .transform-style-3d { transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1); }
-    .backface-hidden { backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-    .rotate-y-180 { transform: rotateY(180deg); }
-
-    /* SVG Ring transition */
-    .ring-circle {
-      transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-      transform: rotate(-90deg);
-      transform-origin: 50% 50%;
-    }
-
-    /* Desk Fade-in */
-    .desk-panel { display: none; animation: fadeIn 0.25s ease-out; }
-    .desk-panel.active { display: block; }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Confetti Canvas */
-    #confettiCanvas {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 100;
-    }
-  </style>
 </head>
-<body class="bg-slate-50 text-slate-900 dark:bg-slatebg dark:text-slate-100 antialiased selection:bg-amber-500/30">
-
-  <!-- Confetti Layer -->
-  <canvas id="confettiCanvas"></canvas>
-
-  <!-- Toast Container -->
-  <div id="toastContainer" class="fixed top-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
-
-  <!-- App Shell -->
-  <div class="min-h-screen flex flex-col lg:flex-row">
-
-    <!-- Desktop / Landscape Tablet Sidebar -->
-    <aside class="hidden lg:flex lg:flex-col lg:w-64 lg:fixed lg:inset-y-0 bg-white/90 dark:bg-cardbg/95 backdrop-blur border-r border-slate-200 dark:border-borderdark z-30">
-      <div class="p-5 border-b border-slate-200 dark:border-borderdark flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-500 to-teal-500 flex items-center justify-center text-slate-950 font-display font-bold text-lg shadow-lg shadow-amber-500/20">
-          75
-        </div>
-        <div>
-          <div class="font-display font-bold text-base leading-tight">Command Center</div>
-          <div class="text-xs text-slate-500 dark:text-slate-400">Deutsch A2 + IELTS 7.0</div>
-        </div>
-      </div>
-
-      <!-- Mini Level Widget -->
-      <div class="px-4 py-3 mx-3 mt-3 rounded-xl bg-slate-100 dark:bg-slatebg/70 border border-slate-200 dark:border-borderdark">
-        <div class="flex items-center justify-between text-xs font-semibold mb-1">
-          <span id="sideLevelTitle" class="text-amber-600 dark:text-amber-400">Lv.1 Anfänger</span>
-          <span id="sideXpText" class="text-slate-500 dark:text-slate-400 font-display">0 XP</span>
-        </div>
-        <div class="w-full h-1.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
-          <div id="sideXpBar" class="h-full bg-gradient-to-r from-amber-500 to-yellow-400 rounded-full transition-all duration-500" style="width: 0%"></div>
-        </div>
-      </div>
-
-      <nav class="flex-1 px-3 py-4 space-y-1 overflow-y-auto" id="desktopNav"></nav>
-
-      <div class="p-4 border-t border-slate-200 dark:border-borderdark space-y-2">
-        <div class="flex gap-2">
-          <button onclick="exportBackup()" class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slatebg dark:hover:bg-cardhover border border-slate-200 dark:border-borderdark transition">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-            Backup
-          </button>
-          <button onclick="document.getElementById('importFile').click()" class="flex-1 flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-semibold rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slatebg dark:hover:bg-cardhover border border-slate-200 dark:border-borderdark transition">
-            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-            Restore
-          </button>
-        </div>
-        <input type="file" id="importFile" accept=".json" class="hidden" onchange="importBackup(event)" />
-      </div>
+<body class="bg-slate-100 text-slate-900 dark:bg-bgdark dark:text-slate-100 min-h-screen font-sans pb-20 md:pb-6">
+  <div class="max-w-6xl mx-auto md:grid md:grid-cols-[220px_1fr] gap-5 p-4">
+    <!-- Sidebar / Bottom Nav -->
+    <aside class="fixed bottom-0 left-0 right-0 z-30 bg-white dark:bg-cardbg border-t md:border-t-0 md:border border-slate-200 dark:border-borderdark md:static md:rounded-2xl p-2 md:p-4 flex md:flex-col justify-around md:justify-start gap-1">
+      <div class="hidden md:block font-bold text-lg px-3 py-2 border-b border-slate-200 dark:border-borderdark mb-2">75-Day Hub</div>
+      <button onclick="switchDesk('front')" data-nav="front" class="nav-btn px-3 py-2 rounded-xl text-left text-xs md:text-sm font-semibold bg-amber-500/15 text-amber-500">Front</button>
+      <button onclick="switchDesk('deutsch')" data-nav="deutsch" class="nav-btn px-3 py-2 rounded-xl text-left text-xs md:text-sm font-medium">Deutsch</button>
+      <button onclick="switchDesk('ielts')" data-nav="ielts" class="nav-btn px-3 py-2 rounded-xl text-left text-xs md:text-sm font-medium">IELTS</button>
+      <button onclick="switchDesk('calendar')" data-nav="calendar" class="nav-btn px-3 py-2 rounded-xl text-left text-xs md:text-sm font-medium">Calendar</button>
+      <button onclick="switchDesk('vocab')" data-nav="vocab" class="nav-btn px-3 py-2 rounded-xl text-left text-xs md:text-sm font-medium">Vocab</button>
+      <button onclick="switchDesk('notes')" data-nav="notes" class="nav-btn px-3 py-2 rounded-xl text-left text-xs md:text-sm font-medium">Notes</button>
     </aside>
 
-    <!-- Main Content Column -->
-    <div class="flex-1 lg:pl-64 flex flex-col min-h-screen pb-20 lg:pb-6">
-
-      <!-- Global Top Bar with Integrated Pomodoro Timer -->
-      <header class="sticky top-0 z-20 bg-white/85 dark:bg-slatebg/85 backdrop-blur-md border-b border-slate-200 dark:border-borderdark px-4 sm:px-6 py-3">
-        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <div class="lg:hidden w-8 h-8 rounded-lg bg-gradient-to-br from-amber-500 to-teal-500 flex items-center justify-center text-slate-950 font-display font-bold text-sm">75</div>
-            <div>
-              <h1 id="headerTitle" class="text-lg sm:text-xl font-bold tracking-tight">Front Desk</h1>
-              <p id="headerSub" class="text-xs text-slate-500 dark:text-slate-400">Day 1 of 75 · Holiday Sprint</p>
-            </div>
-          </div>
-
-          <!-- Global Pomodoro Focus Timer -->
-          <div class="flex items-center gap-2 flex-wrap">
-            <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-cardbg border border-slate-200 dark:border-borderdark">
-              <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse" id="pomoDot"></span>
-              <span id="pomoDisplay" class="font-display font-bold text-sm tabular-nums w-12 text-center">25:00</span>
-              <button onclick="togglePomo()" id="pomoToggleBtn" class="px-2 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition">Start</button>
-              <button onclick="cyclePomoMode()" id="pomoModeBtn" title="Switch Focus / Break / 15m Sprint" class="px-2 py-1 rounded-lg bg-slate-200 dark:bg-slatebg hover:bg-slate-300 dark:hover:bg-cardhover text-xs font-medium transition">25m</button>
-              <button onclick="resetPomo()" title="Reset Timer" class="p-1 text-slate-500 hover:text-slate-800 dark:hover:text-white transition">
-                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-              </button>
-            </div>
-
-            <!-- Low-Energy Mode Toggle -->
-            <button onclick="toggleLowEnergy()" id="lowEnergyBtn" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition">
-              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-              <span id="lowEnergyLabel">Low-Energy</span>
-            </button>
-
-            <!-- Theme Toggle -->
-            <button onclick="toggleTheme()" title="Toggle Dark/Light Mode" class="p-2 rounded-xl bg-slate-100 dark:bg-cardbg border border-slate-200 dark:border-borderdark hover:bg-slate-200 dark:hover:bg-cardhover transition">
-              <svg id="themeIconSun" class="w-4 h-4 hidden dark:block text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-              <svg id="themeIconMoon" class="w-4 h-4 block dark:hidden text-slate-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-            </button>
-          </div>
+    <!-- Main Workspace -->
+    <main class="space-y-4">
+      <!-- Top Bar -->
+      <header class="flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-4">
+        <div>
+          <h1 id="deskTitle" class="text-xl font-bold">Front Desk</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400">0 → A2 Deutsch + B1 → IELTS 75-Day Mission Control</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span id="xpBadge" class="px-3 py-1.5 rounded-full bg-amber-500/15 text-amber-500 font-bold">0 XP</span>
+          <button onclick="togglePomodoro()" id="pomoBtn" class="px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-semibold">▶ 25:00 Focus</button>
+          <button onclick="toggleLowEnergy()" id="energyBtn" class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-borderdark font-semibold">Low-Energy: OFF</button>
+          <button onclick="toggleTheme()" class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-borderdark font-semibold">Theme</button>
+          <button onclick="exportData()" class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-borderdark font-semibold">Backup</button>
+          <button onclick="document.getElementById('restoreIn').click()" class="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-borderdark font-semibold">Restore</button>
+          <input type="file" id="restoreIn" accept=".json" class="hidden" onchange="importData(event)" />
         </div>
       </header>
 
-      <!-- Main Workspace -->
-      <main class="flex-1 px-4 sm:px-6 py-5 max-w-6xl w-full mx-auto">
+      <!-- FRONT DESK -->
+      <section id="desk-front" class="desk space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-4">
+            <div class="text-xs text-slate-400">Daily Streak</div>
+            <div id="streakVal" class="text-2xl font-bold mt-1">0 Days</div>
+            <div class="text-xs text-slate-400 mt-1">Active days logged</div>
+          </div>
+          <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-4">
+            <div class="text-xs text-slate-400">Deutsch (0 → A2)</div>
+            <div id="dPct" class="text-2xl font-bold text-amber-500 mt-1">0%</div>
+            <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full mt-2 overflow-hidden"><div id="dBar" class="h-full bg-amber-500" style="width:0%"></div></div>
+          </div>
+          <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-4">
+            <div class="text-xs text-slate-400">IELTS (B1 → Target)</div>
+            <div id="iPct" class="text-2xl font-bold text-teal-400 mt-1">0%</div>
+            <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full mt-2 overflow-hidden"><div id="iBar" class="h-full bg-teal-400" style="width:0%"></div></div>
+          </div>
+        </div>
 
-        <!-- ==================== 1. FRONT DESK ==================== -->
-        <section id="desk-front" class="desk-panel active space-y-5">
-
-          <!-- Bento Top Row: Animated Progress Rings + Streak/XP -->
-          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-            <!-- Streak & Focus Card -->
-            <div class="p-5 rounded-2xl bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark shadow-sm hover:border-amber-500/40 transition flex flex-col justify-between">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Daily Streak</span>
-                <span class="px-2 py-0.5 rounded-full text-xs font-bold bg-amber-500/15 text-amber-600 dark:text-amber-400" id="frontLevelBadge">Lv.1</span>
-              </div>
-              <div class="my-3 flex items-baseline gap-2">
-                <span id="streakNum" class="text-4xl font-display font-bold text-amber-500">0</span>
-                <span class="text-sm text-slate-500 dark:text-slate-400">days active</span>
-              </div>
-              <div class="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400 pt-2 border-t border-slate-100 dark:border-borderdark">
-                <span>Focus logged: <strong id="focusMinsTotal" class="text-slate-800 dark:text-slate-200">0m</strong></span>
-                <span id="frontXpTotal" class="font-display font-semibold text-amber-500">0 XP</span>
-              </div>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5">
+            <div class="flex justify-between items-center mb-3">
+              <h2 id="missionTitle" class="font-bold">Day 1 Mission</h2>
+              <span id="modePill" class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 font-semibold">Standard</span>
             </div>
+            <div id="missionList" class="space-y-2 text-sm"></div>
+          </div>
 
-            <!-- Deutsch Ring -->
-            <div class="p-5 rounded-2xl bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark shadow-sm hover:border-yellow-500/40 transition flex items-center gap-4 cursor-pointer" onclick="switchDesk('deutsch')">
-              <div class="relative w-20 h-20 flex-none">
-                <svg class="w-20 h-20" viewBox="0 0 80 80">
-                  <circle cx="40" cy="40" r="34" fill="none" stroke="currentColor" stroke-width="7" class="text-slate-200 dark:text-slate-800" />
-                  <circle id="ringDeutsch" cx="40" cy="40" r="34" fill="none" stroke="#EAB308" stroke-width="7" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" class="ring-circle" />
-                </svg>
-                <div id="pctDeutsch" class="absolute inset-0 flex items-center justify-center font-display font-bold text-base">0%</div>
+          <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5 space-y-3">
+            <h2 class="font-bold">Learner Profile</h2>
+            <div>
+              <label class="text-xs text-slate-400">Name</label>
+              <input id="pName" onchange="saveProfile()" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-borderdark text-sm" />
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="text-xs text-slate-400">Holiday Day (1–75)</label>
+                <input id="pDay" type="number" min="1" max="75" onchange="saveProfile()" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-borderdark text-sm" />
               </div>
               <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-yellow-600 dark:text-yellow-400">Deutsch</span>
-                <h3 class="text-lg font-bold leading-tight">0 → A2 Track</h3>
-                <p id="deutschRingSub" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">0 / 10 milestones</p>
-              </div>
-            </div>
-
-            <!-- IELTS Ring -->
-            <div class="p-5 rounded-2xl bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark shadow-sm hover:border-teal-500/40 transition flex items-center gap-4 cursor-pointer" onclick="switchDesk('ielts')">
-              <div class="relative w-20 h-20 flex-none">
-                <svg class="w-20 h-20" viewBox="0 0 80 80">
-                  <circle cx="40" cy="40" r="34" fill="none" stroke="currentColor" stroke-width="7" class="text-slate-200 dark:text-slate-800" />
-                  <circle id="ringIelts" cx="40" cy="40" r="34" fill="none" stroke="#14B8A6" stroke-width="7" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" class="ring-circle" />
-                </svg>
-                <div id="pctIelts" class="absolute inset-0 flex items-center justify-center font-display font-bold text-base">0%</div>
-              </div>
-              <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-teal-600 dark:text-teal-400">IELTS</span>
-                <h3 class="text-lg font-bold leading-tight">B1 → Band <span id="targetBandLabel">7.0</span></h3>
-                <p id="ieltsRingSub" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">0 / 75 daily drills</p>
-              </div>
-            </div>
-
-            <!-- Overall 75-Day Ring -->
-            <div class="p-5 rounded-2xl bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark shadow-sm hover:border-emerald-500/40 transition flex items-center gap-4 cursor-pointer" onclick="switchDesk('calendar')">
-              <div class="relative w-20 h-20 flex-none">
-                <svg class="w-20 h-20" viewBox="0 0 80 80">
-                  <circle cx="40" cy="40" r="34" fill="none" stroke="currentColor" stroke-width="7" class="text-slate-200 dark:text-slate-800" />
-                  <circle id="ringOverall" cx="40" cy="40" r="34" fill="none" stroke="#10B981" stroke-width="7" stroke-linecap="round" stroke-dasharray="213.6" stroke-dashoffset="213.6" class="ring-circle" />
-                </svg>
-                <div id="pctOverall" class="absolute inset-0 flex items-center justify-center font-display font-bold text-base">0%</div>
-              </div>
-              <div>
-                <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">75-Day Sprint</span>
-                <h3 class="text-lg font-bold leading-tight">Overall Done</h3>
-                <p id="overallRingSub" class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Day 1 of 75</p>
+                <label class="text-xs text-slate-400">IELTS Target</label>
+                <input id="pTarget" onchange="saveProfile()" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-borderdark text-sm" />
               </div>
             </div>
           </div>
+        </div>
 
-          <!-- Bento Middle Row: Today's Mission + Profile Setup -->
-          <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
-            <!-- Today's Mission (2 cols) -->
-            <div class="lg:col-span-2 p-5 rounded-2xl bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark shadow-sm">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <div>
-                  <h2 id="missionTitle" class="text-lg font-bold">Day 1 Mission</h2>
-                  <p id="missionUnitLabel" class="text-xs text-slate-500 dark:text-slate-400">Auto-generated Deutsch + IELTS targets</p>
-                </div>
-                <span id="missionModePill" class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">Standard Mode</span>
-              </div>
-              <div id="todayMissionList" class="space-y-2.5"></div>
+        <!-- 75-Day Consistency Heatmap -->
+        <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5">
+          <div class="flex justify-between items-center mb-3">
+            <div>
+              <h2 class="font-bold">75-Day Consistency Heatmap</h2>
+              <p class="text-xs text-slate-400">Tap any day square to inspect or check off tasks</p>
             </div>
+            <div class="flex gap-3 text-xs text-slate-400">
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-emerald-500 inline-block"></span>Done</span>
+              <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-amber-500 inline-block"></span>Partial</span>
+            </div>
+          </div>
+          <div id="heatmapGrid" class="grid grid-cols-10 sm:grid-cols-15 gap-1.5"></div>
+        </div>
+      </section>
 
-            <!-- Profile & Sprint Config -->
-            <div class="p-5 rounded-2xl bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark shadow-sm flex flex-col justify-between">
-              <div>
-                <h2 class="text-lg font-bold mb-3">Pilot Profile</h2>
-                <div class="space-y-3">
-                  <div>
-                    <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Your Name</label>
-                    <input type="text" id="profName" onchange="saveProfile()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slatebg border border-slate-200 dark:border-borderdark text-sm focus:outline-none focus:border-amber-500" />
-                  </div>
-                  <div>
-                    <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Holiday Start Date (Auto-calculates Day 1–75)</label>
-                    <input type="date" id="profStartDate" onchange="saveProfile()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slatebg border border-slate-200 dark:border-borderdark text-sm focus:outline-none focus:border-amber-500" />
-                  </div>
-                  <div class="grid grid-cols-2 gap-2.5">
-                    <div>
-                      <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">IELTS Target</label>
-                      <input type="text" id="profTarget" onchange="saveProfile()" placeholder="7.0" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slatebg border border-slate-200 dark:border-borderdark text-sm focus:outline-none focus:border-amber-500" />
-                    </div>
-                    <div>
-                      <label class="block text-xs font-medium text-slate-500 dark:text-slate-400 mb-1">Daily Goal (hrs)</label>
-                      <input type="number" step="0.5" min="0.5" max="10" id="profHours" onchange="saveProfile()" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slatebg border border-slate-200 dark:border-borderdark text-sm focus:outline-none focus:border-amber-500" />
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="mt-4 pt-3 border-t border-slate-100 dark:border-borderdark flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-                <span>100% Free · LocalStorage</span>
-                <button onclick="switchDesk('calendar')" class="text-amber-500 font-semibold hover:underline">Open 75-Day Map →</button>
-              </div>
+      <!-- DEUTSCH DESK -->
+      <section id="desk-deutsch" class="desk hidden space-y-4">
+        <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5">
+          <span class="text-xs px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-500 font-semibold">0 → A2 Syllabus</span>
+          <h2 class="font-bold text-lg mt-2 mb-3">A1 → A2 Checkpoints</h2>
+          <div id="milestoneList" class="space-y-2 text-sm"></div>
+        </div>
+        <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5 space-y-3">
+          <h2 class="font-bold">Quick Grammar Quiz</h2>
+          <p id="qText" class="text-sm"></p>
+          <div id="qBtns" class="flex flex-wrap gap-2"></div>
+          <p id="qFeedback" class="text-xs text-amber-400"></p>
+          <div class="flex gap-2">
+            <button onclick="nextQuiz()" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-semibold">Next Question</button>
+            <button onclick="logQuizMistake()" class="px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-400 text-xs font-semibold">+ Save to Mistakes Log</button>
+          </div>
+        </div>
+        <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5 text-sm space-y-2">
+          <h2 class="font-bold">100% Free German Sources</h2>
+          <p><a href="https://learngerman.dw.com/en/nicos-weg/c-36519789" target="_blank" class="text-teal-400 underline">DW Nicos Weg (A1 & A2)</a> — Full interactive video course.</p>
+          <p><a href="https://www.vhs-lernportal.de/" target="_blank" class="text-teal-400 underline">vhs-Lernportal</a> — Free structured German modules.</p>
+          <p><a href="https://www.goethe.de/en/spr/kup/prf/prf/gb1.html" target="_blank" class="text-teal-400 underline">Goethe-Institut Sample Exams</a> — Free A1/A2 practice papers.</p>
+        </div>
+      </section>
+
+      <!-- IELTS DESK -->
+      <section id="desk-ielts" class="desk hidden space-y-4">
+        <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5 space-y-3">
+          <span class="text-xs px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400 font-semibold">Writing Lab</span>
+          <p id="essayPrompt" class="text-xs text-slate-400">Prompt: Some people believe self-studying a language is more effective than attending classes. Discuss both views and give your opinion.</p>
+          <div class="flex flex-wrap gap-1.5">
+            <button onclick="insertPhrase('Proponents of this view argue that ')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800">+ Proponents argue...</button>
+            <button onclick="insertPhrase('Conversely, it is often contended that ')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800">+ Conversely...</button>
+            <button onclick="insertPhrase('In my view, a balanced approach ')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800">+ In my view...</button>
+          </div>
+          <textarea id="essayBox" rows="6" oninput="countWords()" placeholder="Write your Task 2 response..." class="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-borderdark text-sm"></textarea>
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <span id="wordStat" class="text-xs text-slate-400">Words: 0 (Target: 250+)</span>
+            <div class="flex gap-2">
+              <button onclick="copyEssayAI()" class="px-3 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-semibold">Copy for Free AI Grading</button>
+              <button onclick="startEssayTimer()" id="essayTimerBtn" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-semibold">40-Min Timer</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5 space-y-3">
+            <h2 class="font-bold">Speaking Simulator</h2>
+            <p id="speakCard" class="text-sm text-slate-300"></p>
+            <button onclick="nextSpeak()" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-semibold">Next Speaking Prompt</button>
+          </div>
+          <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5 space-y-2">
+            <h2 class="font-bold">Mock Band Calculator</h2>
+            <div class="grid grid-cols-4 gap-2">
+              <input id="mL" type="number" step="0.5" min="0" max="9" placeholder="L" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm" />
+              <input id="mR" type="number" step="0.5" min="0" max="9" placeholder="R" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm" />
+              <input id="mW" type="number" step="0.5" min="0" max="9" placeholder="W" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm" />
+              <input id="mS" type="number" step="0.5" min="0" max="9" placeholder="S" class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 text-sm" />
+            </div>
+            <button onclick="saveMock()" class="px-3 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-semibold">Save Mock Score</button>
+            <div id="mockHistory" class="text-xs space-y-1 pt-2"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CALENDAR DESK -->
+      <section id="desk-calendar" class="desk hidden space-y-4">
+        <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5">
+          <h2 class="font-bold mb-3">75-Day Planner</h2>
+          <div id="calButtons" class="grid grid-cols-5 sm:grid-cols-10 gap-2"></div>
+        </div>
+        <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5 space-y-3">
+          <h3 id="calDayHeading" class="font-bold">Day 1 Tasks</h3>
+          <div id="calDayTasks" class="space-y-2 text-sm"></div>
+          <div class="flex gap-2">
+            <input id="customTaskIn" placeholder="Add custom task for this day..." class="flex-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm" />
+            <button onclick="addCalTask()" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">Add</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- VOCAB DESK -->
+      <section id="desk-vocab" class="desk hidden space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5 text-center space-y-3">
+            <div class="flex justify-between items-center">
+              <span id="cardLang" class="text-xs px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-500 font-semibold">Deutsch</span>
+              <button onclick="speakWord()" class="text-xs px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800">🔊 Pronounce</button>
+            </div>
+            <div onclick="flipCard()" class="py-10 px-4 rounded-2xl bg-slate-100 dark:bg-slate-800/70 border border-dashed border-slate-400 dark:border-slate-600 cursor-pointer">
+              <div id="cardFront" class="text-2xl font-bold">der Tisch</div>
+              <div id="cardBack" class="text-sm text-slate-400 mt-2 hidden"></div>
+              <div class="text-[11px] text-slate-400 mt-3">(Tap card to flip)</div>
+            </div>
+            <div class="flex justify-between items-center">
+              <button onclick="moveCard(-1)" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-semibold">Prev</button>
+              <span id="cardCounter" class="text-xs text-slate-400">1 / 1</span>
+              <button onclick="moveCard(1)" class="px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">Next</button>
             </div>
           </div>
 
-          <!-- 75-Day GitHub-Style Activity Heatmap -->
-          <div class="p-5 rounded-2xl bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark shadow-sm">
-            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-              <div>
-                <h2 class="text-base font-bold">75-Day Consistency Heatmap</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400">Click any square to jump straight to that day in the Calendar Desk</p>
-              </div>
-              <div class="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400">
-                <span class="flex items-center gap-1"><span class="w-3 h-3 rounded bg-slate-200 dark:bg-slate-800 inline-block"></span>Empty</span>
-                <span class="flex items-center gap-1"><spa
-                                                        </script>
-                </body>            
-                </html>
-                  
+          <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5 space-y-2">
+            <h2 class="font-bold">Add New Flashcard</h2>
+            <select id="newVLang" class="w-full p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm">
+              <option value="Deutsch">Deutsch</option>
+              <option value="IELTS">IELTS</option>
+            </select>
+            <input id="newVWord" placeholder="Word (include der/die/das for German)" class="w-full p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm" />
+            <input id="newVMean" placeholder="Meaning & example" class="w-full p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm" />
+            <button onclick="addCard()" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">Save Card</button>
+          </div>
+        </div>
+        <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5">
+          <h2 class="font-bold mb-2">Deck List</h2>
+          <div id="vocabDeckList" class="space-y-2 text-sm"></div>
+        </div>
+      </section>
+
+      <!-- NOTES DESK -->
+      <section id="desk-notes" class="desk hidden space-y-4">
+        <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5 space-y-2">
+          <h2 class="font-bold">New Note</h2>
+          <select id="noteCat" class="w-full p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm">
+            <option value="Deutsch Grammar">Deutsch Grammar</option>
+            <option value="IELTS Writing">IELTS Writing</option>
+            <option value="Mistakes Log">Mistakes Log</option>
+          </select>
+          <input id="noteTitle" placeholder="Title" class="w-full p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm" />
+          <textarea id="noteBody" rows="3" placeholder="Write note..." class="w-full p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm"></textarea>
+          <button onclick="saveNote()" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">Save Note</button>
+        </div>
+        <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5 space-y-3">
+          <div class="flex justify-between items-center">
+            <h2 class="font-bold">Saved Notes</h2>
+            <select id="noteFilter" onchange="renderNotes()" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs">
+              <option value="All">All</option>
+              <option value="Deutsch Grammar">Deutsch Grammar</option>
+              <option value="IELTS Writing">IELTS Writing</option>
+              <option value="Mistakes Log">Mistakes Log</option>
+            </select>
+          </div>
+          <div id="notesContainer" class="space-y-2"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const STORE_KEY = 'cmd_center_75_v2';
+    const defaultMilestones = [
+      'A1.1: Pronunciation, greetings & numbers (Nicos Weg)',
+      'A1.2: Articles (der/die/das), sein/haben & present tense',
+      'A1.3: Accusative case, modal verbs & daily routine',
+      'A1.4: Complete 1 free Goethe A1 Sample Test',
+      'A2.1: Perfekt past tense & separable verbs',
+      'A2.2: Dative case, prepositions & weil/dass clauses',
+      'A2.3: Reflexive verbs & writing short German emails',
+      'A2.4: Complete 1 free Goethe A2 Sample Test'
+    ];
+    const starterCards = [
+      { lang:'Deutsch', word:'der Tisch', mean:'the table (masculine)' },
+      { lang:'Deutsch', word:'die Sprache', mean:'the language (feminine)' },
+      { lang:'Deutsch', word:'das Buch', mean:'the book (neuter)' },
+      { lang:'Deutsch', word:'verstehen', mean:'to understand — Ich verstehe dich.' },
+      { lang:'IELTS', word:'mitigate', mean:'make less severe — mitigate environmental damage' },
+      { lang:'IELTS', word:'ubiquitous', mean:'found everywhere — smartphones are ubiquitous' },
+      { lang:'IELTS', word:'detrimental', mean:'harmful — detrimental to productivity' }
+    ];
+    const quizzes = [
+      { q:'Which article goes with "Tisch" (table)?', opts:['der','die','das'], ans:'der', tip:'Tisch is masculine (der Tisch).' },
+      { q:'Fill in: Ich ___ jeden Tag Deutsch. (lernen)', opts:['lerne','lernst','lernt'], ans:'lerne', tip:'"ich" takes the -e ending: ich lerne.' },
+      { q:'Where does the conjugated verb sit in a standard German statement?', opts:['Position 1','Position 2','At the end'], ans:'Position 2', tip:'Main clause statements put the verb in position 2.' },
+      { q:'Which word sends the verb to the end of the clause?', opts:['und','oder','weil'], ans:'weil', tip:'"weil" (because) kicks the conjugated verb to the end.' }
+    ];
+    const prompts = [
+      'Part 2 (2 mins): Describe a skill you taught yourself. Say what it was, how you practiced, and how you felt.',
+      'Part 1: Do you find it easier to study in the morning or at night?',
+      'Part 2 (2 mins): Describe a foreign language you would like to speak fluently and why.',
+      'Part 3: What makes some self-learners more disciplined than others?'
+    ];
+
+    function buildCal() {
+      const c = {};
+      for (let d = 1; d <= 75; d++) {
+        const lvl = d <= 38 ? 'A1' : 'A2';
+        c[d] = [
+          { text:`Deutsch (${lvl}): 1 Nicos Weg lesson + 10 words`, done:false, track:'d', desk:'deutsch' },
+          { text:`IELTS: 30m Reading/Listening drill or 1 Writing paragraph`, done:false, track:'i', desk:'ielts' },
+          { text:`Vocab: Flip 10 bilingual flashcards`, done:false, track:'d', desk:'vocab' }
+        ];
+      }
+      return c;
+    }
+
+    let db = JSON.parse(localStorage.getItem(STORE_KEY) || 'null') || {
+      dark: true, lowEnergy: false, xp: 0,
+      profile: { name:'Student', day:1, target:'7.0' },
+      milestones: defaultMilestones.map(t => ({ text:t, done:false })),
+      cal: buildCal(),
+      vocab: starterCards,
+      notes: [{ cat:'Deutsch Grammar', title:'Golden Rule', body:'Always memorize German nouns together with der, die, or das.' }],
+      mocks: []
+    };
+
+    let selDay = db.profile.day || 1, qIdx = 0, sIdx = 0, cIdx = 0, flipped = false;
+    let pomoSec = 1500, pomoRun = null, essaySec = 2400, essayRun = null;
+
+    function persist() { localStorage.setItem(STORE_KEY, JSON.stringify(db)); }
+
+    function switchDesk(id) {
+      document.querySelectorAll('.desk').forEach(d => d.classList.add('hidden'));
+      document.getElementById('desk-' + id).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        const active = b.dataset.nav === id;
+        b.className = 'nav-btn px-3 py-2 rounded-xl text-left text-xs md:text-sm ' + (active ? 'font-semibold bg-amber-500/15 text-amber-500' : 'font-medium');
+      });
+      const names = { front:'Front Desk', deutsch:'Deutsch Desk', ielts:'IELTS Desk', calendar:'75-Day Calendar', vocab:'Vocab Desk', notes:'Note Desk' };
+      document.getElementById('deskTitle').textContent = names[id];
+      if (id === 'calendar') renderCal();
+    }
+
+    function toggleTheme() {
+      db.dark = !db.dark;
+      document.documentElement.classList.toggle('dark', db.dark);
+      persist();
+    }
+
+    function toggleLowEnergy() {
+      db.lowEnergy = !db.lowEnergy;
+      persist(); renderAll();
+    }
+
+    function togglePomodoro() {
+      const btn = document.getElementById('pomoBtn');
+      if (pomoRun) {
+        clearInterval(pomoRun); pomoRun = null;
+        btn.textContent = '▶ Resume ' + fmtTime(pomoSec);
+        return;
+      }
+      pomoRun = setInterval(() => {
+        pomoSec--;
+        btn.textContent = '⏸ ' + fmtTime(pomoSec);
+        if (pomoSec <= 0) {
+          clearInterval(pomoRun); pomoRun = null; pomoSec = 1500;
+          db.xp += 30; persist(); renderAll();
+          btn.textContent = '▶ 25:00 Focus (+30 XP!)';
+        }
+      }, 1000);
+    }
+
+    function fmtTime(s) {
+      return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0');
+    }
+
+    function saveProfile() {
+      db.profile.name = document.getElementById('pName').value || 'Student';
+      db.profile.day = Math.min(75, Math.max(1, parseInt(document.getElementById('pDay').value) || 1));
+      db.profile.target = document.getElementById('pTarget').value || '7.0';
+      selDay = db.profile.day;
+      persist(); renderAll();
+    }
+
+    function toggleTask(day, idx) {
+      const t = db.cal[day][idx];
+      t.done = !t.done;
+      db.xp += t.done ? 15 : -15;
+      if (db.xp < 0) db.xp = 0;
+      persist(); renderAll();
+    }
+
+    function renderAll() {
+      document.documentElement.classList.toggle('dark', db.dark);
+      document.getElementById('xpBadge').textContent = db.xp + ' XP';
+      document.getElementById('energyBtn').textContent = 'Low-Energy: ' + (db.lowEnergy ? 'ON (15m)' : 'OFF');
+      document.getElementById('modePill').textContent = db.lowEnergy ? 'Low-Energy (15m)' : 'Standard';
+      document.getElementById('pName').value = db.profile.name;
+      document.getElementById('pDay').value = db.profile.day;
+      document.getElementById('pTarget').value = db.profile.target;
+      document.getElementById('missionTitle').textContent = `Day ${db.profile.day} Mission`;
+
+      let streak = 0;
+      for (let d = 1; d <= 75; d++) if ((db.cal[d]||[]).some(x => x.done)) streak++;
+      document.getElementById('streakVal').textContent = streak + (streak === 1 ? ' Day' : ' Days');
+
+      const dDone = db.milestones.filter(m => m.done).length;
+      const dPct = Math.round((dDone / db.milestones.length) * 100);
+      document.getElementById('dPct').textContent = dPct + '%';
+      document.getElementById('dBar').style.width = dPct + '%';
+
+      let iAll = 0, iOk = 0;
+      for (let d = 1; d <= 75; d++) (db.cal[d]||[]).forEach(x => { if (x.track==='i') { iAll++; if (x.done) iOk++; } });
+      const iPct = iAll ? Math.round((iOk / iAll) * 100) : 0;
+      document.getElementById('iPct').textContent = iPct + '%';
+      document.getElementById('iBar').style.width = iPct + '%';
+
+      const tasks = db.cal[db.profile.day] || [];
+      const shown = db.lowEnergy ? tasks.slice(0, 1) : tasks;
+      document.getElementById('missionList').innerHTML = shown.map((t, i) => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/70">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${db.profile.day},${i})" />
+            <span class="${t.done ? 'line-through text-slate-400' : ''}">${t.text}</span>
+          </label>
+          <button onclick="switchDesk('${t.desk}')" class="text-xs text-amber-500 font-semibold shrink-0">Launch →</button>
+        </div>
+      `).join('');
+
+      // Heatmap
+      const hm = document.getElementById('heatmapGrid');
+      hm.innerHTML = '';
+      for (let d = 1; d <= 75; d++) {
+        const list = db.cal[d] || [];
+        const ok = list.filter(x => x.done).length;
+        let bg = 'bg-slate-200 dark:bg-slate-800 text-slate-500';
+        if (ok > 0 && ok === list.length) bg = 'bg-emerald-500 text-slate-950 font-bold';
+        else if (ok > 0) bg = 'bg-amber-500 text-slate-950 font-bold';
+        const cell = document.createElement('button');
+        cell.className = `h-7 rounded text-[10px] ${bg}`;
+        cell.textContent = d;
+        cell.onclick = () => { selDay = d; switchDesk('calendar'); };
+        hm.appendChild(cell);
+      }
+
+      // Milestones
+      document.getElementById('milestoneList').innerHTML = db.milestones.map((m, i) => `
+        <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-100 dark:bg-slate-800/60 cursor-pointer">
+          <input type="checkbox" ${m.done ? 'checked' : ''} onchange="toggleMile(${i})" />
+          <span class="${m.done ? 'line-through text-slate-400' : ''}">${m.text}</span>
+        </label>
+      `).join('');
+
+      renderQuiz(); renderMocks(); renderVocab(); renderNotes(); renderCal();
+    }
+
+    function toggleMile(i) {
+      db.milestones[i].done = !db.milestones[i].done;
+      db.xp += db.milestones[i].done ? 25 : -25;
+      persist(); renderAll();
+    }
+
+    function renderQuiz() {
+      const q = quizzes[qIdx];
+      document.getElementById('qText').textContent = `Q${qIdx+1}: ${q.q}`;
+      document.getElementById('qBtns').innerHTML = q.opts.map(o => `<button onclick="checkQ('${o}')" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-semibold">${o}</button>`).join('');
+    }
+    function checkQ(o) {
+      const q = quizzes[qIdx];
+      document.getElementById('qFeedback').textContent = (o === q.ans ? 'Correct! ' : 'Not quite. ') + q.tip;
+    }
+    function nextQuiz() { qIdx = (qIdx + 1) % quizzes.length; document.getElementById('qFeedback').textContent = ''; renderQuiz(); }
+    function logQuizMistake() {
+      const q = quizzes[qIdx];
+      db.notes.unshift({ cat:'Mistakes Log', title:'Quiz Review: ' + q.q, body:'Answer: ' + q.ans + ' — ' + q.tip });
+      persist(); renderNotes();
+      document.getElementById('qFeedback').textContent = 'Saved to Notes → Mistakes Log!';
+    }
+
+    function insertPhrase(txt) {
+      const box = document.getElementById('essayBox');
+      box.value += (box.value && !box.value.endsWith(' ') ? ' ' : '') + txt;
+      countWords();
+    }
+    function countWords() {
+      const t = document.getElementById('essayBox').value.trim();
+      const n = t ? t.split(/\s+/).length : 0;
+      document.getElementById('wordStat').textContent = `Words: ${n} (Target: 250+)`;
+    }
+    function startEssayTimer() {
+      clearInterval(essayRun); essaySec = 2400;
+      const btn = document.getElementById('essayTimerBtn');
+      essayRun = setInterval(() => {
+        essaySec--; btn.textContent = fmtTime(essaySec);
+        if (essaySec <= 0) { clearInterval(essayRun); btn.textContent = 'Time Up!'; }
+      }, 1000);
+    }
+    function copyEssayAI() {
+      const prompt = document.getElementById('essayPrompt').textContent;
+      const essay = document.getElementById('essayBox').value.trim();
+      navigator.clipboard.writeText(`Please grade my IELTS Task 2 essay using official Band descriptors and give 3 concrete improvements:\n\n${prompt}\n\nEssay:\n${essay}`);
+      alert('Copied! Paste into any AI chat for Band feedback.');
+    }
+
+    function nextSpeak() {
+      document.getElementById('speakCard').textContent = prompts[sIdx];
+      sIdx = (sIdx + 1) % prompts.length;
+    }
+
+    function saveMock() {
+      const vals = ['mL','mR','mW','mS'].map(id => parseFloat(document.getElementById(id).value));
+      if (vals.some(isNaN)) return alert('Enter all 4 scores.');
+      const band = Math.round((vals.reduce((a,b)=>a+b,0)/4)*2)/2;
+      db.mocks.unshift({ date: new Date().toLocaleDateString(), vals, band });
+      persist(); renderMocks();
+    }
+    function renderMocks() {
+      document.getElementById('mockHistory').innerHTML = db.mocks.map(m =>
+        `<div class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800">Band <strong>${m.band.toFixed(1)}</strong> (${m.date} · L:${m.vals[0]} R:${m.vals[1]} W:${m.vals[2]} S:${m.vals[3]})</div>`
+      ).join('');
+    }
+
+    function renderCal() {
+      const grid = document.getElementById('calButtons');
+      grid.innerHTML = '';
+      for (let d = 1; d <= 75; d++) {
+        const list = db.cal[d] || [];
+        const ok = list.filter(x => x.done).length;
+        let cls = 'bg-slate-100 dark:bg-slate-800';
+        if (ok > 0 && ok === list.length) cls = 'bg-emerald-500/20 text-emerald-400 border-emerald-500';
+        else if (ok > 0) cls = 'bg-amber-500/20 text-amber-400 border-amber-500';
+        const b = document.createElement('button');
+        b.className = `p-2 rounded-xl border border-slate-300 dark:border-borderdark text-xs font-bold ${cls} ${d===selDay ? 'ring-2 ring-amber-500' : ''}`;
+        b.textContent = 'D' + d;
+        b.onclick = () => { selDay = d; renderCal(); };
+        grid.appendChild(b);
+      }
+      document.getElementById('calDayHeading').textContent = `Day ${selDay} Tasks`;
+      document.getElementById('calDayTasks').innerHTML = (db.cal[selDay]||[]).map((t, i) => `
+        <label class="flex items-center gap-2 p-2 rounded-xl bg-slate-100 dark:bg-slate-800/60 cursor-pointer">
+          <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${selDay},${i})" />
+          <span class="${t.done ? 'line-through text-slate-400' : ''}">${t.text}</span>
+        </label>
+      `).join('');
+    }
+    function addCalTask() {
+      const inp = document.getElementById('customTaskIn');
+      if (!inp.value.trim()) return;
+      db.cal[selDay].push({ text: inp.value.trim(), done:false, track:'d', desk:'deutsch' });
+      inp.value = ''; persist(); renderAll();
+    }
+
+    function renderVocab() {
+      if (!db.vocab.length) return;
+      cIdx = (cIdx + db.vocab.length) % db.vocab.length;
+      const c = db.vocab[cIdx];
+      document.getElementById('cardLang').textContent = c.lang;
+      document.getElementById('cardFront').textContent = c.word;
+      document.getElementById('cardBack').textContent = c.mean;
+      document.getElementById('cardBack').classList.toggle('hidden', !flipped);
+      document.getElementById('cardCounter').textContent = `${cIdx+1} / ${db.vocab.length}`;
+      document.getElementById('vocabDeckList').innerHTML = db.vocab.map((v, i) => `
+        <div class="flex justify-between items-center p-2 rounded-xl bg-slate-100 dark:bg-slate-800/60">
+          <div><span class="text-xs font-bold text-amber-500">[${v.lang}]</span> <strong>${v.word}</strong> — <span class="text-slate-400 text-xs">${v.mean}</span></div>
+          <button onclick="delCard(${i})" class="text-xs text-rose-400 px-2">×</button>
+        </div>
+      `).join('');
+    }
+    function flipCard() { flipped = !flipped; renderVocab(); }
+    function moveCard(step) { flipped = false; cIdx += step; renderVocab(); }
+    function speakWord() {
+      const c = db.vocab[cIdx];
+      const u = new SpeechSynthesisUtterance(c.word);
+      u.lang = c.lang === 'Deutsch' ? 'de-DE' : 'en-GB';
+      speechSynthesis.speak(u);
+    }
+    function addCard() {
+      const lang = document.getElementById('newVLang').value;
+      const word = document.getElementById('newVWord').value.trim();
+      const mean = document.getElementById('newVMean').value.trim();
+      if (!word || !mean) return;
+      db.vocab.unshift({ lang, word, mean });
+      document.getElementById('newVWord').value = '';
+      document.getElementById('newVMean').value = '';
+      cIdx = 0; flipped = false; persist(); renderVocab();
+    }
+    function delCard(i) { db.vocab.splice(i, 1); persist(); renderVocab(); }
+
+    function saveNote() {
+      const cat = document.getElementById('noteCat').value;
+      const title = document.getElementById('noteTitle').value.trim();
+      const body = document.getElementById('noteBody').value.trim();
+      if (!title || !body) return;
+      db.notes.unshift({ cat, title, body });
+      document.getElementById('noteTitle').value = '';
+      document.getElementById('noteBody').value = '';
+      persist(); renderNotes();
+    }
+    function renderNotes() {
+      const f = document.getElementById('noteFilter').value;
+      const list = db.notes.filter(n => f === 'All' || n.cat === f);
+      document.getElementById('notesContainer').innerHTML = list.map(n => `
+        <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/70">
+          <div class="flex justify-between text-xs mb-1"><strong>${n.title}</strong><span class="text-amber-500">${n.cat}</span></div>
+          <p class="text-xs text-slate-300 whitespace-pre-wrap">${n.body}</p>
+        </div>
+      `).join('');
+    }
+
+    function exportData() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type:'application/json' }));
+      a.download = 'study-hub-backup.json';
+      a.click();
+    }
+    function importData(e) {
+      const f = e.target.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = ev => { try { db = JSON.parse(ev.target.result); persist(); renderAll(); } catch { alert('Invalid JSON'); } };
+      r.readAsText(f);
+    }
+
+    nextSpeak();
+    renderAll();
+  </script>
+</body>
+</html>
