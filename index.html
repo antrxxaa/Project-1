@@ -1,64 +1,663 @@
-<title>Deutsch + IELTS Command Center</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-/*
-  Design plan
-  Color: Ink (text), Paper (surface), Signal Amber (primary accent/streak), Deutsch Gold, IELTS Teal, Status Green — a "mission control" instrument panel: dark slate at night, cool paper by day, two track hues kept consistent everywhere.
-  Type: Space Grotesk (headings, numbers, tabular stats) + Inter (body/UI text).
-  Layout: bento-grid dashboard on Front Desk; persistent sidebar nav on desktop, bottom tab bar on mobile; each other desk is a focused single-column workspace with its own sub-tabs.
-*/
-:root{
-  --bg:#F3F5F9; --surface:#FFFFFF; --surface-2:#EBEEF4; --ink:#12161F; --muted:#5C6578; --line:#DEE3EC;
-  --accent:#C9701E; --accent-ink:#FFFFFF; --accent-soft:#F6E3CC;
-  --deutsch:#93660E; --deutsch-soft:#F3E6C6;
-  --ielts:#0E7A70; --ielts-soft:#D7ECE9;
-  --good:#1F7A42; --good-soft:#DCEFE1;
-  --warn:#C9701E; --warn-soft:#F6E3CC;
-  --danger:#B23B29; --danger-soft:#F7DFDA;
-  --shadow:0 1px 2px rgba(18,22,31,.07), 0 10px 26px -14px rgba(18,22,31,.18);
-  --radius-sm:8px; --radius-md:14px; --radius-lg:20px;
-  --font-display:'Space Grotesk','Segoe UI',sans-serif; --font-body:'Inter','Segoe UI',sans-serif;
-  color-scheme:light;
-}
-@media (prefers-color-scheme: dark){
-  :root:not([data-theme="light"]){
-    --bg:#0E1320; --surface:#161D2C; --surface-2:#1C2434; --ink:#E8ECF3; --muted:#9BA5B8; --line:#2A3348;
-    --accent:#F0A157; --accent-ink:#241200; --accent-soft:#3B2A12;
-    --deutsch:#DBAE4C; --deutsch-soft:#362B10;
-    --ielts:#49C3B5; --ielts-soft:#113430;
-    --good:#4BC27E; --good-soft:#103321;
-    --warn:#F0A157; --warn-soft:#3B2A12;
-    --danger:#E8786A; --danger-soft:#3A1915;
-    --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 30px -16px rgba(0,0,0,.65);
-    color-scheme:dark;
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0E1320; --surface:#161D2C; --surface-2:#1C2434; --ink:#E8ECF3; --muted:#9BA5B8; --line:#2A3348;
-  --accent:#F0A157; --accent-ink:#241200; --accent-soft:#3B2A12;
-  --deutsch:#DBAE4C; --deutsch-soft:#362B10;
-  --ielts:#49C3B5; --ielts-soft:#113430;
-  --good:#4BC27E; --good-soft:#103321;
-  --warn:#F0A157; --warn-soft:#3B2A12;
-  --danger:#E8786A; --danger-soft:#3A1915;
-  --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 30px -16px rgba(0,0,0,.65);
-  color-scheme:dark;
-}
-*{box-sizing:border-box;}
-body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased;}
-h1,h2,h3,h4{font-family:var(--font-display); font-weight:600; margin:0 0 4px; text-wrap:balance;}
-p{margin:0 0 10px;}
-.muted{color:var(--muted);}
-.small{font-size:12.5px;}
-button,input,textarea,select{font-family:inherit; font-size:inherit; color:inherit;}
-button{cursor:pointer;}
-a{color:var(--ielts);}
-.icn{display:block; flex:none;}
-[hidden]{display:none!important;}
-::-webkit-scrollbar{width:10px; height:10px;}
-::-webkit-scrollbar-thumb{background:var(--line); border-radius:8px;}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Deutsch + IELTS Command Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:#F3F5F9; --surface:#FFFFFF; --surface-2:#EBEEF4; --ink:#12161F; --muted:#5C6578; --line:#DEE3EC;
+      --accent:#C9701E; --accent-ink:#FFFFFF; --accent-soft:#F6E3CC;
+      --deutsch:#93660E; --deutsch-soft:#F3E6C6; --ielts:#0E7A70; --ielts-soft:#D7ECE9;
+      --good:#1F7A42; --good-soft:#DCEFE1; --warn:#C9701E; --warn-soft:#F6E3CC;
+      --shadow:0 1px 2px rgba(18,22,31,.07), 0 10px 26px -14px rgba(18,22,31,.18);
+      --r-sm:8px; --r-md:14px;
+      --f-disp:'Space Grotesk','Segoe UI',sans-serif; --f-body:'Inter','Segoe UI',sans-serif;
+    }
+    :root[data-theme="dark"] {
+      --bg:#0E1320; --surface:#161D2C; --surface-2:#1C2434; --ink:#E8ECF3; --muted:#9BA5B8; --line:#2A3348;
+      --accent:#F0A157; --accent-ink:#241200; --accent-soft:#3B2A12;
+      --deutsch:#DBAE4C; --deutsch-soft:#362B10; --ielts:#49C3B5; --ielts-soft:#113430;
+      --good:#4BC27E; --good-soft:#103321; --warn:#F0A157; --warn-soft:#3B2A12;
+      --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 30px -16px rgba(0,0,0,.65);
+    }
+    *{box-sizing:border-box;}
+    body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--f-body); font-size:15px; line-height:1.5;}
+    h1,h2,h3,h4{font-family:var(--f-disp); font-weight:600; margin:0 0 6px;}
+    p{margin:0 0 10px;} a{color:var(--ielts);}
+    button,input,textarea,select{font-family:inherit; font-size:inherit; color:inherit;}
+    button{cursor:pointer;} .muted{color:var(--muted);} .small{font-size:13px;}
+    .app{display:grid; grid-template-columns:220px 1fr; min-height:100vh;}
+    .sidebar{background:var(--surface); border-right:1px solid var(--line); padding:16px 12px; display:flex; flex-direction:column; gap:6px; position:sticky; top:0; height:100vh;}
+    .brand{font-family:var(--f-disp); font-weight:700; font-size:17px; padding:6px 10px 14px; border-bottom:1px solid var(--line); margin-bottom:6px;}
+    .nav-btn{width:100%; text-align:left; border:0; background:transparent; padding:10px 12px; border-radius:var(--r-sm); font-weight:500;}
+    .nav-btn:hover{background:var(--surface-2);}
+    .nav-btn.active{background:var(--accent-soft); color:var(--accent); font-weight:700;}
+    .main{padding:20px; max-width:1040px; width:100%; margin:0 auto;}
+    .topbar{display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-bottom:16px;}
+    .grid-2{display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:14px; margin-bottom:14px;}
+    .grid-3{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:14px; margin-bottom:14px;}
+    .card{background:var(--surface); border:1px solid var(--line); border-radius:var(--r-md); padding:16px; box-shadow:var(--shadow); margin-bottom:14px;}
+    .stat-num{font-family:var(--f-disp); font-size:28px; font-weight:700;}
+    .pill{display:inline-block; padding:3px 9px; border-radius:999px; font-size:12px; font-weight:600;}
+    .pill-d{background:var(--deutsch-soft); color:var(--deutsch);}
+    .pill-i{background:var(--ielts-soft); color:var(--ielts);}
+    .pill-g{background:var(--good-soft); color:var(--good);}
+    .bar{height:9px; background:var(--surface-2); border-radius:999px; overflow:hidden; margin-top:6px;}
+    .bar>span{display:block; height:100%; background:var(--accent); transition:width .25s;}
+    .bar.d>span{background:var(--deutsch);} .bar.i>span{background:var(--ielts);}
+    .btn{border:1px solid var(--line); background:var(--surface-2); padding:8px 12px; border-radius:var(--r-sm); font-weight:600;}
+    .btn-primary{background:var(--accent); color:var(--accent-ink); border-color:var(--accent);}
+    .subtabs{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
+    .subtab{border:1px solid var(--line); background:var(--surface); padding:7px 12px; border-radius:var(--r-sm); font-weight:500;}
+    .subtab.active{background:var(--ink); color:var(--surface); border-color:var(--ink);}
+    .task-item{display:flex; align-items:center; gap:10px; padding:8px 0; border-bottom:1px solid var(--line);}
+    .task-item:last-child{border-bottom:0;}
+    .done-text{text-decoration:line-through; color:var(--muted);}
+    .desk{display:none;} .desk.active{display:block;}
+    input[type="text"],input[type="number"],textarea,select{width:100%; padding:9px 11px; border-radius:var(--r-sm); border:1px solid var(--line); background:var(--surface-2); margin-bottom:10px;}
+    .cal-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(54px,1fr)); gap:8px;}
+    .cal-day{border:1px solid var(--line); background:var(--surface-2); border-radius:var(--r-sm); padding:10px 4px; text-align:center; font-family:var(--f-disp); font-weight:600;}
+    .cal-day.selected{outline:2px solid var(--accent);}
+    .cal-day.done{background:var(--good-soft); color:var(--good); border-color:var(--good);}
+    .cal-day.partial{background:var(--warn-soft); color:var(--warn); border-color:var(--warn);}
+    .flashcard{min-height:130px; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; background:var(--surface-2); border:1px dashed var(--line); border-radius:var(--r-md); padding:20px; cursor:pointer; margin-bottom:10px;}
+    .row{display:flex; gap:8px; flex-wrap:wrap; align-items:center;}
+    @media (max-width:780px){
+      .app{grid-template-columns:1fr; padding-bottom:74px;}
+      .sidebar{position:fixed; bottom:0; left:0; right:0; top:auto; height:auto; flex-direction:row; overflow-x:auto; border-right:0; border-top:1px solid var(--line); padding:8px; z-index:20;}
+      .brand{display:none;}
+      .nav-btn{font-size:12px; padding:8px 10px; text-align:center; min-width:72px;}
+    }
+  </style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <div class="brand">75-Day Study Hub</div>
+    <button class="nav-btn active" data-desk="front" onclick="switchDesk('front')">Front Desk</button>
+    <button class="nav-btn" data-desk="deutsch" onclick="switchDesk('deutsch')">Deutsch</button>
+    <button class="nav-btn" data-desk="ielts" onclick="switchDesk('ielts')">IELTS</button>
+    <button class="nav-btn" data-desk="calendar" onclick="switchDesk('calendar')">Calendar</button>
+    <button class="nav-btn" data-desk="vocab" onclick="switchDesk('vocab')">Vocab</button>
+    <button class="nav-btn" data-desk="notes" onclick="switchDesk('notes')">Notes</button>
+  </aside>
 
-/* ---------- Shell / layout ---------- */
+  <main class="main">
+    <div class="topbar">
+      <div>
+        <h1 id="pageTitle">Front Desk</h1>
+        <div class="muted small">0 → A2 Deutsch + B1 → IELTS 75-Day Sprint</div>
+      </div>
+      <div class="row">
+        <button class="btn" id="lowEnergyBtn" onclick="toggleLowEnergy()">Low-Energy: OFF</button>
+        <button class="btn" onclick="toggleTheme()">Theme</button>
+        <button class="btn" onclick="exportBackup()">Backup JSON</button>
+        <button class="btn" onclick="document.getElementById('importFile').click()">Restore</button>
+        <input type="file" id="importFile" accept=".json" style="display:none" onchange="importBackup(event)" />
+      </div>
+    </div>
+
+    <!-- FRONT DESK -->
+    <section id="desk-front" class="desk active">
+      <div class="grid-3">
+        <div class="card">
+          <div class="muted small">Daily Streak</div>
+          <div class="stat-num" id="streakCount">0 days</div>
+          <div class="muted small">Days with at least 1 task done</div>
+        </div>
+        <div class="card">
+          <div class="muted small">Deutsch (0 → A2)</div>
+          <div class="stat-num" id="deutschPct">0%</div>
+          <div class="bar d"><span id="deutschBar" style="width:0%"></span></div>
+        </div>
+        <div class="card">
+          <div class="muted small">IELTS (B1 → Target)</div>
+          <div class="stat-num" id="ieltsPct">0%</div>
+          <div class="bar i"><span id="ieltsBar" style="width:0%"></span></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="row" style="justify-content:space-between; margin-bottom:8px;">
+            <h3 id="todayTitle">Day 1 Mission</h3>
+            <span class="pill pill-g" id="modeBadge">Standard Mode</span>
+          </div>
+          <div id="todayTasks"></div>
+        </div>
+
+        <div class="card">
+          <h3>Learner Profile</h3>
+          <label class="small muted">Name</label>
+          <input type="text" id="profileName" onchange="saveProfile()" placeholder="Your name" />
+          <div class="grid-2" style="gap:8px; margin-bottom:0;">
+            <div>
+              <label class="small muted">Current Day (1–75)</label>
+              <input type="number" id="profileDay" min="1" max="75" onchange="saveProfile()" />
+            </div>
+            <div>
+              <label class="small muted">IELTS Target Band</label>
+              <input type="text" id="profileTarget" onchange="saveProfile()" placeholder="e.g. 7.0" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEUTSCH DESK -->
+    <section id="desk-deutsch" class="desk">
+      <span class="pill pill-d">0 → A2 Track · 100% Free</span>
+      <h2 style="margin-top:6px;">Deutsch Desk</h2>
+      <div class="subtabs">
+        <button class="subtab active" onclick="showSub('deutsch','d-syl',this)">Syllabus</button>
+        <button class="subtab" onclick="showSub('deutsch','d-gram',this)">Grammar & Quiz</button>
+        <button class="subtab" onclick="showSub('deutsch','d-res',this)">Free Sources</button>
+      </div>
+      <div id="d-syl" class="card">
+        <h3>A1 → A2 Milestones</h3>
+        <div id="deutschMilestones"></div>
+      </div>
+      <div id="d-gram" class="card" style="display:none;">
+        <h3>Starter Cheat Sheet</h3>
+        <p class="small muted"><strong>Articles:</strong> <em>der</em> (masc), <em>die</em> (fem/plural), <em>das</em> (neuter). <strong>Word order:</strong> Verb goes in position 2 in statements (<em>Ich lerne Deutsch</em>).</p>
+        <h3 style="margin-top:12px;">Quick Quiz</h3>
+        <p id="quizQ"></p>
+        <div class="row" id="quizOpts"></div>
+        <p id="quizMsg" class="small muted" style="margin-top:10px;"></p>
+        <button class="btn" style="margin-top:6px;" onclick="nextQuiz()">Next Question</button>
+      </div>
+      <div id="d-res" class="card" style="display:none;">
+        <h3>Free German Resources</h3>
+        <p><a href="https://learngerman.dw.com/en/nicos-weg/c-36519789" target="_blank" rel="noopener">DW Nicos Weg</a> — Full free A1 & A2 video course.</p>
+        <p><a href="https://www.vhs-lernportal.de/" target="_blank" rel="noopener">vhs-Lernportal</a> — Free structured A1–B1 exercises.</p>
+        <p><a href="https://www.goethe.de/en/spr/kup/prf/prf/gb1.html" target="_blank" rel="noopener">Goethe-Institut Free Practice</a> — Official mock exam samples.</p>
+      </div>
+    </section>
+
+    <!-- IELTS DESK -->
+    <section id="desk-ielts" class="desk">
+      <span class="pill pill-i">B1 → IELTS · 100% Free</span>
+      <h2 style="margin-top:6px;">IELTS Desk</h2>
+      <div class="subtabs">
+        <button class="subtab active" onclick="showSub('ielts','i-write',this)">Writing Lab</button>
+        <button class="subtab" onclick="showSub('ielts','i-speak',this)">Speaking</button>
+        <button class="subtab" onclick="showSub('ielts','i-score',this)">Mock Tracker</button>
+        <button class="subtab" onclick="showSub('ielts','i-res',this)">Free Sources</button>
+      </div>
+      <div id="i-write" class="card">
+        <h3>Task 2 Writing Pad</h3>
+        <p class="small muted" id="essayPrompt">Prompt: Some people think studying languages alone is better than joining a class. Discuss both views and give your opinion.</p>
+        <textarea id="ieltsEssay" rows="7" oninput="updateWords()" placeholder="Write your essay here..."></textarea>
+        <div class="row" style="justify-content:space-between;">
+          <span class="small muted" id="wordCount">Words: 0 (Target: 250+)</span>
+          <div class="row">
+            <button class="btn" onclick="copyForAI()">Copy for AI Grading</button>
+            <button class="btn btn-primary" onclick="startTimer(40*60)">40-Min Timer</button>
+          </div>
+        </div>
+        <p id="timerDisplay" class="small" style="margin-top:8px; font-weight:700;"></p>
+      </div>
+      <div id="i-speak" class="card" style="display:none;">
+        <h3>Speaking Simulator</h3>
+        <p id="speakingPrompt"></p>
+        <button class="btn" onclick="nextSpeak()">New Prompt</button>
+      </div>
+      <div id="i-score" class="card" style="display:none;">
+        <h3>Mock Score Calculator & Log</h3>
+        <div class="grid-2" style="gap:8px; margin-bottom:0;">
+          <input type="number" step="0.5" min="0" max="9" id="scL" placeholder="Listening (e.g. 6.5)" />
+          <input type="number" step="0.5" min="0" max="9" id="scR" placeholder="Reading (e.g. 6.5)" />
+          <input type="number" step="0.5" min="0" max="9" id="scW" placeholder="Writing (e.g. 6.0)" />
+          <input type="number" step="0.5" min="0" max="9" id="scS" placeholder="Speaking (e.g. 6.5)" />
+        </div>
+        <button class="btn btn-primary" onclick="addMockScore()">Save Mock Test</button>
+        <div id="mockList" style="margin-top:12px;"></div>
+      </div>
+      <div id="i-res" class="card" style="display:none;">
+        <h3>Free IELTS Resources</h3>
+        <p><a href="https://ieltsliz.com/" target="_blank" rel="noopener">IELTS Liz</a> — Free lessons, essays, and vocab.</p>
+        <p><a href="https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-practice-tests" target="_blank" rel="noopener">British Council Free Practice Tests</a> — Official practice questions.</p>
+      </div>
+    </section>
+
+    <!-- CALENDAR DESK -->
+    <section id="desk-calendar" class="desk">
+      <h2>75-Day Holiday Calendar</h2>
+      <p class="small muted">Tap any day to view or check off its Deutsch + IELTS targets. Green = all done, Orange = partial.</p>
+      <div class="card">
+        <div class="cal-grid" id="calGrid"></div>
+      </div>
+      <div class="card">
+        <h3 id="calDetailTitle">Day 1 Targets</h3>
+        <div id="calDetailTasks"></div>
+        <div class="row" style="margin-top:10px;">
+          <input type="text" id="newCalTask" placeholder="Add custom task for this day..." style="margin:0; flex:1;" />
+          <button class="btn btn-primary" onclick="addCustomCalTask()">Add</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VOCAB DESK -->
+    <section id="desk-vocab" class="desk">
+      <h2>Vocab Desk (Bilingual Flashcards)</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Flip-Card Practice</h3>
+          <div class="flashcard" onclick="flipCard()">
+            <span class="pill" id="fcLang">Deutsch</span>
+            <h2 id="fcFront" style="margin-top:10px;">der Tisch</h2>
+            <p id="fcBack" class="muted" style="display:none; margin-top:6px;"></p>
+            <span class="small muted" style="margin-top:8px;">(Tap card to flip)</span>
+          </div>
+          <div class="row" style="justify-content:space-between;">
+            <button class="btn" onclick="prevCard()">Prev</button>
+            <span class="small muted" id="fcIndex">1 / 1</span>
+            <button class="btn btn-primary" onclick="nextCard()">Next</button>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Add New Word</h3>
+          <select id="vLang"><option value="Deutsch">Deutsch</option><option value="IELTS">IELTS</option></select>
+          <input type="text" id="vWord" placeholder="Word (include der/die/das for German!)" />
+          <input type="text" id="vMean" placeholder="Meaning / example sentence" />
+          <button class="btn btn-primary" onclick="addVocab()">Save Word</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Saved Vocabulary</h3>
+        <div id="vocabList"></div>
+      </div>
+    </section>
+
+    <!-- NOTES DESK -->
+    <section id="desk-notes" class="desk">
+      <h2>Note Desk</h2>
+      <div class="card">
+        <h3>New Study Note</h3>
+        <select id="nCat">
+          <option value="Deutsch Grammar">Deutsch Grammar</option>
+          <option value="IELTS Writing">IELTS Writing</option>
+          <option value="Mistakes Log">Mistakes Log</option>
+          <option value="General">General</option>
+        </select>
+        <input type="text" id="nTitle" placeholder="Note title" />
+        <textarea id="nBody" rows="4" placeholder="Write your note..."></textarea>
+        <button class="btn btn-primary" onclick="addNote()">Save Note</button>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between; margin-bottom:10px;">
+          <h3>My Notes</h3>
+          <select id="nFilter" onchange="renderNotes()" style="width:auto; margin:0;">
+            <option value="All">All Categories</option>
+            <option value="Deutsch Grammar">Deutsch Grammar</option>
+            <option value="IELTS Writing">IELTS Writing</option>
+            <option value="Mistakes Log">Mistakes Log</option>
+            <option value="General">General</option>
+          </select>
+        </div>
+        <div id="notesList"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+const KEY = 'deutsch_ielts_hub_v1';
+
+const defaultMilestones = [
+  'A1.1: Alphabet, pronunciation & greetings (DW Nicos Weg)',
+  'A1.2: Numbers, time, days & introducing yourself',
+  'A1.3: Articles (der/die/das), sein/haben & present tense',
+  'A1.4: Accusative case, modal verbs & daily routine',
+  'A1.5: Complete 1 free Goethe A1 Mock Exam',
+  'A2.1: Perfekt (past tense) & separable verbs',
+  'A2.2: Dative case, prepositions & weil/dass clauses',
+  'A2.3: Reflexive verbs, comparisons & writing short emails',
+  'A2.4: Complete 1 free Goethe A2 Mock Exam'
+];
+
+const starterVocab = [
+  { lang:'Deutsch', word:'der Tisch', mean:'the table (masculine)' },
+  { lang:'Deutsch', word:'die Sprache', mean:'the language (feminine)' },
+  { lang:'Deutsch', word:'das Buch', mean:'the book (neuter)' },
+  { lang:'Deutsch', word:'verstehen', mean:'to understand — Ich verstehe dich.' },
+  { lang:'Deutsch', word:'deshalb', mean:'therefore / that is why' },
+  { lang:'IELTS', word:'mitigate', mean:'make less severe — Policies to mitigate climate change.' },
+  { lang:'IELTS', word:'ubiquitous', mean:'present everywhere — Smartphones have become ubiquitous.' },
+  { lang:'IELTS', word:'detrimental', mean:'tending to cause harm — Detrimental to mental health.' },
+  { lang:'IELTS', word:'feasible', mean:'possible and practical to do easily.' }
+];
+
+const quizBank = [
+  { q:'Which article fits "Tisch" (table)?', opts:['der','die','das'], ans:'der', exp:'Tisch is masculine: der Tisch.' },
+  { q:'Complete: Ich ___ jeden Tag Deutsch. (lernen)', opts:['lerne','lernst','lernt'], ans:'lerne', exp:'With "ich", regular verbs take -e: ich lerne.' },
+  { q:'Where does the main verb go in a normal German statement?', opts:['Position 1','Position 2','At the end'], ans:'Position 2', exp:'In main clauses, the conjugated verb sits in position 2.' },
+  { q:'Which means "because" and pushes the verb to the end?', opts:['und','aber','weil'], ans:'weil', exp:'"weil" is a subordinating conjunction, sending the verb to the end.' }
+];
+
+const speakPrompts = [
+  'Part 2 (2 mins): Describe a skill you learned on your own. Say what it was, how you practiced, and how you felt.',
+  'Part 1: Do you prefer studying in the morning or at night? Why?',
+  'Part 2 (2 mins): Describe a country you would like to visit or study in. Explain why it interests you.',
+  'Part 3: Why do many young people struggle to stay consistent when self-studying?'
+];
+
+function makeDefaultCalendar() {
+  const cal = {};
+  for (let d = 1; d <= 75; d++) {
+    const phase = d <= 38 ? 'A1' : 'A2';
+    cal[d] = [
+      { text: `Deutsch (${phase}): 1 DW Nicos Weg lesson + 10 vocab words`, done: false, track: 'd' },
+      { text: `IELTS: 30m Reading/Listening drill or 1 Writing paragraph`, done: false, track: 'i' },
+      { text: `Quick Review: 10m flashcards (Deutsch + IELTS)`, done: false, track: 'd' }
+    ];
+  }
+  return cal;
+}
+
+let state = JSON.parse(localStorage.getItem(KEY) || 'null') || {
+  theme: 'light',
+  lowEnergy: false,
+  profile: { name: 'Learner', day: 1, target: '7.0' },
+  milestones: defaultMilestones.map(t => ({ text: t, done: false })),
+  calendar: makeDefaultCalendar(),
+  vocab: starterVocab,
+  notes: [{ cat:'General', title:'Rule #1: Consistency', body:'On tired days, turn on Low-Energy Mode and do just 15 minutes so the streak never dies.' }],
+  mocks: []
+};
+
+let selectedDay = state.profile.day || 1;
+let quizIdx = 0, speakIdx = 0, cardIdx = 0, cardFlipped = false, timerInt = null;
+
+function save() { localStorage.setItem(KEY, JSON.stringify(state)); }
+
+function switchDesk(id) {
+  document.querySelectorAll('.desk').forEach(el => el.classList.remove('active'));
+  document.getElementById('desk-' + id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.desk === id));
+  const titles = { front:'Front Desk', deutsch:'Deutsch Desk', ielts:'IELTS Desk', calendar:'75-Day Calendar', vocab:'Vocab Desk', notes:'Note Desk' };
+  document.getElementById('pageTitle').textContent = titles[id];
+  if (id === 'calendar') renderCalendar();
+}
+
+function showSub(group, id, btn) {
+  const sec = document.getElementById('desk-' + group);
+  sec.querySelectorAll('.subtab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  sec.querySelectorAll('.card').forEach(c => { if (c.id) c.style.display = (c.id === id ? 'block' : 'none'); });
+}
+
+function toggleTheme() {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  document.documentElement.setAttribute('data-theme', state.theme);
+  save();
+}
+
+function toggleLowEnergy() {
+  state.lowEnergy = !state.lowEnergy;
+  save();
+  renderFront();
+}
+
+function saveProfile() {
+  state.profile.name = document.getElementById('profileName').value || 'Learner';
+  state.profile.day = Math.min(75, Math.max(1, parseInt(document.getElementById('profileDay').value) || 1));
+  state.profile.target = document.getElementById('profileTarget').value || '7.0';
+  selectedDay = state.profile.day;
+  save();
+  renderFront();
+}
+
+function renderFront() {
+  document.getElementById('profileName').value = state.profile.name;
+  document.getElementById('profileDay').value = state.profile.day;
+  document.getElementById('profileTarget').value = state.profile.target;
+  document.getElementById('lowEnergyBtn').textContent = 'Low-Energy: ' + (state.lowEnergy ? 'ON (15m)' : 'OFF');
+  document.getElementById('modeBadge').textContent = state.lowEnergy ? 'Low-Energy (15m)' : 'Standard Mode';
+  document.getElementById('todayTitle').textContent = `Day ${state.profile.day} Mission`;
+
+  // Streak count
+  let streak = 0;
+  for (let d = 1; d <= 75; d++) {
+    if ((state.calendar[d] || []).some(t => t.done)) streak++;
+  }
+  document.getElementById('streakCount').textContent = streak + (streak === 1 ? ' day' : ' days');
+
+  // Progress
+  const dDone = state.milestones.filter(m => m.done).length;
+  const dPct = Math.round((dDone / state.milestones.length) * 100);
+  document.getElementById('deutschPct').textContent = dPct + '%';
+  document.getElementById('deutschBar').style.width = dPct + '%';
+
+  let iTotal = 0, iDone = 0;
+  for (let d = 1; d <= 75; d++) {
+    (state.calendar[d] || []).forEach(t => { if (t.track === 'i') { iTotal++; if (t.done) iDone++; } });
+  }
+  const iPct = iTotal ? Math.round((iDone / iTotal) * 100) : 0;
+  document.getElementById('ieltsPct').textContent = iPct + '%';
+  document.getElementById('ieltsBar').style.width = iPct + '%';
+
+  // Today's tasks
+  const list = state.calendar[state.profile.day] || [];
+  const showList = state.lowEnergy ? list.slice(0, 1) : list;
+  document.getElementById('todayTasks').innerHTML = showList.map((t, idx) => `
+    <div class="task-item">
+      <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleCalTask(${state.profile.day},${idx})" />
+      <span class="${t.done ? 'done-text' : ''}">${t.text}</span>
+    </div>
+  `).join('');
+}
+
+function toggleCalTask(day, idx) {
+  state.calendar[day][idx].done = !state.calendar[day][idx].done;
+  save();
+  renderFront();
+  renderCalendar();
+}
+
+function renderDeutsch() {
+  document.getElementById('deutschMilestones').innerHTML = state.milestones.map((m, i) => `
+    <div class="task-item">
+      <input type="checkbox" ${m.done ? 'checked' : ''} onchange="toggleMilestone(${i})" />
+      <span class="${m.done ? 'done-text' : ''}">${m.text}</span>
+    </div>
+  `).join('');
+  renderQuiz();
+}
+
+function toggleMilestone(i) {
+  state.milestones[i].done = !state.milestones[i].done;
+  save(); renderDeutsch(); renderFront();
+}
+
+function renderQuiz() {
+  const q = quizBank[quizIdx];
+  document.getElementById('quizQ').innerHTML = `<strong>Q${quizIdx+1}:</strong> ${q.q}`;
+  document.getElementById('quizMsg').textContent = '';
+  document.getElementById('quizOpts').innerHTML = q.opts.map(o => `<button class="btn" onclick="answerQuiz('${o}')">${o}</button>`).join('');
+}
+
+function answerQuiz(opt) {
+  const q = quizBank[quizIdx];
+  document.getElementById('quizMsg').textContent = (opt === q.ans ? 'Correct! ' : 'Not quite. ') + q.exp;
+}
+
+function nextQuiz() { quizIdx = (quizIdx + 1) % quizBank.length; renderQuiz(); }
+
+function updateWords() {
+  const txt = document.getElementById('ieltsEssay').value.trim();
+  const n = txt ? txt.split(/\s+/).length : 0;
+  document.getElementById('wordCount').textContent = `Words: ${n} (Target: 250+)`;
+}
+
+function startTimer(sec) {
+  clearInterval(timerInt);
+  let left = sec;
+  const disp = document.getElementById('timerDisplay');
+  const tick = () => {
+    const m = Math.floor(left / 60), s = left % 60;
+    disp.textContent = `Time left: ${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    if (left <= 0) { clearInterval(timerInt); disp.textContent = 'Time is up!'; }
+    left--;
+  };
+  tick(); timerInt = setInterval(tick, 1000);
+}
+
+function copyForAI() {
+  const essay = document.getElementById('ieltsEssay').value.trim();
+  const prompt = document.getElementById('essayPrompt').textContent;
+  const full = `Grade my IELTS Task 2 essay using official Band descriptors (Task Response, Coherence, Lexical Resource, Grammar). Give an estimated band score and 3 concrete fixes.\n\n${prompt}\n\nMy Essay:\n${essay}`;
+  navigator.clipboard.writeText(full).then(() => alert('Copied! Paste into any free AI chat for instant Band feedback.'));
+}
+
+function nextSpeak() {
+  speakIdx = (speakIdx + 1) % speakPrompts.length;
+  document.getElementById('speakingPrompt').innerHTML = `<strong>Prompt:</strong> ${speakPrompts[speakIdx]}`;
+}
+
+function addMockScore() {
+  const l = parseFloat(document.getElementById('scL').value), r = parseFloat(document.getElementById('scR').value);
+  const w = parseFloat(document.getElementById('scW').value), s = parseFloat(document.getElementById('scS').value);
+  if ([l,r,w,s].some(isNaN)) return alert('Enter all 4 band scores.');
+  const avg = Math.round(((l+r+w+s)/4)*2)/2;
+  state.mocks.unshift({ date: new Date().toLocaleDateString(), l, r, w, s, avg });
+  save(); renderMocks();
+}
+
+function renderMocks() {
+  document.getElementById('mockList').innerHTML = state.mocks.length
+    ? state.mocks.map(m => `<div class="task-item"><strong>Band ${m.avg.toFixed(1)}</strong> <span class="small muted">(${m.date} · L:${m.l} R:${m.r} W:${m.w} S:${m.s})</span></div>`).join('')
+    : '<p class="small muted">No mock tests logged yet.</p>';
+}
+
+function renderCalendar() {
+  const grid = document.getElementById('calGrid');
+  grid.innerHTML = '';
+  for (let d = 1; d <= 75; d++) {
+    const tasks = state.calendar[d] || [];
+    const doneCount = tasks.filter(t => t.done).length;
+    const cls = doneCount === tasks.length && tasks.length > 0 ? 'done' : (doneCount > 0 ? 'partial' : '');
+    const btn = document.createElement('button');
+    btn.className = `cal-day ${cls} ${d === selectedDay ? 'selected' : ''}`;
+    btn.textContent = 'D' + d;
+    btn.onclick = () => { selectedDay = d; renderCalendar(); };
+    grid.appendChild(btn);
+  }
+  document.getElementById('calDetailTitle').textContent = `Day ${selectedDay} Targets`;
+  const list = state.calendar[selectedDay] || [];
+  document.getElementById('calDetailTasks').innerHTML = list.map((t, i) => `
+    <div class="task-item">
+      <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleCalTask(${selectedDay},${i})" />
+      <span class="${t.done ? 'done-text' : ''}">${t.text}</span>
+    </div>
+  `).join('');
+}
+
+function addCustomCalTask() {
+  const inp = document.getElementById('newCalTask');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  state.calendar[selectedDay].push({ text: txt, done: false, track: 'd' });
+  inp.value = '';
+  save(); renderCalendar(); renderFront();
+}
+
+function renderVocab() {
+  if (!state.vocab.length) return;
+  cardIdx = cardIdx % state.vocab.length;
+  const c = state.vocab[cardIdx];
+  document.getElementById('fcLang').textContent = c.lang;
+  document.getElementById('fcLang').className = 'pill ' + (c.lang === 'Deutsch' ? 'pill-d' : 'pill-i');
+  document.getElementById('fcFront').textContent = c.word;
+  document.getElementById('fcBack').textContent = c.mean;
+  document.getElementById('fcBack').style.display = cardFlipped ? 'block' : 'none';
+  document.getElementById('fcIndex').textContent = `${cardIdx+1} / ${state.vocab.length}`;
+  document.getElementById('vocabList').innerHTML = state.vocab.map((v, i) => `
+    <div class="task-item" style="justify-content:space-between;">
+      <div><span class="pill ${v.lang==='Deutsch'?'pill-d':'pill-i'}">${v.lang}</span> <strong>${v.word}</strong> — <span class="small muted">${v.mean}</span></div>
+      <button class="btn small" onclick="delVocab(${i})">×</button>
+    </div>
+  `).join('');
+}
+
+function flipCard() { cardFlipped = !cardFlipped; renderVocab(); }
+function nextCard() { cardFlipped = false; cardIdx = (cardIdx + 1) % state.vocab.length; renderVocab(); }
+function prevCard() { cardFlipped = false; cardIdx = (cardIdx - 1 + state.vocab.length) % state.vocab.length; renderVocab(); }
+
+function addVocab() {
+  const lang = document.getElementById('vLang').value;
+  const word = document.getElementById('vWord').value.trim();
+  const mean = document.getElementById('vMean').value.trim();
+  if (!word || !mean) return;
+  state.vocab.unshift({ lang, word, mean });
+  document.getElementById('vWord').value = '';
+  document.getElementById('vMean').value = '';
+  cardIdx = 0; cardFlipped = false;
+  save(); renderVocab();
+}
+
+function delVocab(i) { state.vocab.splice(i, 1); save(); renderVocab(); }
+
+function addNote() {
+  const cat = document.getElementById('nCat').value;
+  const title = document.getElementById('nTitle').value.trim();
+  const body = document.getElementById('nBody').value.trim();
+  if (!title || !body) return;
+  state.notes.unshift({ cat, title, body });
+  document.getElementById('nTitle').value = '';
+  document.getElementById('nBody').value = '';
+  save(); renderNotes();
+}
+
+function renderNotes() {
+  const f = document.getElementById('nFilter').value;
+  const list = state.notes.filter(n => f === 'All' || n.cat === f);
+  document.getElementById('notesList').innerHTML = list.length
+    ? list.map((n, i) => `
+        <div class="card" style="background:var(--surface-2); box-shadow:none;">
+          <div class="row" style="justify-content:space-between;">
+            <strong>${n.title}</strong>
+            <span class="pill pill-g">${n.cat}</span>
+          </div>
+          <p class="small" style="margin-top:6px; white-space:pre-wrap;">${n.body}</p>
+        </div>
+      `).join('')
+    : '<p class="small muted">No notes in this category yet.</p>';
+}
+
+function exportBackup() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'study-hub-backup.json';
+  a.click();
+}
+
+function importBackup(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      state = JSON.parse(ev.target.result);
+      save(); location.reload();
+    } catch { alert('Invalid backup file.'); }
+  };
+  reader.readAsText(file);
+}
+
+// Init
+document.documentElement.setAttribute('data-theme', state.theme);
+renderFront();
+renderDeutsch();
+renderMocks();
+renderVocab();
+renderNotes();
+nextSpeak();
+</script>
+</body>
+</html>
