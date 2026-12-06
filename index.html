@@ -19,7 +19,6 @@
 
     <!-- Sidebar (Desktop) & Bottom Nav (Mobile) -->
     <aside class="fixed bottom-0 left-0 right-0 z-30 bg-white dark:bg-cardbg border-t md:border-t-0 md:border border-slate-200 dark:border-borderdark md:static md:rounded-2xl p-2 md:p-4 flex md:flex-col justify-around md:justify-start gap-1">
-      <!-- Top-Left Profile Card (Desktop) -->
       <button onclick="openProfileModal()" class="hidden md:flex items-center gap-3 p-2.5 mb-3 rounded-xl bg-slate-100 dark:bg-slate-800/80 hover:ring-2 hover:ring-amber-500 text-left transition">
         <div id="deskAvatarWrap" class="relative w-12 h-12 rounded-full flex items-center justify-center text-2xl bg-slate-200 dark:bg-slate-900 ring-2 shrink-0">
           <span id="deskAvatarEmoji">🦊</span>
@@ -42,10 +41,8 @@
 
     <!-- Main Workspace -->
     <main class="space-y-4">
-      <!-- Top Bar -->
       <header class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-4 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <!-- Mobile Top-Left Profile + Title -->
           <div class="flex items-center gap-3">
             <button onclick="openProfileModal()" class="md:hidden relative w-11 h-11 rounded-full flex items-center justify-center text-2xl bg-slate-100 dark:bg-slate-800 ring-2 shrink-0" id="mobAvatarWrap">
               <span id="mobAvatarEmoji">🦊</span>
@@ -281,8 +278,8 @@
     </div>
   </div>
 
-  <!-- GUIDED LESSON MODAL -->
-  <div id="lessonModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+  <!-- INTERACTIVE DAILY QUEST MODAL (NOTES + FLASHCARDS + QUIZ) -->
+  <div id="lessonModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 space-y-4">
       <div class="flex justify-between items-start gap-3">
         <div>
@@ -292,26 +289,67 @@
         </div>
         <button onclick="closeLesson()" class="text-slate-400 hover:text-white text-xl font-bold px-2">×</button>
       </div>
-      <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800/70 space-y-2">
-        <div class="text-xs font-bold uppercase tracking-wider text-slate-400">Core Material & Cheat Sheet</div>
-        <ul id="lPoints" class="list-disc pl-5 text-sm space-y-1.5"></ul>
+
+      <!-- Quest Tabs -->
+      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
+        <button onclick="switchLessonTab('notes')" id="ltab-notes" class="py-2 rounded-lg bg-amber-500 text-slate-950">📖 Materi</button>
+        <button onclick="switchLessonTab('cards')" id="ltab-cards" class="py-2 rounded-lg text-slate-400">🗂️ Flashcards</button>
+        <button onclick="switchLessonTab('quiz')" id="ltab-quiz" class="py-2 rounded-lg text-slate-400">⚡ Quiz & Media</button>
       </div>
-      <div class="flex flex-wrap gap-2">
-        <a id="lYt" href="#" target="_blank" class="flex-1 text-center px-3 py-2 rounded-xl bg-rose-600 text-white text-xs font-bold">▶ Watch on YouTube</a>
-        <a id="lWeb" href="#" target="_blank" class="flex-1 text-center px-3 py-2 rounded-xl bg-teal-600 text-white text-xs font-bold">🌐 Open Web Material</a>
+
+      <!-- TAB 1: INTERACTIVE STUDY NOTES -->
+      <div id="lpanel-notes" class="space-y-3">
+        <div class="flex justify-between items-center text-xs text-slate-400">
+          <span>Tap tiap poin kalau kamu sudah paham:</span>
+          <span id="lMasteryCount" class="font-bold text-emerald-400">0/0 Paham</span>
+        </div>
+        <div id="lPoints" class="space-y-2 text-sm"></div>
+
+        <div class="pt-2 space-y-1.5">
+          <label class="text-xs font-bold text-amber-500">✍️ Catatan Pribadiku Hari Ini (Auto-save)</label>
+          <textarea id="lPersonalNote" rows="3" oninput="savePersonalLessonNote()" placeholder="Tulis rangkuman versimu sendiri, contoh kalimat, atau hal yang sering lupa..." class="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-borderdark text-xs"></textarea>
+        </div>
       </div>
-      <div class="space-y-3 border-t border-slate-200 dark:border-borderdark pt-3">
-        <div class="text-xs font-bold uppercase tracking-wider text-amber-500">Quick Lesson Quiz</div>
-        <div id="lQuizBox" class="space-y-3 text-sm"></div>
+
+      <!-- TAB 2: DAILY QUEST FLASHCARDS -->
+      <div id="lpanel-cards" class="hidden space-y-3 text-center">
+        <div class="flex justify-between items-center text-xs">
+          <span id="lqCardCounter" class="text-slate-400 font-semibold">Card 1 / 1</span>
+          <div class="flex gap-2">
+            <button onclick="speakLessonCard()" class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 font-semibold">🔊 Pronounce</button>
+            <button onclick="addLessonCardToVocab()" class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-500 font-bold">+ Save to Vocab</button>
+          </div>
+        </div>
+        <div onclick="flipLessonCard()" class="min-h-[150px] flex flex-col items-center justify-center p-6 rounded-2xl bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900 border border-amber-500/30 cursor-pointer select-none transition">
+          <div id="lqCardTag" class="text-[10px] uppercase tracking-wider font-bold text-amber-500 mb-2">Front</div>
+          <div id="lqCardText" class="text-base md:text-lg font-bold leading-snug"></div>
+          <div class="text-[11px] text-slate-400 mt-4">(Tap kartu untuk balik 🔄)</div>
+        </div>
+        <div class="flex justify-between items-center">
+          <button onclick="moveLessonCard(-1)" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">← Prev</button>
+          <button onclick="moveLessonCard(1)" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">Next →</button>
+        </div>
       </div>
-      <div class="flex justify-between items-center pt-2">
-        <button onclick="saveLessonToNotes()" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-semibold">+ Save to Notes</button>
-        <button id="lCompleteBtn" onclick="completeLessonMission()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">✓ Complete Mission (+20 XP)</button>
+
+      <!-- TAB 3: QUIZ & MEDIA -->
+      <div id="lpanel-quiz" class="hidden space-y-4">
+        <div class="flex flex-wrap gap-2">
+          <a id="lYt" href="#" target="_blank" class="flex-1 text-center px-3 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">▶ Watch on YouTube</a>
+          <a id="lWeb" href="#" target="_blank" class="flex-1 text-center px-3 py-2.5 rounded-xl bg-teal-600 text-white text-xs font-bold">🌐 Open Web Material</a>
+        </div>
+        <div class="space-y-3">
+          <div class="text-xs font-bold uppercase tracking-wider text-amber-500">Quick Lesson Quiz</div>
+          <div id="lQuizBox" class="space-y-3 text-sm"></div>
+        </div>
+      </div>
+
+      <div class="flex justify-between items-center pt-3 border-t border-slate-200 dark:border-borderdark">
+        <button onclick="saveLessonToNotes()" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-semibold">+ Kirim ke Note Desk</button>
+        <button id="lCompleteBtn" onclick="completeLessonMission()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">✓ Complete Quest (+20 XP)</button>
       </div>
     </div>
   </div>
 
-  <!-- Toast -->
   <div id="toast" class="fixed top-4 right-4 z-50 hidden px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-lg"></div>
 
   <script src="syllabus.js"></script>
@@ -343,15 +381,19 @@
       cal: buildCal(),
       vocab: starterCards,
       notes: [{ cat:'Deutsch Grammar', title:'Golden Rule', body:'Always memorize German nouns with der, die, or das.' }],
-      mocks: []
+      mocks: [],
+      lessonNotes: {},
+      lessonMastery: {}
     };
     if (!db.profile.avatar) db.profile.avatar = '🦊';
+    if (!db.lessonNotes) db.lessonNotes = {};
+    if (!db.lessonMastery) db.lessonMastery = {};
 
     let selDay = db.profile.day || 1, cIdx = 0, flipped = false;
     let tempAvatar = db.profile.avatar;
-    let activeLesson = null, activeMissionRef = null;
+    let activeLesson = null, activeLessonType = 'deutsch', activeMissionRef = null;
+    let lessonCards = [], lqIdx = 0, lqFlipped = false;
 
-    // Pomodoro + Web Audio Focus Engine
     let pomoSec = 1500, pomoRun = null;
     let audioCtx = null, activeNodes = [], audioPlaying = false;
 
@@ -360,15 +402,14 @@
       t.textContent = msg; t.classList.remove('hidden');
       setTimeout(() => t.classList.add('hidden'), 2200);
     }
-
     function persist() { localStorage.setItem(STORE_KEY, JSON.stringify(db)); }
 
+    // Focus Audio Engine
     function stopFocusAudio() {
       activeNodes.forEach(n => { try { n.stop ? n.stop() : n.disconnect(); } catch(e){} });
       activeNodes = []; audioPlaying = false;
       document.getElementById('soundToggleBtn').textContent = 'Play';
     }
-
     function startFocusAudio() {
       stopFocusAudio();
       const mode = document.getElementById('soundSelect').value;
@@ -384,7 +425,7 @@
 
       if (mode === 'binaural') {
         const oscL = audioCtx.createOscillator(), oscR = audioCtx.createOscillator();
-        oscL.frequency.value = 200; oscR.frequency.value = 210; // 10Hz Alpha focus wave
+        oscL.frequency.value = 200; oscR.frequency.value = 210;
         const panL = audioCtx.createStereoPanner ? audioCtx.createStereoPanner() : null;
         const panR = audioCtx.createStereoPanner ? audioCtx.createStereoPanner() : null;
         if (panL && panR) {
@@ -410,12 +451,9 @@
         const filter = audioCtx.createBiquadFilter();
         filter.type = 'lowpass';
         filter.frequency.value = mode === 'rain' ? 950 : 380;
-
         if (mode === 'ocean') {
-          const lfo = audioCtx.createOscillator();
-          const lfoGain = audioCtx.createGain();
-          lfo.frequency.value = 0.14; // gentle rolling wave
-          lfoGain.gain.value = 240;
+          const lfo = audioCtx.createOscillator(), lfoGain = audioCtx.createGain();
+          lfo.frequency.value = 0.14; lfoGain.gain.value = 240;
           lfo.connect(lfoGain).connect(filter.frequency);
           lfo.start(); activeNodes.push(lfo);
         }
@@ -425,30 +463,24 @@
       audioPlaying = true;
       document.getElementById('soundToggleBtn').textContent = 'Mute';
     }
-
-    function changeSound() {
-      if (audioPlaying || pomoRun) startFocusAudio();
-    }
+    function changeSound() { if (audioPlaying || pomoRun) startFocusAudio(); }
     function toggleAudioManual() {
       if (audioPlaying) stopFocusAudio();
       else {
-        if (document.getElementById('soundSelect').value === 'none') {
-          document.getElementById('soundSelect').value = 'binaural';
-        }
+        if (document.getElementById('soundSelect').value === 'none') document.getElementById('soundSelect').value = 'binaural';
         startFocusAudio();
       }
     }
 
+    // Pomodoro
     function fmtTime(s) { return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); }
-
     function togglePomodoro() {
       const btn = document.getElementById('pomoMainBtn');
       if (pomoRun) {
         clearInterval(pomoRun); pomoRun = null;
         btn.textContent = '▶ Resume';
         btn.className = 'px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-semibold';
-        stopFocusAudio();
-        return;
+        stopFocusAudio(); return;
       }
       if (document.getElementById('soundSelect').value !== 'none') startFocusAudio();
       btn.textContent = '⏸ Pause';
@@ -457,13 +489,11 @@
         pomoSec--;
         document.getElementById('pomoClock').textContent = fmtTime(pomoSec);
         if (pomoSec <= 0) {
-          restartPomodoro();
-          db.xp += 30; persist(); renderAll();
+          restartPomodoro(); db.xp += 30; persist(); renderAll();
           showToast('Pomodoro done! +30 XP 🎉');
         }
       }, 1000);
     }
-
     function restartPomodoro() {
       clearInterval(pomoRun); pomoRun = null; pomoSec = 1500;
       document.getElementById('pomoClock').textContent = '25:00';
@@ -473,7 +503,7 @@
       stopFocusAudio();
     }
 
-    // Profile & Avatar Modal
+    // Profile Modal
     function openProfileModal() {
       tempAvatar = db.profile.avatar || '🦊';
       document.getElementById('pName').value = db.profile.name;
@@ -489,15 +519,13 @@
       `).join('');
     }
     function pickAvatar(a) { tempAvatar = a; renderAvatarPicker(); }
-
     function saveProfile() {
       db.profile.name = document.getElementById('pName').value.trim() || 'Student';
       db.profile.day = Math.min(75, Math.max(1, parseInt(document.getElementById('pDay').value) || 1));
       db.profile.target = document.getElementById('pTarget').value.trim() || '7.0';
       db.profile.avatar = tempAvatar;
       selDay = db.profile.day;
-      persist(); renderAll(); closeProfileModal();
-      showToast('Profile saved! ✓');
+      persist(); renderAll(); closeProfileModal(); showToast('Profile saved! ✓');
     }
 
     function updateAvatarMood(streak) {
@@ -538,17 +566,104 @@
       if (id === 'calendar') renderCal();
     }
 
+    // INTERACTIVE DAILY QUEST MODAL
+    function switchLessonTab(tab) {
+      ['notes','cards','quiz'].forEach(t => {
+        document.getElementById('lpanel-' + t).classList.toggle('hidden', t !== tab);
+        const b = document.getElementById('ltab-' + t);
+        b.className = 'py-2 rounded-lg ' + (t === tab ? 'bg-amber-500 text-slate-950' : 'text-slate-400');
+      });
+    }
+
+    function buildLessonCards(mod) {
+      if (mod.cards && mod.cards.length) return mod.cards;
+      const cards = [];
+      (mod.points || []).forEach((pt, idx) => {
+        const sep = pt.includes(':') ? ':' : (pt.includes('—') ? '—' : null);
+        if (sep) {
+          const parts = pt.split(sep);
+          cards.push({ front: parts[0].trim(), back: parts.slice(1).join(sep).trim() });
+        } else {
+          cards.push({ front: `Key Concept #${idx + 1} (${mod.title})`, back: pt });
+        }
+      });
+      (mod.quiz || []).forEach(q => cards.push({ front: q.q, back: 'Answer: ' + q.ans }));
+      return cards.length ? cards : [{ front: mod.title, back: mod.summary }];
+    }
+
+    function renderLessonPoints() {
+      if (!activeLesson) return;
+      const mastered = db.lessonMastery[activeLesson.id] || [];
+      document.getElementById('lMasteryCount').textContent = `${mastered.length}/${activeLesson.points.length} Paham`;
+      document.getElementById('lPoints').innerHTML = activeLesson.points.map((p, idx) => {
+        const ok = mastered.includes(idx);
+        return `
+          <button type="button" onclick="togglePointMastery(${idx})" class="w-full text-left p-3 rounded-xl border transition flex items-start gap-2.5 ${ok ? 'bg-emerald-500/10 border-emerald-500/40' : 'bg-slate-100 dark:bg-slate-800/70 border-transparent hover:border-amber-500/40'}">
+            <span class="mt-0.5 text-sm">${ok ? '✅' : '📌'}</span>
+            <span class="${ok ? 'text-emerald-300' : ''}">${p}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function togglePointMastery(idx) {
+      if (!activeLesson) return;
+      const list = db.lessonMastery[activeLesson.id] || [];
+      const pos = list.indexOf(idx);
+      if (pos >= 0) list.splice(pos, 1); else list.push(idx);
+      db.lessonMastery[activeLesson.id] = list;
+      persist(); renderLessonPoints();
+    }
+
+    function savePersonalLessonNote() {
+      if (!activeLesson) return;
+      db.lessonNotes[activeLesson.id] = document.getElementById('lPersonalNote').value;
+      persist();
+    }
+
+    function renderLessonCard() {
+      if (!lessonCards.length) return;
+      lqIdx = (lqIdx + lessonCards.length) % lessonCards.length;
+      const c = lessonCards[lqIdx];
+      document.getElementById('lqCardCounter').textContent = `Card ${lqIdx + 1} / ${lessonCards.length}`;
+      document.getElementById('lqCardTag').textContent = lqFlipped ? 'Back (Jawaban / Penjelasan)' : 'Front (Konsep / Pertanyaan)';
+      document.getElementById('lqCardText').textContent = lqFlipped ? c.back : c.front;
+    }
+    function flipLessonCard() { lqFlipped = !lqFlipped; renderLessonCard(); }
+    function moveLessonCard(step) { lqFlipped = false; lqIdx += step; renderLessonCard(); }
+    function speakLessonCard() {
+      if (!lessonCards.length) return;
+      const c = lessonCards[lqIdx];
+      const u = new SpeechSynthesisUtterance(lqFlipped ? c.back : c.front);
+      u.lang = activeLessonType === 'deutsch' ? 'de-DE' : 'en-GB';
+      speechSynthesis.speak(u);
+    }
+    function addLessonCardToVocab() {
+      if (!lessonCards.length) return;
+      const c = lessonCards[lqIdx];
+      db.vocab.unshift({ lang: activeLessonType === 'deutsch' ? 'Deutsch' : 'IELTS', word: c.front, mean: c.back });
+      persist(); renderVocab(); showToast('Ditambahkan ke Vocab Desk! 🗂️');
+    }
+
     function openLesson(type, id, day = null, taskIdx = null) {
       if (!window.SYLLABUS) return alert('Make sure syllabus.js is in your repository.');
       const mod = window.SYLLABUS.getLesson(type, id);
       activeLesson = mod;
+      activeLessonType = type;
       activeMissionRef = (day !== null && taskIdx !== null) ? { day, taskIdx } : null;
+
       document.getElementById('lBadge').textContent = `${type.toUpperCase()} · ${mod.level}`;
       document.getElementById('lTitle').textContent = mod.title;
       document.getElementById('lSummary').textContent = mod.summary;
-      document.getElementById('lPoints').innerHTML = mod.points.map(p => `<li>${p}</li>`).join('');
+      document.getElementById('lPersonalNote').value = db.lessonNotes[mod.id] || '';
       document.getElementById('lYt').href = mod.yt;
       document.getElementById('lWeb').href = mod.web;
+
+      renderLessonPoints();
+      lessonCards = buildLessonCards(mod);
+      lqIdx = 0; lqFlipped = false;
+      renderLessonCard();
+
       document.getElementById('lQuizBox').innerHTML = mod.quiz.map((q, qi) => `
         <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/60 space-y-2">
           <div class="font-semibold text-xs">Q${qi+1}: ${q.q}</div>
@@ -558,7 +673,9 @@
           <div class="q-msg text-xs font-semibold"></div>
         </div>
       `).join('');
+
       document.getElementById('lCompleteBtn').classList.toggle('hidden', !activeMissionRef);
+      switchLessonTab('notes');
       document.getElementById('lessonModal').classList.remove('hidden');
     }
 
@@ -570,20 +687,20 @@
     function completeLessonMission() {
       if (activeMissionRef) {
         const t = db.cal[activeMissionRef.day][activeMissionRef.taskIdx];
-        if (!t.done) { t.done = true; db.xp += 20; persist(); renderAll(); showToast('Mission complete! +20 XP'); }
+        if (!t.done) { t.done = true; db.xp += 20; persist(); renderAll(); showToast('Quest complete! +20 XP'); }
       }
       closeLesson();
     }
     function saveLessonToNotes() {
       if (!activeLesson) return;
-      db.notes.unshift({ cat: activeLesson.id.startsWith('d') ? 'Deutsch Grammar' : 'IELTS Writing', title: activeLesson.title, body: '• ' + activeLesson.points.join('\n• ') });
-      persist(); renderNotes(); showToast('Saved to Notes!');
+      const personal = db.lessonNotes[activeLesson.id] ? `\n\nCatatan Pribadi:\n${db.lessonNotes[activeLesson.id]}` : '';
+      db.notes.unshift({ cat: activeLessonType === 'deutsch' ? 'Deutsch Grammar' : 'IELTS Writing', title: activeLesson.title, body: '• ' + activeLesson.points.join('\n• ') + personal });
+      persist(); renderNotes(); showToast('Tersimpan di Note Desk! 📝');
     }
     function closeLesson() { document.getElementById('lessonModal').classList.add('hidden'); }
 
     function toggleTheme() { db.dark = !db.dark; document.documentElement.classList.toggle('dark', db.dark); persist(); }
     function toggleLowEnergy() { db.lowEnergy = !db.lowEnergy; persist(); renderAll(); }
-
     function toggleTask(day, idx) {
       const t = db.cal[day][idx];
       t.done = !t.done;
@@ -631,7 +748,7 @@
             <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${db.profile.day},${i})" />
             <span class="${t.done ? 'line-through text-slate-400' : ''}">${t.text}</span>
           </label>
-          <button onclick="launchTask(${db.profile.day},${i})" class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-500 text-xs font-bold shrink-0">Launch →</button>
+          <button onclick="launchTask(${db.profile.day},${i})" class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-500 text-xs font-bold shrink-0">Open Quest →</button>
         </div>
       `).join('');
 
