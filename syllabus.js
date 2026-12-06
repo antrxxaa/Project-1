@@ -1,325 +1,271 @@
 window.SYLLABUS = (() => {
   const deutschModules = [
     {
-      id: 'd1', level: 'A1', title: 'Greetings, Alphabet & Introductions',
-      summary: 'Learn German pronunciation, basic greetings, and how to introduce yourself.',
-      points: [
-        'Hallo / Guten Morgen / Guten Tag / Tschüss',
-        'Ich heiße... (My name is...) / Ich komme aus... (I come from...)',
-        'Key sounds: "ei" sounds like "eye" (mein), "ie" sounds like "ee" (wie), "w" sounds like "v".'
-      ],
-      yt: 'https://www.youtube.com/results?search_query=Learn+German+A1+greetings+introductions',
+      id: 'd1', level: 'A1.1', title: 'Sapaan, Perkenalan & Kata Kerja "sein"',
+      summary: 'Fondasi percakapan hari pertama dalam bahasa Jerman.',
+      yt: 'https://www.youtube.com/results?search_query=Easy+German+A1+greetings+introduction',
       web: 'https://learngerman.dw.com/en/nicos-weg/c-36519789',
+      notepad: `CATATAN MATERI: SAPAAN & PERKENALAN (A1.1)
+=========================================
+
+1. SAPAAN FORMAL vs INFORMAL
+Di Jerman, sangat penting membedakan "du" (kamu - teman/sebaya) dan "Sie" (Anda - orang baru/lebih tua/profesional).
+• Informal: Hallo! (Halo), Hi!, Tschüss! (Dadah), Bis bald! (Sampai ketemu lagi)
+• Formal: Guten Morgen (Selamat pagi), Guten Tag (Selamat siang), Guten Abend (Selamat malam), Auf Wiedersehen (Sampai jumpa).
+
+2. MEMPERKENALKAN DIRI
+• Ich heiße [Nama]. (Nama saya...)
+• Ich bin [Nama]. (Saya adalah...)
+• Ich komme aus Indonesien. (Saya berasal dari Indonesia.)
+• Ich wohne in [Kota]. (Saya tinggal di...)
+
+3. KATA KERJA "SEIN" (TO BE)
+Kata kerja "sein" adalah kata kerja paling penting dan bentuknya tidak beraturan (irregular):
+• ich bin      (saya)
+• du bist      (kamu)
+• er/sie/es ist (dia lk/pr/netral)
+• wir sind     (kami/kita)
+• ihr seid     (kalian)
+• sie/Sie sind (mereka / Anda)
+
+4. ATURAN EMAS POSISI KATA KERJA
+Dalam kalimat pernyataan bahasa Jerman, kata kerja (verb) SELALU berada di POSISI KE-2.
+Contoh: "Ich bin Student." (1: Ich, 2: bin, 3: Student).`,
+      cards: [
+        { front: 'Guten Morgen', back: 'Selamat pagi' },
+        { front: 'Entschuldigung', back: 'Permisi / Maaf' },
+        { front: 'Vielen Dank', back: 'Terima kasih banyak' },
+        { front: 'Auf Wiedersehen', back: 'Sampai jumpa (formal)' },
+        { front: 'heißen', back: 'Bernama' },
+        { front: 'wohnen', back: 'Tinggal (menetap)' }
+      ],
       quiz: [
-        { q: 'How do you say "My name is..." in German?', opts: ['Ich heiße...', 'Ich bin aus...', 'Wie geht es...'], ans: 'Ich heiße...' },
-        { q: 'How is "ei" pronounced in "mein"?', opts: ['Like "ee"', 'Like "eye"', 'Like "ay"'], ans: 'Like "eye"' }
+        { q: 'Konjugasi yang benar untuk "ich ___ Student":', opts: ['bist', 'bin', 'ist'], ans: 'bin' },
+        { q: 'Sapaan formal untuk "Sampai jumpa" adalah:', opts: ['Tschüss', 'Auf Wiedersehen', 'Guten Morgen'], ans: 'Auf Wiedersehen' }
       ]
     },
     {
-      id: 'd2', level: 'A1', title: 'Articles: der, die, das',
-      summary: 'Every German noun has a gender. Always learn the article together with the noun.',
-      points: [
-        'der = masculine (der Tisch, der Mann, der Kaffee)',
-        'die = feminine (die Frau, die Sprache, die Lampe) & ALL plurals (die Bücher)',
-        'das = neuter (das Buch, das Haus, das Wasser)'
+      id: 'd2', level: 'A1.1', title: 'Artikel (der, die, das) & Kata Benda',
+      summary: 'Mengenal 3 gender kata benda bahasa Jerman dan pola akhirannya.',
+      yt: 'https://www.youtube.com/results?search_query=Learn+German+der+die+das+rules',
+      web: 'https://www.deutsch-lernen.com/learn-german-online/beginners/lesson_2.php',
+      notepad: `CATATAN MATERI: ARTIKEL DER, DIE, DAS (A1.1)
+============================================
+
+1. ATURAN HURUF KAPITAL
+Semua kata benda (Nomen) dalam bahasa Jerman WAJIB diawali huruf kapital di mana pun posisinya dalam kalimat.
+Contoh: "Ich lese das Buch." (Buku = das Buch, huruf B wajib besar).
+
+2. TIGA GENDER KATA BENDA
+Setiap kata benda punya gender yang harus dihafal sepaket dengan artikelnya:
+• der (Maskulin) → biasanya berakhiran -er, -ig, -ling, serta nama hari, bulan, dan musim.
+• die (Feminin)  → hampir 100% berakhiran -e, -ung, -heit, -keit, -schaft, -tion. Semua bentuk JAMAK (Plural) juga memakai "die".
+• das (Netral)   → biasanya berakhiran -chen, -lein, -ment, -um.
+
+3. ARTIKEL TAK TENTU (SEBUAH) & NEGASI
+• Maskulin: ein / kein  (der Tisch → ein Tisch / kein Tisch)
+• Feminin:  eine / keine (die Lampe → eine Lampe / keine Lampe)
+• Netral:   ein / kein  (das Buch → ein Buch / kein Buch)`,
+      cards: [
+        { front: 'der Tisch', back: 'Meja (maskulin)' },
+        { front: 'die Sprache', back: 'Bahasa (feminin)' },
+        { front: 'das Buch', back: 'Buku (netral)' },
+        { front: 'die Wohnung', back: 'Apartemen / tempat tinggal' },
+        { front: 'das Wasser', back: 'Air' },
+        { front: 'die Zeitung', back: 'Koran' }
       ],
-      yt: 'https://www.youtube.com/results?search_query=Easy+German+der+die+das+rules',
-      web: 'https://learngerman.dw.com/en/nicos-weg/c-36519789',
       quiz: [
-        { q: 'Which article is used for ALL plural nouns in German?', opts: ['der', 'die', 'das'], ans: 'die' },
-        { q: 'Which article goes with "Buch" (book)?', opts: ['der', 'die', 'das'], ans: 'das' }
+        { q: 'Kata benda berakhiran "-ung" (seperti Zeitung) selalu memakai artikel:', opts: ['der', 'die', 'das'], ans: 'die' },
+        { q: 'Semua kata benda dalam bahasa Jerman ditulis dengan:', opts: ['Huruf kecil semua', 'Huruf kapital di awal', 'Garis bawah'], ans: 'Huruf kapital di awal' }
       ]
     },
     {
-      id: 'd3', level: 'A1', title: 'Core Verbs: sein (to be) & haben (to have)',
-      summary: 'Master the two most important irregular verbs in German.',
-      points: [
-        'sein: ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind',
-        'haben: ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben',
-        'Example: Ich bin Student und ich habe ein Buch.'
+      id: 'd3', level: 'A1.2', title: 'Konjugasi Reguler & Kasus Akkusativ',
+      summary: 'Pola akhiran kata kerja (Präsens) dan objek langsung (Akkusativ).',
+      yt: 'https://www.youtube.com/results?search_query=German+Akkusativ+explained+A1',
+      web: 'https://www.germanveryeasy.com/accusative',
+      notepad: `CATATAN MATERI: KONJUGASI & AKKUSATIV (A1.2)
+============================================
+
+1. RUMUS KONJUGASI REGULER (EST-TEN)
+Ambil kata dasar (hilangkan -en), lalu tambahkan akhiran sesuai subjek:
+• ich       → -e   (ich lerne)
+• du        → -st  (du lernst)
+• er/sie/es → -t   (er lernt)
+• wir       → -en  (wir lernen)
+• ihr       → -t   (ihr lernt)
+• sie/Sie   → -en  (sie lernen)
+
+2. KASUS AKKUSATIV (OBJEK LANGSUNG)
+Dipakai saat kata benda menjadi objek yang dikenai pekerjaan (contoh: Saya membeli SEBUAH kopi).
+Kabar baik: HANYA MASKULIN (der) yang berubah!
+• der → den | ein → einen | kein → keinen
+• die → tetap die
+• das → tetap das
+
+3. PREPOSISI WAJIB AKKUSATIV (FUDGO)
+für (untuk), um (sekitar), durch (melalui), gegen (melawan), ohne (tanpa).`,
+      cards: [
+        { front: 'kaufen', back: 'Membeli' },
+        { front: 'suchen', back: 'Mencari' },
+        { front: 'verstehen', back: 'Mengerti' },
+        { front: 'der Schlüssel', back: 'Kunci' },
+        { front: 'ohne', back: 'Tanpa (+ Akkusativ)' },
+        { front: 'bezahlen', back: 'Membayar' }
       ],
-      yt: 'https://www.youtube.com/results?search_query=Learn+German+A1+sein+und+haben',
-      web: 'https://www.vhs-lernportal.de/',
       quiz: [
-        { q: 'Fill in: Du ___ sehr nett. (sein)', opts: ['bin', 'bist', 'ist'], ans: 'bist' },
-        { q: 'Fill in: Er ___ keine Zeit. (haben)', opts: ['habe', 'hast', 'hat'], ans: 'hat' }
+        { q: 'Lengkapi: "Ich trinke ___ (der) Kaffee."', opts: ['der', 'den', 'dem'], ans: 'den' },
+        { q: 'Akhiran reguler untuk subjek "du" adalah:', opts: ['-e', '-st', '-en'], ans: '-st' }
       ]
     },
     {
-      id: 'd4', level: 'A1', title: 'Present Tense & Verb Position 2',
-      summary: 'Conjugate regular verbs and keep the conjugated verb in position 2.',
-      points: [
-        'Endings (lernen): ich lerne, du lernst, er/sie lernt, wir lernen, ihr lernt, sie lernen',
-        'Golden Rule: In normal statements, the conjugated verb is ALWAYS in Position 2.',
-        'Example: Heute lerne ich Deutsch. (Today learn I German.)'
+      id: 'd4', level: 'A2.1', title: 'Perfekt (Lampau) & Dativ',
+      summary: 'Menceritakan kejadian masa lalu dan menggunakan objek tidak langsung.',
+      yt: 'https://www.youtube.com/results?search_query=German+Perfekt+tense+A2',
+      web: 'https://www.germanveryeasy.com/perfekt',
+      notepad: `CATATAN MATERI: PERFEKT & DATIV (A2.1)
+======================================
+
+1. PERFEKT (BENTUK LAMPAU PERCAKAPAN)
+Rumus: haben / sein (posisi 2) + Partizip II (PALING AKHIR kalimat).
+• Pakai "sein" HANYA untuk perpindahan tempat (gehen, fahren, fliegen) atau perubahan kondisi (aufwachen).
+• Mayoritas kata kerja lain pakai "haben".
+Contoh: "Gestern habe ich Pizza gegessen." / "Ich bin nach Berlin gefahren."
+
+2. KASUS DATIV (KEPADA SIAPA?)
+Perubahan artikel di Dativ:
+• der → dem | die → der | das → dem | Plural → den (+n)
+Preposisi wajib Dativ: aus, bei, mit, nach, seit, von, zu.
+Contoh: "Ich fahre mit dem Bus." (der Bus → dem Bus).`,
+      cards: [
+        { front: 'gestern', back: 'Kemarin' },
+        { front: 'gefahren', back: 'Telah pergi/berkendara' },
+        { front: 'gegessen', back: 'Telah makan' },
+        { front: 'seit', back: 'Sejak (+ Dativ)' },
+        { front: 'gefallen', back: 'Menyukai (+ Dativ)' },
+        { front: 'schenken', back: 'Menghadiahi' }
       ],
-      yt: 'https://www.youtube.com/results?search_query=Learn+German+A1+regular+verbs+present+tense',
-      web: 'https://learngerman.dw.com/en/nicos-weg/c-36519789',
       quiz: [
-        { q: 'Where does the conjugated verb go in "Heute ___ ich Deutsch"?', opts: ['Position 1', 'Position 2', 'At the end'], ans: 'Position 2' },
-        { q: 'Fill in: Wir ___ in Berlin. (wohnen)', opts: ['wohne', 'wohnt', 'wohnen'], ans: 'wohnen' }
-      ]
-    },
-    {
-      id: 'd5', level: 'A1', title: 'Numbers, Days & Telling Time',
-      summary: 'Count 0–100, name days of the week, and ask/tell the time.',
-      points: [
-        '21 = einundzwanzig (literally "one-and-twenty")',
-        'Wie spät ist es? — Es ist acht Uhr dreißig (8:30).',
-        'Days use "am": am Montag, am Wochenende.'
-      ],
-      yt: 'https://www.youtube.com/results?search_query=Learn+German+A1+numbers+and+time',
-      web: 'https://learngerman.dw.com/en/nicos-weg/c-36519789',
-      quiz: [
-        { q: 'Which preposition is used with days of the week (___ Montag)?', opts: ['im', 'am', 'um'], ans: 'am' },
-        { q: 'What number is "dreiundzwanzig"?', opts: ['32', '23', '13'], ans: '23' }
-      ]
-    },
-    {
-      id: 'd6', level: 'A1', title: 'The Accusative Case (Akkusativ)',
-      summary: 'Used for the direct object of a sentence—only masculine articles change!',
-      points: [
-        'Masculine changes: der → den, ein → einen, kein → keinen',
-        'Feminine (die), Neuter (das), Plural (die) stay the same.',
-        'Example: Ich trinke den Kaffee. / Ich habe einen Bruder.'
-      ],
-      yt: 'https://www.youtube.com/results?search_query=Easy+German+accusative+case+A1',
-      web: 'https://learngerman.dw.com/en/nicos-weg/c-36519789',
-      quiz: [
-        { q: 'In Accusative, "der Kaffee" becomes:', opts: ['dem Kaffee', 'den Kaffee', 'des Kaffee'], ans: 'den Kaffee' },
-        { q: 'Fill in: Ich kaufe ___ Tisch. (der Tisch)', opts: ['ein', 'eine', 'einen'], ans: 'einen' }
-      ]
-    },
-    {
-      id: 'd7', level: 'A1', title: 'Modal Verbs (können, müssen, wollen)',
-      summary: 'Express ability, necessity, and desire—push the second verb to the end.',
-      points: [
-        'Structure: Subject + Modal Verb (Pos 2) + ... + Infinitive (End)',
-        'Ich kann gut Deutsch sprechen. (I can speak German well.)',
-        'Ich muss heute lernen. (I must study today.)'
-      ],
-      yt: 'https://www.youtube.com/results?search_query=Learn+German+A1+modal+verbs',
-      web: 'https://www.vhs-lernportal.de/',
-      quiz: [
-        { q: 'Where does the main verb go when using a modal verb?', opts: ['Position 2', 'Position 3', 'At the very end'], ans: 'At the very end' },
-        { q: 'Fill in: Ich ___ heute arbeiten. (müssen)', opts: ['muss', 'müsst', 'müssen'], ans: 'muss' }
-      ]
-    },
-    {
-      id: 'd8', level: 'A1', title: 'Separable Verbs (Trennbare Verben)',
-      summary: 'Verbs like aufstehen and einkaufen split in two in the present tense.',
-      points: [
-        'aufstehen (to get up) → Ich stehe um 7 Uhr auf.',
-        'einkaufen (to shop) → Er kauft im Supermarkt ein.',
-        'The prefix kicks to the very end of the sentence.'
-      ],
-      yt: 'https://www.youtube.com/results?search_query=Learn+German+A1+separable+verbs',
-      web: 'https://learngerman.dw.com/en/nicos-weg/c-36519789',
-      quiz: [
-        { q: 'Correct sentence with "aufstehen" (to get up):', opts: ['Ich aufstehe um 7.', 'Ich stehe um 7 auf.', 'Ich auf um 7 stehe.'], ans: 'Ich stehe um 7 auf.' },
-        { q: 'In "Ich rufe dich an", what is the infinitive verb?', opts: ['anrufen', 'rufenan', 'aufrufen'], ans: 'anrufen' }
-      ]
-    },
-    {
-      id: 'd9', level: 'A2', title: 'Perfekt Past Tense (haben + ge-)',
-      summary: 'How Germans talk about the past in everyday speech.',
-      points: [
-        'Formula: haben/sein (Pos 2) + ... + Partizip II (End)',
-        'Regular: machen → gemacht | lernen → gelernt (Ich habe Deutsch gelernt.)',
-        'Movement/change of state uses "sein": Ich bin nach Berlin gefahren.'
-      ],
-      yt: 'https://www.youtube.com/results?search_query=Easy+German+Perfekt+past+tense+A2',
-      web: 'https://learngerman.dw.com/en/nicos-weg/c-36519789',
-      quiz: [
-        { q: 'Which helper verb is used for "fahren" (to drive/go)?', opts: ['haben', 'sein', 'werden'], ans: 'sein' },
-        { q: 'What is the Partizip II of "lernen"?', opts: ['gelernen', 'gelernt', 'lernte'], ans: 'gelernt' }
-      ]
-    },
-    {
-      id: 'd10', level: 'A2', title: 'The Dative Case (Dativ)',
-      summary: 'Used for indirect objects ("to whom") and after mit, nach, bei, seit, von, zu.',
-      points: [
-        'der → dem | die → der | das → dem | plural die → den (+n on noun)',
-        'Dative prepositions: aus, bei, mit, nach, seit, von, zu',
-        'Example: Ich fahre mit dem Bus. / Ich helfe der Frau.'
-      ],
-      yt: 'https://www.youtube.com/results?search_query=Easy+German+Dative+case+A2',
-      web: 'https://learngerman.dw.com/en/nicos-weg/c-36519789',
-      quiz: [
-        { q: 'Fill in: Ich fahre mit ___ Bus. (der Bus)', opts: ['den', 'dem', 'der'], ans: 'dem' },
-        { q: 'In Dative, feminine "die Frau" becomes:', opts: ['dem Frau', 'den Frau', 'der Frau'], ans: 'der Frau' }
-      ]
-    },
-    {
-      id: 'd11', level: 'A2', title: 'Subordinate Clauses: weil & dass',
-      summary: 'Connect ideas smoothly—watch the verb jump to the very end!',
-      points: [
-        'weil (because) & dass (that) kick the conjugated verb to the end.',
-        'Example: Ich lerne Deutsch, weil ich in Deutschland arbeiten möchte.',
-        'Example: Ich glaube, dass Deutsch logisch ist.'
-      ],
-      yt: 'https://www.youtube.com/results?search_query=Learn+German+A2+weil+dass+word+order',
-      web: 'https://www.vhs-lernportal.de/',
-      quiz: [
-        { q: 'Correct word order with "weil":', opts: ['...weil ich habe Zeit.', '...weil ich Zeit habe.', '...weil habe ich Zeit.'], ans: '...weil ich Zeit habe.' },
-        { q: 'What does "dass" mean?', opts: ['because', 'that', 'when'], ans: 'that' }
-      ]
-    },
-    {
-      id: 'd12', level: 'A2', title: 'Reflexive Verbs & Goethe A2 Exam Prep',
-      summary: 'Talk about daily feelings/routines and practice official Goethe A2 tasks.',
-      points: [
-        'sich freuen (to be happy), sich treffen (to meet), sich erinnern (to remember)',
-        'Example: Ich freue mich auf das Wochenende.',
-        'Exam tip: Practice writing a 40-word email covering all 3 bullet points.'
-      ],
-      yt: 'https://www.youtube.com/results?search_query=Goethe+Zertifikat+A2+Sprechen+Schreiben+tips',
-      web: 'https://www.goethe.de/en/spr/kup/prf/prf/gb2.html',
-      quiz: [
-        { q: 'Fill in: Ich freue ___ auf den Urlaub.', opts: ['mich', 'dich', 'sich'], ans: 'mich' },
-        { q: 'In Goethe A2 Writing, what is the #1 rule?', opts: ['Write 500 words', 'Answer all prompt bullet points', 'Use only past tense'], ans: 'Answer all prompt bullet points' }
+        { q: 'Pilih kata bantu yang benar: "Ich ___ nach München geflogen."', opts: ['habe', 'bin', 'war'], ans: 'bin' },
+        { q: 'Artikel feminin "die" berubah menjadi apa di Dativ?', opts: ['dem', 'der', 'den'], ans: 'der' }
       ]
     }
   ];
 
   const ieltsModules = [
     {
-      id: 'i1', level: 'Writing', title: 'Task 2 Essay Blueprint (Band 7+)',
-      summary: 'Master the 4-paragraph structure that examiners love.',
-      points: [
-        'Intro: Paraphrase the prompt + clear thesis statement (2–3 sentences).',
-        'Body 1 & Body 2: Topic sentence → Explanation → Specific Example.',
-        'Conclusion: Summarize main points + restate your opinion (no new ideas).'
+      id: 'i1', level: 'Reading', title: 'Skimming, Scanning & True/False/Not Given',
+      summary: 'Strategi membaca cepat dan membedakan FALSE vs NOT GIVEN.',
+      yt: 'https://www.youtube.com/results?search_query=IELTS+Reading+True+False+Not+Given+E2',
+      web: 'https://ieltsliz.com/ielts-reading-lessons-information-and-tips/',
+      notepad: `STUDY NOTEPAD: IELTS READING (T/F/NG)
+=====================================
+
+1. JANGAN BACA SEMUA KATA!
+Kamu hanya punya 60 menit untuk 40 soal (3 teks panjang).
+• Skimming (2 menit): Baca judul, subjudul, dan kalimat pertama tiap paragraf untuk tahu peta teks.
+• Scanning: Cari kata kunci (nama, tahun, istilah unik) dari soal langsung ke paragraf yang relevan.
+
+2. BEDAKAN TRUE, FALSE, NOT GIVEN
+• TRUE: Makna di soal SAMA dengan teks (hampir selalu diparafrase dengan sinonim).
+• FALSE: Teks secara langsung MENYANGKAL pernyataan di soal.
+• NOT GIVEN: Tidak ada bukti yang mendukung maupun menyangkal. JANGAN pakai pengetahuan pribadimu di luar teks!
+
+3. WASPADAI KATA PEMBATAS (QUALIFIERS)
+Kata seperti "always, only, all, never, exclusively" sering membuat pernyataan jadi FALSE jika teksnya bilang "some" atau "mostly".`,
+      cards: [
+        { front: 'ubiquitous', back: 'Ada di mana-mana' },
+        { front: 'contradict', back: 'Bertentangan dengan' },
+        { front: 'scarce', back: 'Langka / terbatas' },
+        { front: 'predominantly', back: 'Sebagian besar / dominan' },
+        { front: 'plausible', back: 'Masuk akal' },
+        { front: 'arduous', back: 'Sulit dan melelahkan' }
       ],
-      yt: 'https://www.youtube.com/results?search_query=IELTS+Advantage+Task+2+essay+structure',
+      quiz: [
+        { q: 'Jika teks tidak menyebut sama sekali apakah sesuatu benar atau salah, jawabannya:', opts: ['FALSE', 'NOT GIVEN', 'TRUE'], ans: 'NOT GIVEN' },
+        { q: 'Kata "only" atau "always" di soal T/F/NG sering menjadi jebakan karena:', opts: ['Mengubah makna jadi terlalu ekstrem', 'Tidak ada artinya', 'Selalu benar'], ans: 'Mengubah makna jadi terlalu ekstrem' }
+      ]
+    },
+    {
+      id: 'i2', level: 'Writing', title: 'Task 1 Overview & Task 2 PEEL Structure',
+      summary: 'Kerangka menulis akademis untuk menembus Band 7.0+.',
+      yt: 'https://www.youtube.com/results?search_query=IELTS+Writing+Task+2+Band+7+structure',
       web: 'https://ieltsliz.com/ielts-writing-task-2/',
+      notepad: `STUDY NOTEPAD: IELTS WRITING BAND 7+
+====================================
+
+1. TASK 1 (MINIMAL 150 KATA - 20 MENIT)
+• Paragraf 1: Paraphrase soal.
+• Paragraf 2: OVERVIEW (tren utama/tertinggi/terendah TANPA angka detail). Tanpa Overview, skor mentok di Band 5–6!
+• Paragraf 3 & 4: Detail data dengan perbandingan angka. Jangan masukkan opini pribadi.
+
+2. TASK 2 (MINIMAL 250 KATA - 40 MENIT)
+• Intro: Paraphrase topik + Thesis Statement (posisi/opini kamu harus jelas).
+• Body 1 & 2 (Rumus PEEL):
+  - Point: Kalimat ide utama.
+  - Explain: Jelaskan mengapa itu terjadi.
+  - Example: Berikan contoh nyata/spesifik.
+  - Link: Hubungkan kembali ke pertanyaan soal.
+• Conclusion: Rangkum ulang poin utama. DILARANG menambah ide baru di kesimpulan.`,
+      cards: [
+        { front: 'mitigate', back: 'Mengurangi dampak buruk' },
+        { front: 'exacerbate', back: 'Memperparah' },
+        { front: 'detrimental', back: 'Merugikan / berbahaya' },
+        { front: 'plummet', back: 'Anjlok drastis' },
+        { front: 'viable', back: 'Layak / dapat dijalankan' },
+        { front: 'consequently', back: 'Akibatnya / oleh karena itu' }
+      ],
       quiz: [
-        { q: 'How many words minimum should you write for IELTS Task 2?', opts: ['150 words', '250 words', '400 words'], ans: '250 words' },
-        { q: 'Should you introduce brand-new arguments in the conclusion?', opts: ['Yes', 'No', 'Only in Opinion essays'], ans: 'No' }
+        { q: 'Apakah boleh memasukkan argumen baru di paragraf Conclusion?', opts: ['Boleh banget', 'Tidak boleh, cukup rangkum ulang', 'Wajib minimal 2 ide baru'], ans: 'Tidak boleh, cukup rangkum ulang' },
+        { q: 'Kata "exacerbate" berarti:', opts: ['Memperbaiki', 'Memperparah', 'Menghilangkan'], ans: 'Memperparah' }
       ]
     },
     {
-      id: 'i2', level: 'Reading', title: 'Skimming, Scanning & True/False/Not Given',
-      summary: 'Stop reading every word—find answers fast without falling for traps.',
-      points: [
-        'TRUE = text agrees with statement. FALSE = text directly contradicts it.',
-        'NOT GIVEN = information is missing; do NOT use outside knowledge.',
-        'Watch out for qualifiers: "all", "never", "mostly", "only".'
-      ],
-      yt: 'https://www.youtube.com/results?search_query=IELTS+Reading+True+False+Not+Given+tips',
-      web: 'https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests/reading',
-      quiz: [
-        { q: 'If the passage says "some students" and the question says "all students", the answer is:', opts: ['TRUE', 'FALSE', 'NOT GIVEN'], ans: 'FALSE' },
-        { q: 'When is an answer NOT GIVEN?', opts: ['When the text disagrees', 'When the text does not mention it', 'When you are unsure'], ans: 'When the text does not mention it' }
-      ]
-    },
-    {
-      id: 'i3', level: 'Listening', title: 'Listening Section 1–2: Distractors & Spelling',
-      summary: 'Catch self-corrections and lock in easy points in Parts 1 & 2.',
-      points: [
-        'Speakers often change their mind: "Let\'s meet Tuesday... actually, make it Thursday."',
-        'Check word limits strictly (e.g., "NO MORE THAN TWO WORDS AND/OR A NUMBER").',
-        'Spelling counts! Double-check plural "-s" endings.'
-      ],
-      yt: 'https://www.youtube.com/results?search_query=IELTS+Listening+distractors+tips',
-      web: 'https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests/listening',
-      quiz: [
-        { q: 'If the limit is "ONE WORD ONLY", is "two books" marked correct?', opts: ['Yes', 'No', 'Sometimes'], ans: 'No' },
-        { q: 'What is a "distractor" in IELTS Listening?', opts: ['Background noise', 'Wrong info corrected later by the speaker', 'A difficult accent'], ans: 'Wrong info corrected later by the speaker' }
-      ]
-    },
-    {
-      id: 'i4', level: 'Speaking', title: 'Speaking Part 1 & Part 2 (2-Minute Cue Card)',
-      summary: 'Extend your answers naturally without memorizing robotic scripts.',
-      points: [
-        'Part 1: Answer + Reason + Mini-Example (2–4 sentences, not 1 word).',
-        'Part 2: Use your 1-minute prep to jot keywords (Past → Present → Feeling).',
-        'Natural fillers: "That\'s an interesting question...", "To be honest..."'
-      ],
-      yt: 'https://www.youtube.com/results?search_query=IELTS+Speaking+Part+2+Band+7+tips',
+      id: 'i3', level: 'Listening & Speaking', title: 'Distractors & Fluency Strategies',
+      summary: 'Menghindari jebakan audio Listening dan berbicara natural di Speaking.',
+      yt: 'https://www.youtube.com/results?search_query=IELTS+Speaking+Band+7+tips+Part+2+3',
       web: 'https://ieltsliz.com/ielts-speaking-free-lessons-essential-tips/',
-      quiz: [
-        { q: 'How long do you get to prepare for Speaking Part 2?', opts: ['30 seconds', '1 minute', '2 minutes'], ans: '1 minute' },
-        { q: 'Best length for a Speaking Part 1 answer:', opts: ['One word', '2–4 natural sentences', 'A 3-minute speech'], ans: '2–4 natural sentences' }
-      ]
-    },
-    {
-      id: 'i5', level: 'Writing', title: 'Task 2: Discuss Both Views & Opinion',
-      summary: 'Balance both perspectives fairly while making your own stance crystal clear.',
-      points: [
-        'Body 1: Explain View A ("Proponents of this view argue that...").',
-        'Body 2: Explain View B ("Conversely, others contend that...") + why you lean one way.',
-        'State your opinion clearly in BOTH the introduction and conclusion.'
+      notepad: `STUDY NOTEPAD: LISTENING & SPEAKING
+===================================
+
+1. LISTENING DISTRACTORS
+Pembicara sering menyebut jawaban A, lalu meralatnya ("Oh wait, actually...", "Sorry, I meant..."). Jangan langsung berhenti mendengarkan setelah mendengar angka/nama pertama!
+Selalu cek batas kata (misal: NO MORE THAN TWO WORDS) dan ejaan jamak (-s).
+
+2. SPEAKING PART 1, 2, 3
+• Part 1: Jawab langsung + alasan + contoh singkat (2–4 kalimat).
+• Part 2 (Cue Card): Pakai 1 menit persiapan untuk menulis kata kunci (Past → Present → Future/Feeling) agar lancar bicara 2 menit.
+• Part 3: Gunakan struktur AREA (Answer → Reason → Example → Alternative).
+• Jika salah grammar, perbaiki cepat (self-correction) dan terus bicara dengan tenang.`,
+      cards: [
+        { front: 'itinerary', back: 'Rencana perjalanan' },
+        { front: 'reimburse', back: 'Mengganti uang' },
+        { front: 'mandatory', back: 'Wajib' },
+        { front: 'unwind', back: 'Bersantai melepas penat' },
+        { front: 'second to none', back: 'Tiada duanya / terbaik' },
+        { front: 'a double-edged sword', back: 'Pedang bermata dua (plus & minus)' }
       ],
-      yt: 'https://www.youtube.com/results?search_query=IELTS+Advantage+discuss+both+views+essay',
-      web: 'https://ieltsliz.com/ielts-writing-task-2/',
       quiz: [
-        { q: 'Where should your opinion appear in a "Discuss both views and give your opinion" essay?', opts: ['Only in the conclusion', 'In the intro and conclusion', 'Nowhere'], ans: 'In the intro and conclusion' },
-        { q: 'Which linker introduces an opposing viewpoint?', opts: ['Furthermore', 'Conversely', 'For instance'], ans: 'Conversely' }
-      ]
-    },
-    {
-      id: 'i6', level: 'Reading', title: 'Matching Headings & Paraphrasing',
-      summary: 'Match paragraph main ideas—never just match identical words.',
-      points: [
-        'Read the first and last sentences of the paragraph to find the main idea.',
-        'IELTS loves synonyms: "costly" = "expensive", "decline" = "drop".',
-        'Cross off headings as you confirm them to narrow down harder ones.'
-      ],
-      yt: 'https://www.youtube.com/results?search_query=IELTS+Reading+matching+headings+strategy',
-      web: 'https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests/reading',
-      quiz: [
-        { q: 'In Matching Headings, what should you look for?', opts: ['Exact same word', 'The overall main idea of the paragraph', 'The longest heading'], ans: 'The overall main idea of the paragraph' },
-        { q: 'Which is a synonym for "detrimental"?', opts: ['Beneficial', 'Harmful', 'Neutral'], ans: 'Harmful' }
-      ]
-    },
-    {
-      id: 'i7', level: 'Writing', title: 'Task 1 Academic: Describing Trends & Charts',
-      summary: 'Write a clear Overview paragraph—it is the key to Band 7 in Task 1.',
-      points: [
-        'Paragraph 1: Paraphrase the chart title.',
-        'Paragraph 2 (Overview): Highlight 2–3 major trends (NO specific numbers here).',
-        'Useful verbs: surged, rose steadily, plateaued, declined sharply.'
-      ],
-      yt: 'https://www.youtube.com/results?search_query=IELTS+Task+1+Academic+overview+tips',
-      web: 'https://ieltsliz.com/ielts-writing-task-1-lessons-and-tips/',
-      quiz: [
-        { q: 'What is the most important paragraph in IELTS Writing Task 1?', opts: ['The Overview', 'The Conclusion', 'The Title'], ans: 'The Overview' },
-        { q: 'Minimum word count for Task 1:', opts: ['100 words', '150 words', '250 words'], ans: '150 words' }
-      ]
-    },
-    {
-      id: 'i8', level: 'Speaking', title: 'Speaking Part 3 & Full Mock Strategy',
-      summary: 'Answer abstract questions with structure: Point → Explain → Example → Contrast.',
-      points: [
-        'Part 3 asks about society, not just you ("Why do people...?", "How will... change?").',
-        'Use hedging language: "tend to", "in many cases", "it largely depends on".',
-        'Mock habit: Always time yourself (40m Task 2, 20m Task 1, 60m Reading).'
-      ],
-      yt: 'https://www.youtube.com/results?search_query=IELTS+Speaking+Part+3+Band+7+8+strategy',
-      web: 'https://takeielts.britishcouncil.org/take-ielts/prepare/free-ielts-english-practice-tests',
-      quiz: [
-        { q: 'How is Speaking Part 3 different from Part 1?', opts: ['It is about abstract/societal topics', 'It is shorter', 'You get a cue card'], ans: 'It is about abstract/societal topics' },
-        { q: 'How much time should you spend on Writing Task 2?', opts: ['20 minutes', '40 minutes', '60 minutes'], ans: '40 minutes' }
+        { q: 'Berapa lama waktu persiapan untuk Cue Card di Speaking Part 2?', opts: ['30 detik', '1 menit', '3 menit'], ans: '1 menit' },
+        { q: 'Pembicara berkata: "The fee is £40... oh sorry, £45." Jawabannya:', opts: ['£40', '£45', '£85'], ans: '£45' }
       ]
     }
   ];
 
+  function getLesson(type, id) {
+    const arr = type === 'deutsch' ? deutschModules : ieltsModules;
+    return arr.find(m => m.id === id) || arr[0];
+  }
+
   function getDayPlan(day) {
     const dMod = deutschModules[(day - 1) % deutschModules.length];
     const iMod = ieltsModules[(day - 1) % ieltsModules.length];
-    const cycle = day <= 25 ? 'Learn' : (day <= 50 ? 'Drill' : 'Mastery');
     return [
-      { text: `Deutsch (${dMod.level} · ${cycle}): ${dMod.title}`, done: false, track: 'd', lessonType: 'deutsch', lessonId: dMod.id },
-      { text: `IELTS (${iMod.level} · ${cycle}): ${iMod.title}`, done: false, track: 'i', lessonType: 'ielts', lessonId: iMod.id },
-      { text: `Vocab: Flip & pronounce 10 flashcards`, done: false, track: 'd', desk: 'vocab' }
+      { text: `Deutsch (${dMod.level}): ${dMod.title}`, done: false, track: 'd', desk: 'deutsch', lessonType: 'deutsch', lessonId: dMod.id },
+      { text: `IELTS (${iMod.level}): ${iMod.title}`, done: false, track: 'i', desk: 'ielts', lessonType: 'ielts', lessonId: iMod.id },
+      { text: `Vocab Review: Hafalkan kosakata hari ini`, done: false, track: 'd', desk: 'vocab' }
     ];
   }
 
-  function getLesson(type, id) {
-    const pool = type === 'deutsch' ? deutschModules : ieltsModules;
-    return pool.find(m => m.id === id) || pool[0];
-  }
-
-  return { deutschModules, ieltsModules, getDayPlan, getLesson };
+  return { deutschModules, ieltsModules, getLesson, getDayPlan };
 })();
