@@ -1,0 +1,64 @@
+<title>Deutsch + IELTS Command Center</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+  Design plan
+  Color: Ink (text), Paper (surface), Signal Amber (primary accent/streak), Deutsch Gold, IELTS Teal, Status Green — a "mission control" instrument panel: dark slate at night, cool paper by day, two track hues kept consistent everywhere.
+  Type: Space Grotesk (headings, numbers, tabular stats) + Inter (body/UI text).
+  Layout: bento-grid dashboard on Front Desk; persistent sidebar nav on desktop, bottom tab bar on mobile; each other desk is a focused single-column workspace with its own sub-tabs.
+*/
+:root{
+  --bg:#F3F5F9; --surface:#FFFFFF; --surface-2:#EBEEF4; --ink:#12161F; --muted:#5C6578; --line:#DEE3EC;
+  --accent:#C9701E; --accent-ink:#FFFFFF; --accent-soft:#F6E3CC;
+  --deutsch:#93660E; --deutsch-soft:#F3E6C6;
+  --ielts:#0E7A70; --ielts-soft:#D7ECE9;
+  --good:#1F7A42; --good-soft:#DCEFE1;
+  --warn:#C9701E; --warn-soft:#F6E3CC;
+  --danger:#B23B29; --danger-soft:#F7DFDA;
+  --shadow:0 1px 2px rgba(18,22,31,.07), 0 10px 26px -14px rgba(18,22,31,.18);
+  --radius-sm:8px; --radius-md:14px; --radius-lg:20px;
+  --font-display:'Space Grotesk','Segoe UI',sans-serif; --font-body:'Inter','Segoe UI',sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1320; --surface:#161D2C; --surface-2:#1C2434; --ink:#E8ECF3; --muted:#9BA5B8; --line:#2A3348;
+    --accent:#F0A157; --accent-ink:#241200; --accent-soft:#3B2A12;
+    --deutsch:#DBAE4C; --deutsch-soft:#362B10;
+    --ielts:#49C3B5; --ielts-soft:#113430;
+    --good:#4BC27E; --good-soft:#103321;
+    --warn:#F0A157; --warn-soft:#3B2A12;
+    --danger:#E8786A; --danger-soft:#3A1915;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 30px -16px rgba(0,0,0,.65);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1320; --surface:#161D2C; --surface-2:#1C2434; --ink:#E8ECF3; --muted:#9BA5B8; --line:#2A3348;
+  --accent:#F0A157; --accent-ink:#241200; --accent-soft:#3B2A12;
+  --deutsch:#DBAE4C; --deutsch-soft:#362B10;
+  --ielts:#49C3B5; --ielts-soft:#113430;
+  --good:#4BC27E; --good-soft:#103321;
+  --warn:#F0A157; --warn-soft:#3B2A12;
+  --danger:#E8786A; --danger-soft:#3A1915;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 14px 30px -16px rgba(0,0,0,.65);
+  color-scheme:dark;
+}
+*{box-sizing:border-box;}
+body{margin:0; background:var(--bg); color:var(--ink); font-family:var(--font-body); font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased;}
+h1,h2,h3,h4{font-family:var(--font-display); font-weight:600; margin:0 0 4px; text-wrap:balance;}
+p{margin:0 0 10px;}
+.muted{color:var(--muted);}
+.small{font-size:12.5px;}
+button,input,textarea,select{font-family:inherit; font-size:inherit; color:inherit;}
+button{cursor:pointer;}
+a{color:var(--ielts);}
+.icn{display:block; flex:none;}
+[hidden]{display:none!important;}
+::-webkit-scrollbar{width:10px; height:10px;}
+::-webkit-scrollbar-thumb{background:var(--line); border-radius:8px;}
+
+/* ---------- Shell / layout ---------- */
