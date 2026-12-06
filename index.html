@@ -433,8 +433,266 @@
 
   <div id="toast" class="fixed top-4 right-4 z-50 hidden px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-lg"></div>
 
-  <script src="syllabus.js"></script>
   <script>
+    // Built-in Daily Quest & Syllabus Bank (works even without syllabus.js)
+    const QUEST_BANK = {
+      deutsch: [
+        {
+          id: 'd1', level: 'A1.1', title: 'Sapaan, Perkenalan & "sein"',
+          summary: 'Sapaan formal/informal, perkenalan diri, dan posisi kata kerja di kalimat Jerman.',
+          yt: 'https://www.youtube.com/results?search_query=Easy+German+A1+greetings+introduction',
+          web: 'https://learngerman.dw.com/en/nicos-weg/c-36519789',
+          points: [
+            'Sapaan Informal: Hallo! (Halo), Hi!, Tschüss! (Dadah) untuk teman atau orang sebaya.',
+            'Sapaan Formal: Guten Morgen (Pagi), Guten Tag (Siang), Guten Abend (Malam), Auf Wiedersehen (Sampai jumpa).',
+            'Konjugasi "sein": ich bin (saya), du bist (kamu), er/sie/es ist (dia), wir sind (kami), ihr seid (kalian), sie/Sie sind (mereka/Anda).',
+            'Perkenalan: "Ich heiße..." (Nama saya...), "Ich komme aus Indonesien" (Saya berasal dari Indonesia).',
+            'Aturan Emas: Kata kerja (verb) pada kalimat pernyataan selalu berada di POSISI KE-2.'
+          ],
+          cards: [
+            { front: 'Guten Morgen', back: 'Selamat pagi — Guten Morgen, Herr Müller!' },
+            { front: 'Entschuldigung', back: 'Permisi / Maaf — Entschuldigung, wie heißen Sie?' },
+            { front: 'Vielen Dank', back: 'Terima kasih banyak — Vielen Dank für die Hilfe.' },
+            { front: 'Auf Wiedersehen', back: 'Sampai jumpa (formal) — Auf Wiedersehen, bis morgen!' },
+            { front: 'Ich heiße...', back: 'Nama saya... — Ich heiße Budi.' }
+          ],
+          quiz: [
+            { q: 'Konjugasi yang tepat untuk "ich ___ Student":', opts: ['bist', 'bin', 'ist'], ans: 'bin' },
+            { q: 'Sapaan formal untuk "Sampai jumpa" adalah:', opts: ['Tschüss', 'Auf Wiedersehen', 'Guten Morgen'], ans: 'Auf Wiedersehen' }
+          ]
+        },
+        {
+          id: 'd2', level: 'A1.1', title: 'Artikel (der, die, das) & Kata Benda',
+          summary: 'Tiga gender kata benda bahasa Jerman dan huruf kapital wajib pada Nomen.',
+          yt: 'https://www.youtube.com/results?search_query=Learn+German+der+die+das+rules',
+          web: 'https://www.deutsch-lernen.com/learn-german-online/beginners/lesson_2.php',
+          points: [
+            'Semua kata benda (Nomen) WAJIB diawali huruf kapital (contoh: das Buch, der Tisch).',
+            'der = Maskulin (sering berakhiran -er, -ig, -ling, atau nama hari/bulan/musim).',
+            'die = Feminin (sering berakhiran -e, -ung, -heit, -keit, -schaft, -tion) serta semua bentuk Plural.',
+            'das = Netral (sering berakhiran -chen, -lein, -ment, -um).',
+            'Artikel tak tentu (sebuah): ein (maskulin/netral), eine (feminin). Negasi: kein / keine.'
+          ],
+          cards: [
+            { front: 'der Tisch', back: 'Meja (maskulin) — Der Tisch ist groß.' },
+            { front: 'die Sprache', back: 'Bahasa (feminin) — Deutsch ist eine schöne Sprache.' },
+            { front: 'das Buch', back: 'Buku (netral) — Ich lese das Buch.' },
+            { front: 'die Wohnung', back: 'Apartemen / tempat tinggal (feminin) — Die Wohnung ist klein.' },
+            { front: 'das Wasser', back: 'Air (netral) — Ich trinke Wasser.' }
+          ],
+          quiz: [
+            { q: 'Kata benda berakhiran "-ung" biasanya memakai artikel:', opts: ['der', 'die', 'das'], ans: 'die' },
+            { q: 'Penulisan kata benda (Nomen) dalam bahasa Jerman selalu memakai:', opts: ['Huruf kecil semua', 'Huruf kapital di awal', 'Garis bawah'], ans: 'Huruf kapital di awal' }
+          ]
+        },
+        {
+          id: 'd3', level: 'A1.2', title: 'Konjugasi Reguler & "haben"',
+          summary: 'Pola akhiran kata kerja masa kini (Präsens) dan penggunaan "haben".',
+          yt: 'https://www.youtube.com/results?search_query=German+present+tense+conjugation+A1',
+          web: 'https://learngerman.dw.com/en/nicos-weg/c-36519789',
+          points: [
+            'Pola reguler (EST-TEN): ich -e | du -st | er/sie/es -t | wir -en | ihr -t | sie/Sie -en.',
+            'Contoh "lernen": ich lerne, du lernst, er lernt, wir lernen, ihr lernt, sie lernen.',
+            'Konjugasi "haben" (mempunyai): ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben.',
+            'Kalimat tanya Ya/Tidak: Kata kerja dipindah ke POSISI KE-1 ("Hast du Zeit?").',
+            'W-Fragen: Kata tanya di posisi 1, kata kerja tetap di posisi 2.'
+          ],
+          cards: [
+            { front: 'lernen', back: 'Belajar — Ich lerne jeden Tag Deutsch.' },
+            { front: 'arbeiten', back: 'Bekerja — Er arbeitet im Büro.' },
+            { front: 'verstehen', back: 'Mengerti — Ich verstehe das nicht.' },
+            { front: 'die Zeit', back: 'Waktu — Hast du heute Zeit?' },
+            { front: 'brauchen', back: 'Membutuhkan — Ich brauche Hilfe.' }
+          ],
+          quiz: [
+            { q: 'Bentuk yang tepat untuk "du ___ (haben) Zeit":', opts: ['habst', 'hast', 'hat'], ans: 'hast' },
+            { q: 'Akhiran reguler untuk subjek "wir" adalah:', opts: ['-t', '-st', '-en'], ans: '-en' }
+          ]
+        },
+        {
+          id: 'd4', level: 'A1.2', title: 'Kasus Akkusativ (Objek Langsung)',
+          summary: 'Perubahan artikel der -> den pada objek langsung dan preposisi Akkusativ.',
+          yt: 'https://www.youtube.com/results?search_query=German+Akkusativ+explained+A1',
+          web: 'https://www.germanveryeasy.com/accusative',
+          points: [
+            'Akkusativ dipakai untuk objek langsung yang dikenai tindakan.',
+            'Hanya maskulin (der) yang berubah: der -> den | ein -> einen | kein -> keinen.',
+            'Feminin (die/eine) dan Netral (das/ein) tidak berubah di Akkusativ.',
+            'Kata kerja umum dengan Akkusativ: haben, kaufen, suchen, essen, trinken, sehen.',
+            'Preposisi khusus Akkusativ: für (untuk), um (sekitar), durch (melalui), gegen (melawan), ohne (tanpa).'
+          ],
+          cards: [
+            { front: 'kaufen', back: 'Membeli — Ich kaufe einen Kaffee.' },
+            { front: 'suchen', back: 'Mencari — Ich suche den Schlüssel.' },
+            { front: 'ohne', back: 'Tanpa (+ Akkusativ) — Kaffee ohne Zucker, bitte.' },
+            { front: 'der Schlüssel', back: 'Kunci — Wo ist mein Schlüssel?' },
+            { front: 'bezahlen', back: 'Membayar — Ich möchte bitte bezahlen.' }
+          ],
+          quiz: [
+            { q: 'Lengkapi: "Ich trinke ___ (der) Kaffee."', opts: ['der', 'den', 'dem'], ans: 'den' },
+            { q: 'Preposisi "für" selalu diikuti kasus:', opts: ['Nominativ', 'Akkusativ', 'Dativ'], ans: 'Akkusativ' }
+          ]
+        },
+        {
+          id: 'd5', level: 'A2.1', title: 'Perfekt & Dativ Dasar',
+          summary: 'Menceritakan masa lalu dengan haben/sein + Partizip II serta objek Dativ.',
+          yt: 'https://www.youtube.com/results?search_query=German+Perfekt+tense+A2',
+          web: 'https://www.germanveryeasy.com/perfekt',
+          points: [
+            'Perfekt = haben/sein (posisi 2) + Partizip II (di akhir kalimat).',
+            'Pakai "sein" untuk perpindahan tempat (gehen, fahren, fliegen) atau perubahan kondisi.',
+            'Kata kerja berawalan be-, ver-, er- atau -ieren tidak memakai "ge-" (studiert, besucht).',
+            'Dativ menjawab "Wem?" (kepada siapa): der -> dem | die -> der | das -> dem.',
+            'Preposisi wajib Dativ: aus, bei, mit, nach, seit, von, zu.'
+          ],
+          cards: [
+            { front: 'gestern', back: 'Kemarin — Gestern bin ich ins Kino gegangen.' },
+            { front: 'gemacht', back: 'Telah melakukan — Was hast du gemacht?' },
+            { front: 'mit dem Zug', back: 'Dengan kereta — Ich fahre mit dem Zug.' },
+            { front: 'seit', back: 'Sejak (+ Dativ) — Ich lerne seit einem Monat Deutsch.' },
+            { front: 'gefallen', back: 'Menyukai (+ Dativ) — Das Buch gefällt mir.' }
+          ],
+          quiz: [
+            { q: 'Kata bantu yang tepat: "Ich ___ nach Berlin gefahren."', opts: ['habe', 'bin', 'war'], ans: 'bin' },
+            { q: 'Artikel feminin "die" di Dativ menjadi:', opts: ['dem', 'der', 'den'], ans: 'der' }
+          ]
+        }
+      ],
+      ielts: [
+        {
+          id: 'i1', level: 'Reading', title: 'Skimming, Scanning & T/F/NG',
+          summary: 'Membaca cepat dan membedakan FALSE vs NOT GIVEN secara akurat.',
+          yt: 'https://www.youtube.com/results?search_query=IELTS+Reading+True+False+Not+Given+E2',
+          web: 'https://ieltsliz.com/ielts-reading-lessons-information-and-tips/',
+          points: [
+            'Skimming untuk ide utama tiap paragraf; Scanning untuk mencari kata kunci atau sinonim.',
+            'TRUE: Pernyataan sesuai dengan makna di teks (sering diparafrase).',
+            'FALSE: Pernyataan bertentangan langsung dengan fakta di teks.',
+            'NOT GIVEN: Tidak ada informasi cukup untuk memastikan benar atau salah; hindari asumsi pribadi.',
+            'Hati-hati dengan kata ekstrem seperti always, only, all, never.'
+          ],
+          cards: [
+            { front: 'ubiquitous', back: 'Ada di mana-mana — Smartphones have become ubiquitous.' },
+            { front: 'contradict', back: 'Bertentangan dengan — The data contradicts his theory.' },
+            { front: 'scarce', back: 'Langka / terbatas — Clean water is scarce in that region.' },
+            { front: 'predominantly', back: 'Sebagian besar / dominan — The area is predominantly rural.' },
+            { front: 'plausible', back: 'Masuk akal — That is a plausible explanation.' }
+          ],
+          quiz: [
+            { q: 'Jika teks tidak menyebut sama sekali, jawabannya:', opts: ['FALSE', 'NOT GIVEN', 'TRUE'], ans: 'NOT GIVEN' },
+            { q: 'Kata "only" atau "always" di soal T/F/NG sering menjadi:', opts: ['Pemicu jebakan ekstrem', 'Penanda pasti TRUE', 'Tidak berpengaruh'], ans: 'Pemicu jebakan ekstrem' }
+          ]
+        },
+        {
+          id: 'i2', level: 'Listening', title: 'Distractors & Section Predictions',
+          summary: 'Menghindari ralat pembicara dan memprediksi jawaban sebelum audio mulai.',
+          yt: 'https://www.youtube.com/results?search_query=IELTS+Listening+distractors+tips',
+          web: 'https://ieltsliz.com/ielts-listening/',
+          points: [
+            'Manfaatkan jeda sebelum audio untuk memprediksi jenis kata (angka, nama, kata benda).',
+            'Waspadai distractor: pembicara sering menyebut opsi awal lalu meralat ("actually...", "sorry, I meant...").',
+            'Patuhi batas kata (misal: NO MORE THAN TWO WORDS AND/OR A NUMBER).',
+            'Perhatikan ejaan dan bentuk jamak (-s) karena memengaruhi ketepatan jawaban.'
+          ],
+          cards: [
+            { front: 'itinerary', back: 'Rencana perjalanan — Let us check the travel itinerary.' },
+            { front: 'accommodation', back: 'Penginapan / tempat tinggal — Student accommodation is limited.' },
+            { front: 'reimburse', back: 'Mengganti uang — The university will reimburse travel costs.' },
+            { front: 'mandatory', back: 'Wajib — Attendance at the orientation is mandatory.' },
+            { front: 'fluctuate', back: 'Naik-turun / berfluktuasi — Prices fluctuate throughout the year.' }
+          ],
+          quiz: [
+            { q: 'Pembicara: "Price was $30... oh sorry, it is $35 now." Jawaban yang benar:', opts: ['$30', '$35', '$65'], ans: '$35' },
+            { q: 'Sebelum audio diputar, sebaiknya kita:', opts: ['Prediksi jenis kata & keyword', 'Tutup soal', 'Lewati instruksi'], ans: 'Prediksi jenis kata & keyword' }
+          ]
+        },
+        {
+          id: 'i3', level: 'Writing Task 1', title: 'Overview & Describing Trends',
+          summary: 'Struktur 4 paragraf Task 1 dan kosakata perubahan data.',
+          yt: 'https://www.youtube.com/results?search_query=IELTS+Writing+Task+1+Academic+Band+7',
+          web: 'https://ieltsliz.com/ielts-writing-task-1-lessons-and-tips/',
+          points: [
+            'Struktur 4 paragraf: Paraphrase -> Overview (tren utama tanpa angka rinci) -> Body 1 -> Body 2.',
+            'Overview sangat krusial untuk skor Task Achievement.',
+            'Hanya laporkan fakta data; jangan masukkan opini pribadi di Task 1.',
+            'Gunakan variasi kata kerja & adverb: rose sharply, declined gradually, remained stable.'
+          ],
+          cards: [
+            { front: 'soar / surge', back: 'Melonjak tajam — Online sales surged in 2020.' },
+            { front: 'plummet', back: 'Anjlok drastis — Tourism numbers plummeted.' },
+            { front: 'plateau', back: 'Mendatar / stagnan — Growth plateaued at 40%.' },
+            { front: 'account for', back: 'Mencakup persentase — Coal accounted for 30% of energy.' },
+            { front: 'respectively', back: 'Secara berturut-turut — Costs were $10 and $20, respectively.' }
+          ],
+          quiz: [
+            { q: 'Di paragraf Overview Task 1, sebaiknya kita:', opts: ['Menulis tren utama tanpa detail angka', 'Menyalin semua angka tabel', 'Menulis opini pribadi'], ans: 'Menulis tren utama tanpa detail angka' },
+            { q: 'Kata untuk menyatakan "anjlok drastis" adalah:', opts: ['plummet', 'plateau', 'fluctuate'], ans: 'plummet' }
+          ]
+        },
+        {
+          id: 'i4', level: 'Writing Task 2', title: 'Essay Structure & PEEL',
+          summary: 'Membangun argumen koheren dan bahasa akademis untuk Task 2.',
+          yt: 'https://www.youtube.com/results?search_query=IELTS+Writing+Task+2+Band+7+structure',
+          web: 'https://ieltsliz.com/ielts-writing-task-2/',
+          points: [
+            'Struktur 4 paragraf: Intro (Paraphrase + Thesis) -> Body 1 -> Body 2 -> Conclusion (ringkasan saja).',
+            'Gunakan pola PEEL: Point -> Explain -> Example -> Link.',
+            'Hindari kontraksi/slang informal (don’t, can’t, kids); gunakan bentuk akademis.',
+            'Target minimal 250 kata dalam waktu sekitar 40 menit.'
+          ],
+          cards: [
+            { front: 'mitigate', back: 'Mengurangi dampak buruk — Policies to mitigate climate change.' },
+            { front: 'exacerbate', back: 'Memperparah — Traffic jams exacerbate air pollution.' },
+            { front: 'detrimental', back: 'Merugikan / berbahaya — Excessive screen time is detrimental to health.' },
+            { front: 'viable', back: 'Layak / dapat dijalankan — Solar power is a viable alternative.' },
+            { front: 'consequently', back: 'Akibatnya / oleh karena itu — Costs rose; consequently, demand fell.' }
+          ],
+          quiz: [
+            { q: 'Apakah boleh menambah argumen baru di Conclusion?', opts: ['Tidak, cukup ringkas ulang', 'Ya, wajib 2 ide baru', 'Bebas'], ans: 'Tidak, cukup ringkas ulang' },
+            { q: 'Kata "exacerbate" berarti:', opts: ['Memperbaiki', 'Memperparah', 'Menghilangkan'], ans: 'Memperparah' }
+          ]
+        },
+        {
+          id: 'i5', level: 'Speaking', title: 'Part 1, 2 & 3 Fluency',
+          summary: 'Menjawab luwes dengan alasan, contoh, dan struktur yang jelas.',
+          yt: 'https://www.youtube.com/results?search_query=IELTS+Speaking+Band+7+tips+Part+2+3',
+          web: 'https://ieltsliz.com/ielts-speaking-free-lessons-essential-tips/',
+          points: [
+            'Part 1: Jawab langsung lalu beri alasan atau contoh singkat (2–4 kalimat).',
+            'Part 2: Pakai 1 menit persiapan untuk mencatat poin kunci (Past -> Present -> Future).',
+            'Part 3: Jawab pertanyaan abstrak dengan alasan, contoh, dan sudut pandang pembanding.',
+            'Fluency berarti berbicara lancar dan terarah, bukan terburu-buru.'
+          ],
+          cards: [
+            { front: 'second to none', back: 'Tiada duanya / terbaik — The street food there is second to none.' },
+            { front: 'a double-edged sword', back: 'Pedang bermata dua (ada plus & minus) — Social media is a double-edged sword.' },
+            { front: 'unwind', back: 'Bersantai melepas penat — I listen to music to unwind after work.' },
+            { front: 'in the long run', back: 'Dalam jangka panjang — Learning German will pay off in the long run.' },
+            { front: 'bear in mind', back: 'Perlu diingat — We must bear in mind the environmental cost.' }
+          ],
+          quiz: [
+            { q: 'Berapa lama waktu persiapan Cue Card di Speaking Part 2?', opts: ['30 detik', '1 menit', '3 menit'], ans: '1 menit' },
+            { q: 'Ungkapan "a double-edged sword" berarti sesuatu yang:', opts: ['Punya dampak positif sekaligus negatif', 'Sangat mahal', 'Sangat mudah'], ans: 'Punya dampak positif sekaligus negatif' }
+          ]
+        }
+      ]
+    };
+
+    function getQuestLesson(type, id) {
+      const pool = QUEST_BANK[type === 'ielts' ? 'ielts' : 'deutsch'];
+      return pool.find(m => m.id === id) || pool[0];
+    }
+
+    function getQuestDayPlan(day) {
+      const dMod = QUEST_BANK.deutsch[(day - 1) % QUEST_BANK.deutsch.length];
+      const iMod = QUEST_BANK.ielts[(day - 1) % QUEST_BANK.ielts.length];
+      return [
+        { text: `Deutsch (${dMod.level}): ${dMod.title}`, done: false, track: 'd', desk: 'deutsch', lessonType: 'deutsch', lessonId: dMod.id },
+        { text: `IELTS (${iMod.level}): ${iMod.title}`, done: false, track: 'i', desk: 'ielts', lessonType: 'ielts', lessonId: iMod.id },
+        { text: `Vocab Review: Hafalkan kosakata hari ini`, done: false, track: 'd', desk: 'vocab', lessonType: 'deutsch', lessonId: dMod.id }
+      ];
+    }
+
     // Standardized 60-Question Exam Bank (15 x 4 sections per exam)
     const EXAM_BANK = {
       ielts: {
@@ -578,7 +836,7 @@
       }
     };
 
-    const STORE_KEY = 'cmd_center_75_v5';
+    const STORE_KEY = 'cmd_center_75_v6';
     const AVATARS = ['🦊','🦉','🐱','🐼','🐻','🤖','🐸','🦁','🐨','🐧','🦄','🐙'];
     const starterCards = [
       { lang:'Deutsch', word:'der Tisch', mean:'Meja (maskulin)' },
@@ -591,10 +849,7 @@
     function buildCal() {
       const c = {};
       for (let d = 1; d <= 75; d++) {
-        c[d] = window.SYLLABUS ? window.SYLLABUS.getDayPlan(d) : [
-          { text:`Deutsch Day ${d}`, done:false, track:'d', desk:'deutsch' },
-          { text:`IELTS Day ${d}`, done:false, track:'i', desk:'ielts' }
-        ];
+        c[d] = getQuestDayPlan(d);
       }
       return c;
     }
@@ -613,6 +868,9 @@
     if (!db.examHistory) db.examHistory = [];
     if (!db.lessonNotes) db.lessonNotes = {};
     if (!db.lessonMastery) db.lessonMastery = {};
+    for (let d = 1; d <= 75; d++) {
+      if (!Array.isArray(db.cal[d]) || !db.cal[d].length) db.cal[d] = getQuestDayPlan(d);
+    }
 
     let selDay = db.profile.day || 1, cIdx = 0, flipped = false, vocabReverse = false;
     let tempAvatar = db.profile.avatar || '🦊';
@@ -966,12 +1224,11 @@
     }
 
     function openLesson(type, id, day = null, taskIdx = null) {
-      if (!window.SYLLABUS) return alert('Make sure syllabus.js is in your repository.');
-      const mod = window.SYLLABUS.getLesson(type, id);
-      activeLesson = mod; activeLessonType = type;
+      const mod = getQuestLesson(type, id);
+      activeLesson = mod; activeLessonType = type || 'deutsch';
       activeMissionRef = (day !== null && taskIdx !== null) ? { day, taskIdx } : null;
 
-      document.getElementById('lBadge').textContent = `${type.toUpperCase()} · ${mod.level}`;
+      document.getElementById('lBadge').textContent = `${activeLessonType.toUpperCase()} · ${mod.level}`;
       document.getElementById('lTitle').textContent = mod.title;
       document.getElementById('lSummary').textContent = mod.summary;
       document.getElementById('lPersonalNote').value = db.lessonNotes[mod.id] || '';
@@ -1003,8 +1260,9 @@
     }
     function completeLessonMission() {
       if (activeMissionRef) {
-        const t = db.cal[activeMissionRef.day][activeMissionRef.taskIdx];
-        if (!t.done) { t.done = true; db.xp += 20; persist(); renderAll(); showToast('Quest complete! +20 XP'); }
+        const list = db.cal[activeMissionRef.day] || [];
+        const t = list[activeMissionRef.taskIdx];
+        if (t && !t.done) { t.done = true; db.xp += 20; persist(); renderAll(); showToast('Quest complete! +20 XP'); }
       }
       closeLesson();
     }
@@ -1022,9 +1280,11 @@
       const t = db.cal[day][idx]; t.done = !t.done; db.xp = Math.max(0, db.xp + (t.done ? 15 : -15)); persist(); renderAll();
     }
     function launchTask(day, idx) {
-      const t = db.cal[day][idx];
-      if (t.lessonType && t.lessonId) openLesson(t.lessonType, t.lessonId, day, idx);
-      else switchDesk(t.desk || 'vocab');
+      const t = db.cal[day][idx] || {};
+      const fallbackPlan = getQuestDayPlan(day)[idx] || getQuestDayPlan(day)[0];
+      const lType = t.lessonType || fallbackPlan.lessonType || 'deutsch';
+      const lId = t.lessonId || fallbackPlan.lessonId || 'd1';
+      openLesson(lType, lId, day, idx);
     }
 
     function renderAll() {
@@ -1075,22 +1335,21 @@
         ? db.examHistory.map(h => `<div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 flex justify-between"><span><strong>${h.name}</strong> (${h.mode}) · ${h.date}</span><span class="font-bold text-emerald-400">${h.result}</span></div>`).join('')
         : 'Belum ada riwayat ujian.';
 
-      if (window.SYLLABUS) {
-        document.getElementById('deutschSyllabusList').innerHTML = window.SYLLABUS.deutschModules.map(m => `
-          <button onclick="openLesson('deutsch','${m.id}')" class="text-left p-3 rounded-xl bg-slate-100 dark:bg-slate-800/70 hover:ring-2 hover:ring-amber-500">
-            <span class="text-[10px] font-bold text-amber-500">${m.level}</span>
-            <div class="font-semibold">${m.title}</div>
-            <div class="text-xs text-slate-400 mt-0.5">${m.summary}</div>
-          </button>
-        `).join('');
-        document.getElementById('ieltsSyllabusList').innerHTML = window.SYLLABUS.ieltsModules.map(m => `
-          <button onclick="openLesson('ielts','${m.id}')" class="text-left p-3 rounded-xl bg-slate-100 dark:bg-slate-800/70 hover:ring-2 hover:ring-teal-500">
-            <span class="text-[10px] font-bold text-teal-400">${m.level}</span>
-            <div class="font-semibold">${m.title}</div>
-            <div class="text-xs text-slate-400 mt-0.5">${m.summary}</div>
-          </button>
-        `).join('');
-      }
+      document.getElementById('deutschSyllabusList').innerHTML = QUEST_BANK.deutsch.map(m => `
+        <button onclick="openLesson('deutsch','${m.id}')" class="text-left p-3 rounded-xl bg-slate-100 dark:bg-slate-800/70 hover:ring-2 hover:ring-amber-500">
+          <span class="text-[10px] font-bold text-amber-500">${m.level}</span>
+          <div class="font-semibold">${m.title}</div>
+          <div class="text-xs text-slate-400 mt-0.5">${m.summary}</div>
+        </button>
+      `).join('');
+      document.getElementById('ieltsSyllabusList').innerHTML = QUEST_BANK.ielts.map(m => `
+        <button onclick="openLesson('ielts','${m.id}')" class="text-left p-3 rounded-xl bg-slate-100 dark:bg-slate-800/70 hover:ring-2 hover:ring-teal-500">
+          <span class="text-[10px] font-bold text-teal-400">${m.level}</span>
+          <div class="font-semibold">${m.title}</div>
+          <div class="text-xs text-slate-400 mt-0.5">${m.summary}</div>
+        </button>
+      `).join('');
+
       renderMocks(); renderVocab(); renderNotes(); renderCal();
     }
 
@@ -1133,7 +1392,7 @@
     }
     function addCalTask() {
       const inp = document.getElementById('customTaskIn'); if (!inp.value.trim()) return;
-      db.cal[selDay].push({ text: inp.value.trim(), done:false, track:'d', desk:'notes' }); inp.value = ''; persist(); renderAll();
+      db.cal[selDay].push({ text: inp.value.trim(), done:false, track:'d', desk:'notes', lessonType:'deutsch', lessonId:'d1' }); inp.value = ''; persist(); renderAll();
     }
 
     function toggleVocabDirection() {
