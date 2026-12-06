@@ -51,7 +51,7 @@
             </button>
             <div>
               <h1 id="deskTitle" class="text-lg md:text-xl font-bold leading-tight">Front Desk</h1>
-              <p id="headerMoodLine" class="text-xs text-slate-500 dark:text-slate-400">Day 1 · Tap avatar to edit profile</p>
+              <p id="headerMoodLine" class="text-xs text-slate-500 dark:text-slate-400">Day 1 · IELTS Target Band 7.5 · Deutsch A1→A2</p>
             </div>
           </div>
 
@@ -93,12 +93,12 @@
             <div id="streakStatus" class="text-xs mt-1 text-slate-400">Complete 1 task today</div>
           </div>
           <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-4">
-            <div class="text-xs text-slate-400">Deutsch (0 → A2)</div>
+            <div class="text-xs text-slate-400">Deutsch (0 → A2 · 4 Skills)</div>
             <div id="dPct" class="text-2xl font-bold text-amber-500 mt-1">0%</div>
             <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full mt-2 overflow-hidden"><div id="dBar" class="h-full bg-amber-500" style="width:0%"></div></div>
           </div>
           <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-4">
-            <div class="text-xs text-slate-400">IELTS (B1 → <span id="targetSpan">7.0</span>)</div>
+            <div class="text-xs text-slate-400">IELTS B2–C1 (Target Band <span id="targetSpan">7.5</span>)</div>
             <div id="iPct" class="text-2xl font-bold text-teal-400 mt-1">0%</div>
             <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full mt-2 overflow-hidden"><div id="iBar" class="h-full bg-teal-400" style="width:0%"></div></div>
           </div>
@@ -108,7 +108,7 @@
         <div class="bg-gradient-to-r from-amber-500/15 via-cardbg to-teal-500/15 border border-amber-500/30 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <div class="text-xs font-bold text-amber-500 uppercase tracking-wider">🎯 Simulasi Ujian Terstandarisasi (60 Soal)</div>
-            <div class="font-bold text-sm mt-0.5">IELTS Academic (165m) & Goethe-Zertifikat A2 (105m)</div>
+            <div class="font-bold text-sm mt-0.5">IELTS Academic (165m · Target 7.5) & Goethe-Zertifikat A2 (105m)</div>
             <div class="text-xs text-slate-400">Pilih Mode Asli (No Pause) atau Mode Santuy (Bisa Pause)</div>
           </div>
           <button onclick="switchDesk('exam')" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs shrink-0">Buka Simulasi Ujian →</button>
@@ -116,7 +116,7 @@
 
         <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5">
           <div class="flex justify-between items-center mb-3">
-            <h2 id="missionTitle" class="font-bold">Day 1 Mission</h2>
+            <h2 id="missionTitle" class="font-bold">Day 1 Mission (R · L · W · S)</h2>
             <span id="modePill" class="text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 font-semibold">Standard</span>
           </div>
           <div id="missionList" class="space-y-2 text-sm"></div>
@@ -139,7 +139,7 @@
         <div id="examLobby" class="space-y-4">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5 space-y-3">
-              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400">60 SOAL · 165 MENIT</span>
+              <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400">60 SOAL · 165 MENIT · TARGET 7.5</span>
               <h2 class="text-lg font-bold">IELTS Academic Full Mock</h2>
               <p class="text-xs text-slate-400">15 Listening · 15 Reading · 15 Writing · 15 Speaking (total 60 soal standar).</p>
               <div class="grid grid-cols-2 gap-2 pt-2">
@@ -206,7 +206,7 @@
       <!-- DEUTSCH DESK -->
       <section id="desk-deutsch" class="desk hidden space-y-4">
         <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5">
-          <h2 class="font-bold text-lg mb-3">Deutsch Syllabus (0 → A2) — Tap any lesson</h2>
+          <h2 class="font-bold text-lg mb-3">Deutsch Syllabus (0 → A2 · Reading, Listening, Writing, Speaking)</h2>
           <div id="deutschSyllabusList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-sm"></div>
         </div>
       </section>
@@ -214,21 +214,21 @@
       <!-- IELTS DESK -->
       <section id="desk-ielts" class="desk hidden space-y-4">
         <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5">
-          <h2 class="font-bold text-lg mb-3">IELTS Syllabus — Tap any lesson</h2>
+          <h2 class="font-bold text-lg mb-3">IELTS B2–C1 Syllabus (Target Overall Band 7.5)</h2>
           <div id="ieltsSyllabusList" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-sm"></div>
         </div>
 
         <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5 space-y-3">
-          <h2 class="font-bold">Writing Lab</h2>
+          <h2 class="font-bold">Writing Lab (Band 7.5+ C1 Nuance)</h2>
           <div class="flex flex-wrap gap-1.5">
-            <button onclick="insertPhrase('Proponents of this view argue that ')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800">+ Proponents argue...</button>
-            <button onclick="insertPhrase('Conversely, it is often contended that ')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800">+ Conversely...</button>
-            <button onclick="insertPhrase('In my view, a balanced approach ')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800">+ In my view...</button>
+            <button onclick="insertPhrase('While this argument carries weight, it overlooks ')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800">+ While this carries weight...</button>
+            <button onclick="insertPhrase('A more nuanced reading of the evidence suggests ')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800">+ Nuanced reading...</button>
+            <button onclick="insertPhrase('Consequently, short-term gains may come at the expense of ')" class="text-xs px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800">+ Trade-off C1...</button>
           </div>
-          <textarea id="essayBox" rows="5" oninput="countWords()" placeholder="Write your IELTS Task 2 response..." class="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-borderdark text-sm"></textarea>
+          <textarea id="essayBox" rows="5" oninput="countWords()" placeholder="Write your IELTS Task 2 response (aiming for Band 7.5+)..." class="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-borderdark text-sm"></textarea>
           <div class="flex flex-wrap justify-between items-center gap-2">
-            <span id="wordStat" class="text-xs text-slate-400">Words: 0 (Target: 250+)</span>
-            <button onclick="copyEssayAI()" class="px-3 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-semibold">Copy for Free AI Grading</button>
+            <span id="wordStat" class="text-xs text-slate-400">Words: 0 (Target: 250–300+)</span>
+            <button onclick="copyEssayAI()" class="px-3 py-1.5 rounded-xl bg-teal-600 text-white text-xs font-semibold">Copy for Band 7.5 Grading</button>
           </div>
         </div>
 
@@ -353,7 +353,7 @@
           </div>
           <div>
             <label class="text-xs text-slate-400">IELTS Target Band</label>
-            <input id="pTarget" type="text" placeholder="7.0" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-borderdark text-sm" />
+            <input id="pTarget" type="text" placeholder="7.5" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-borderdark text-sm" />
           </div>
         </div>
       </div>
@@ -361,38 +361,79 @@
     </div>
   </div>
 
-  <!-- INTERACTIVE DAILY QUEST MODAL -->
+  <!-- INTERACTIVE DAILY QUEST MODAL (4 SKILLS + VOCAB CARDS) -->
   <div id="lessonModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 space-y-4">
+    <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-5 space-y-4">
       <div class="flex justify-between items-start gap-3">
         <div>
-          <span id="lBadge" class="text-xs px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-500 font-bold">A1</span>
+          <span id="lBadge" class="text-xs px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-500 font-bold">LEVEL</span>
           <h2 id="lTitle" class="text-lg font-bold mt-2">Lesson Title</h2>
           <p id="lSummary" class="text-xs text-slate-400 mt-1"></p>
         </div>
         <button onclick="closeLesson()" class="text-slate-400 hover:text-white text-xl font-bold px-2">×</button>
       </div>
 
-      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
-        <button onclick="switchLessonTab('notes')" id="ltab-notes" class="py-2 rounded-lg bg-amber-500 text-slate-950">📝 Notepad Materi</button>
-        <button onclick="switchLessonTab('cards')" id="ltab-cards" class="py-2 rounded-lg text-slate-400">🗂️ Vocab Cards</button>
-        <button onclick="switchLessonTab('quiz')" id="ltab-quiz" class="py-2 rounded-lg text-slate-400">⚡ Quiz & Media</button>
+      <!-- 4 Skills + Vocab Tabs -->
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
+        <button onclick="switchLessonTab('rl')" id="ltab-rl" class="py-2 px-1.5 rounded-lg bg-amber-500 text-slate-950">📖 Read & Listen</button>
+        <button onclick="switchLessonTab('writing')" id="ltab-writing" class="py-2 px-1.5 rounded-lg text-slate-400">✍️ Writing</button>
+        <button onclick="switchLessonTab('speaking')" id="ltab-speaking" class="py-2 px-1.5 rounded-lg text-slate-400">🗣️ Speaking</button>
+        <button onclick="switchLessonTab('cards')" id="ltab-cards" class="py-2 px-1.5 rounded-lg text-slate-400">🗂️ Vocab Cards</button>
+        <button onclick="switchLessonTab('media')" id="ltab-media" class="py-2 px-1.5 rounded-lg text-slate-400 col-span-2 sm:col-span-1">⚡ Media</button>
       </div>
 
-      <div id="lpanel-notes" class="space-y-3">
+      <!-- TAB 1: READING & LISTENING (NOTEPAD) -->
+      <div id="lpanel-rl" class="space-y-3">
         <div class="rounded-2xl bg-amber-50 dark:bg-slate-900/90 border-l-4 border-amber-500 p-4 space-y-2.5 shadow-inner">
           <div class="flex justify-between items-center border-b border-amber-500/20 pb-2">
-            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">📒 Catatan Pembelajaran Hari Ini</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">📒 Reading & Listening Notepad</span>
             <span id="lMasteryCount" class="text-xs font-bold text-emerald-500">0/0 Paham</span>
           </div>
           <div id="lPoints" class="space-y-2 text-sm leading-relaxed"></div>
         </div>
-        <div class="pt-1 space-y-1.5">
-          <label class="text-xs font-bold text-amber-500">✍️ Tambahan Catatan Pribadiku (Auto-save)</label>
-          <textarea id="lPersonalNote" rows="3" oninput="savePersonalLessonNote()" placeholder="Tulis contoh kalimat versimu sendiri atau catatan penting lainnya..." class="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-borderdark text-xs"></textarea>
+
+        <div class="p-3.5 rounded-2xl bg-slate-100 dark:bg-slate-800/70 space-y-2 text-xs">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-teal-400 uppercase">🎧 Listening Drill</span>
+            <button onclick="speakListeningDrill()" class="px-3 py-1 rounded-lg bg-teal-600 text-white font-bold">🔊 Putar Audio</button>
+          </div>
+          <p id="lListenText" class="italic text-slate-300 leading-relaxed"></p>
+          <div id="lListenQ" class="font-semibold pt-1"></div>
+          <div id="lListenOpts" class="flex flex-wrap gap-1.5"></div>
+          <div id="lListenFeedback" class="font-semibold"></div>
+        </div>
+
+        <div class="space-y-1">
+          <label class="text-xs font-bold text-amber-500">✍️ Catatan Pribadiku (Auto-save)</label>
+          <textarea id="lPersonalNote" rows="2" oninput="savePersonalLessonNote()" placeholder="Tulis ringkasan atau poin penting hari ini..." class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-borderdark text-xs"></textarea>
         </div>
       </div>
 
+      <!-- TAB 2: WRITING -->
+      <div id="lpanel-writing" class="hidden space-y-3">
+        <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/70 border-l-4 border-teal-500 space-y-2 text-xs">
+          <div class="font-bold text-teal-400 uppercase">✍️ Writing Focus & Prompt</div>
+          <p id="lWritingGuide" class="text-slate-300 leading-relaxed"></p>
+          <div id="lWritingPrompt" class="font-semibold text-amber-400 pt-1"></div>
+        </div>
+        <textarea id="lWritingInput" rows="4" oninput="saveSkillDraft('writing', this.value)" placeholder="Tulis draf paragraf / kalimat latihan writing di sini..." class="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-borderdark text-xs"></textarea>
+        <div id="lWritingModel" class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-xs text-emerald-300"></div>
+      </div>
+
+      <!-- TAB 3: SPEAKING -->
+      <div id="lpanel-speaking" class="hidden space-y-3">
+        <div class="p-4 rounded-2xl bg-slate-100 dark:bg-slate-800/70 border-l-4 border-amber-500 space-y-2.5 text-xs">
+          <div class="flex justify-between items-center">
+            <span class="font-bold text-amber-500 uppercase">🗣️ Speaking Prompt & Model</span>
+            <button onclick="speakSpeakingModel()" class="px-3 py-1 rounded-lg bg-amber-500 text-slate-950 font-bold">🔊 Dengar Model</button>
+          </div>
+          <div id="lSpeakingPrompt" class="font-semibold text-sm"></div>
+          <div id="lSpeakingModel" class="p-2.5 rounded-xl bg-slate-200/70 dark:bg-slate-900/80 text-slate-300 leading-relaxed"></div>
+        </div>
+        <textarea id="lSpeakingNotes" rows="3" oninput="saveSkillDraft('speaking', this.value)" placeholder="Catat poin utama (keywords) sebelum kamu latihan bicara lantang..." class="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-borderdark text-xs"></textarea>
+      </div>
+
+      <!-- TAB 4: VOCAB FLASHCARDS (REVERSIBLE) -->
       <div id="lpanel-cards" class="hidden space-y-3 text-center">
         <div class="flex flex-wrap justify-between items-center gap-2 text-xs">
           <span id="lqCardCounter" class="text-slate-400 font-semibold">Vocab 1 / 5</span>
@@ -413,15 +454,13 @@
         </div>
       </div>
 
-      <div id="lpanel-quiz" class="hidden space-y-4">
+      <!-- TAB 5: MEDIA & LINKS -->
+      <div id="lpanel-media" class="hidden space-y-3">
         <div class="flex flex-wrap gap-2">
           <a id="lYt" href="#" target="_blank" class="flex-1 text-center px-3 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">▶ Watch on YouTube</a>
           <a id="lWeb" href="#" target="_blank" class="flex-1 text-center px-3 py-2.5 rounded-xl bg-teal-600 text-white text-xs font-bold">🌐 Open Web Material</a>
         </div>
-        <div class="space-y-3">
-          <div class="text-xs font-bold uppercase tracking-wider text-amber-500">Quick Lesson Quiz</div>
-          <div id="lQuizBox" class="space-y-3 text-sm"></div>
-        </div>
+        <p class="text-xs text-slate-400">Gunakan tombol di atas untuk memperdalam video atau latihan web resmi sesuai topik hari ini.</p>
       </div>
 
       <div class="flex justify-between items-center pt-3 border-t border-slate-200 dark:border-borderdark">
@@ -434,245 +473,299 @@
   <div id="toast" class="fixed top-4 right-4 z-50 hidden px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-lg"></div>
 
   <script>
-    // Built-in Daily Quest & Syllabus Bank (works even without syllabus.js)
+    // Daily Quest Bank: Deutsch (0->A2) & IELTS (B2-C1, Target Band 7.5), each with R, L, W, S + Vocab Cards
     const QUEST_BANK = {
       deutsch: [
         {
-          id: 'd1', level: 'A1.1', title: 'Sapaan, Perkenalan & "sein"',
-          summary: 'Sapaan formal/informal, perkenalan diri, dan posisi kata kerja di kalimat Jerman.',
+          id: 'd1', level: 'A1.1 · R/L/W/S', title: 'Sapaan, Perkenalan & "sein"',
+          summary: 'Sapaan formal/informal, perkenalan diri, serta 4 keterampilan dasar bahasa Jerman.',
           yt: 'https://www.youtube.com/results?search_query=Easy+German+A1+greetings+introduction',
           web: 'https://learngerman.dw.com/en/nicos-weg/c-36519789',
           points: [
-            'Sapaan Informal: Hallo! (Halo), Hi!, Tschüss! (Dadah) untuk teman atau orang sebaya.',
-            'Sapaan Formal: Guten Morgen (Pagi), Guten Tag (Siang), Guten Abend (Malam), Auf Wiedersehen (Sampai jumpa).',
-            'Konjugasi "sein": ich bin (saya), du bist (kamu), er/sie/es ist (dia), wir sind (kami), ihr seid (kalian), sie/Sie sind (mereka/Anda).',
-            'Perkenalan: "Ich heiße..." (Nama saya...), "Ich komme aus Indonesien" (Saya berasal dari Indonesia).',
-            'Aturan Emas: Kata kerja (verb) pada kalimat pernyataan selalu berada di POSISI KE-2.'
+            '[Reading] Sapaan informal (Hallo, Tschüss) dipakai untuk teman; sapaan formal (Guten Morgen/Tag/Abend, Auf Wiedersehen) untuk situasi resmi.',
+            '[Reading] Konjugasi "sein": ich bin, du bist, er/sie/es ist, wir sind, ihr seid, sie/Sie sind.',
+            '[Reading] Kata kerja pada kalimat pernyataan selalu berada di POSISI KE-2.'
           ],
+          listen: {
+            audio: 'Guten Morgen, ich heiße Anna und komme aus Deutschland. Und wie heißen Sie?',
+            q: 'Woher kommt Anna?',
+            opts: ['Aus Deutschland', 'Aus Österreich', 'Aus der Schweiz'],
+            ans: 'Aus Deutschland'
+          },
+          writingGuide: 'Tulis perkenalan singkat (nama, asal, profesi/status) dengan verb di posisi ke-2.',
+          writingPrompt: 'Lengkapi & tulis 2 kalimat: "Ich heiße [Nama]. Ich komme aus [Kota/Negara]. Ich bin ___."',
+          writingModel: 'Model: Ich heiße Budi. Ich komme aus Indonesien. Ich bin Student und lerne Deutsch.',
+          speakingPrompt: 'Perkenalkan diri singkat dalam bahasa Jerman (nama, asal, sapaan).',
+          speakingModel: 'Hallo! Ich heiße [Nama], ich komme aus Indonesien und ich bin Student.',
           cards: [
             { front: 'Guten Morgen', back: 'Selamat pagi — Guten Morgen, Herr Müller!' },
             { front: 'Entschuldigung', back: 'Permisi / Maaf — Entschuldigung, wie heißen Sie?' },
             { front: 'Vielen Dank', back: 'Terima kasih banyak — Vielen Dank für die Hilfe.' },
             { front: 'Auf Wiedersehen', back: 'Sampai jumpa (formal) — Auf Wiedersehen, bis morgen!' },
             { front: 'Ich heiße...', back: 'Nama saya... — Ich heiße Budi.' }
-          ],
-          quiz: [
-            { q: 'Konjugasi yang tepat untuk "ich ___ Student":', opts: ['bist', 'bin', 'ist'], ans: 'bin' },
-            { q: 'Sapaan formal untuk "Sampai jumpa" adalah:', opts: ['Tschüss', 'Auf Wiedersehen', 'Guten Morgen'], ans: 'Auf Wiedersehen' }
           ]
         },
         {
-          id: 'd2', level: 'A1.1', title: 'Artikel (der, die, das) & Kata Benda',
-          summary: 'Tiga gender kata benda bahasa Jerman dan huruf kapital wajib pada Nomen.',
+          id: 'd2', level: 'A1.1 · R/L/W/S', title: 'Artikel (der, die, das) & Kata Benda',
+          summary: 'Gender kata benda Jerman, huruf kapital wajib, dan latihan 4 keterampilan.',
           yt: 'https://www.youtube.com/results?search_query=Learn+German+der+die+das+rules',
           web: 'https://www.deutsch-lernen.com/learn-german-online/beginners/lesson_2.php',
           points: [
-            'Semua kata benda (Nomen) WAJIB diawali huruf kapital (contoh: das Buch, der Tisch).',
-            'der = Maskulin (sering berakhiran -er, -ig, -ling, atau nama hari/bulan/musim).',
-            'die = Feminin (sering berakhiran -e, -ung, -heit, -keit, -schaft, -tion) serta semua bentuk Plural.',
-            'das = Netral (sering berakhiran -chen, -lein, -ment, -um).',
-            'Artikel tak tentu (sebuah): ein (maskulin/netral), eine (feminin). Negasi: kein / keine.'
+            '[Reading] Semua kata benda (Nomen) WAJIB diawali huruf kapital (der Tisch, die Sprache, das Buch).',
+            '[Reading] der = Maskulin, die = Feminin & semua Plural, das = Netral.',
+            '[Reading] Artikel tak tentu: ein (maskulin/netral), eine (feminin); negasi: kein / keine.'
           ],
+          listen: {
+            audio: 'Auf dem Tisch liegen ein Buch und eine Tasche.',
+            q: 'Welche Gegenstände liegen auf dem Tisch?',
+            opts: ['Ein Buch und eine Tasche', 'Ein Handy und ein Stift', 'Ein Wasser und ein Brot'],
+            ans: 'Ein Buch und eine Tasche'
+          },
+          writingGuide: 'Selalu sertakan artikel (der/die/das) dan huruf kapital saat menulis kata benda Jerman.',
+          writingPrompt: 'Tulis 2 kalimat memakai "das Buch" dan "die Sprache".',
+          writingModel: 'Model: Das Buch ist neu. Deutsch ist eine interessante Sprache.',
+          speakingPrompt: 'Sebutkan 3 benda di sekitarmu beserta artikelnya.',
+          speakingModel: 'Das ist der Tisch, das ist das Buch und das ist die Lampe.',
           cards: [
             { front: 'der Tisch', back: 'Meja (maskulin) — Der Tisch ist groß.' },
             { front: 'die Sprache', back: 'Bahasa (feminin) — Deutsch ist eine schöne Sprache.' },
             { front: 'das Buch', back: 'Buku (netral) — Ich lese das Buch.' },
             { front: 'die Wohnung', back: 'Apartemen / tempat tinggal (feminin) — Die Wohnung ist klein.' },
             { front: 'das Wasser', back: 'Air (netral) — Ich trinke Wasser.' }
-          ],
-          quiz: [
-            { q: 'Kata benda berakhiran "-ung" biasanya memakai artikel:', opts: ['der', 'die', 'das'], ans: 'die' },
-            { q: 'Penulisan kata benda (Nomen) dalam bahasa Jerman selalu memakai:', opts: ['Huruf kecil semua', 'Huruf kapital di awal', 'Garis bawah'], ans: 'Huruf kapital di awal' }
           ]
         },
         {
-          id: 'd3', level: 'A1.2', title: 'Konjugasi Reguler & "haben"',
-          summary: 'Pola akhiran kata kerja masa kini (Präsens) dan penggunaan "haben".',
+          id: 'd3', level: 'A1.2 · R/L/W/S', title: 'Konjugasi Reguler & "haben"',
+          summary: 'Akhiran kata kerja Präsens, kata kerja "haben", dan kalimat tanya.',
           yt: 'https://www.youtube.com/results?search_query=German+present+tense+conjugation+A1',
           web: 'https://learngerman.dw.com/en/nicos-weg/c-36519789',
           points: [
-            'Pola reguler (EST-TEN): ich -e | du -st | er/sie/es -t | wir -en | ihr -t | sie/Sie -en.',
-            'Contoh "lernen": ich lerne, du lernst, er lernt, wir lernen, ihr lernt, sie lernen.',
-            'Konjugasi "haben" (mempunyai): ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben.',
-            'Kalimat tanya Ya/Tidak: Kata kerja dipindah ke POSISI KE-1 ("Hast du Zeit?").',
-            'W-Fragen: Kata tanya di posisi 1, kata kerja tetap di posisi 2.'
+            '[Reading] Akhiran reguler: ich -e, du -st, er/sie/es -t, wir -en, ihr -t, sie/Sie -en.',
+            '[Reading] "haben": ich habe, du hast, er/sie/es hat, wir haben, ihr habt, sie/Sie haben.',
+            '[Reading] Kalimat tanya Ya/Tidak meletakkan kata kerja di POSISI KE-1.'
           ],
+          listen: {
+            audio: 'Hast du heute Zeit? Ich lerne am Nachmittag Deutsch.',
+            q: 'Wann lernt die Person Deutsch?',
+            opts: ['Am Nachmittag', 'In der Nacht', 'Am Morgen'],
+            ans: 'Am Nachmittag'
+          },
+          writingGuide: 'Cocokkan akhiran kata kerja dengan subjeknya (du -> -st, wir -> -en).',
+          writingPrompt: 'Tulis 1 pertanyaan dengan "Hast du..." dan 1 jawaban dengan "Ich lerne...".',
+          writingModel: 'Model: Hast du heute Zeit? Ja, ich lerne heute Deutsch.',
+          speakingPrompt: 'Tanyakan apakah temanmu punya waktu dan apa yang dia pelajari.',
+          speakingModel: 'Hast du heute Zeit? Was lernst du gerade?',
           cards: [
             { front: 'lernen', back: 'Belajar — Ich lerne jeden Tag Deutsch.' },
             { front: 'arbeiten', back: 'Bekerja — Er arbeitet im Büro.' },
             { front: 'verstehen', back: 'Mengerti — Ich verstehe das nicht.' },
             { front: 'die Zeit', back: 'Waktu — Hast du heute Zeit?' },
             { front: 'brauchen', back: 'Membutuhkan — Ich brauche Hilfe.' }
-          ],
-          quiz: [
-            { q: 'Bentuk yang tepat untuk "du ___ (haben) Zeit":', opts: ['habst', 'hast', 'hat'], ans: 'hast' },
-            { q: 'Akhiran reguler untuk subjek "wir" adalah:', opts: ['-t', '-st', '-en'], ans: '-en' }
           ]
         },
         {
-          id: 'd4', level: 'A1.2', title: 'Kasus Akkusativ (Objek Langsung)',
-          summary: 'Perubahan artikel der -> den pada objek langsung dan preposisi Akkusativ.',
+          id: 'd4', level: 'A1.2 · R/L/W/S', title: 'Akkusativ & Preposisi Objek',
+          summary: 'Perubahan der -> den pada objek langsung serta frasa sehari-hari.',
           yt: 'https://www.youtube.com/results?search_query=German+Akkusativ+explained+A1',
           web: 'https://www.germanveryeasy.com/accusative',
           points: [
-            'Akkusativ dipakai untuk objek langsung yang dikenai tindakan.',
-            'Hanya maskulin (der) yang berubah: der -> den | ein -> einen | kein -> keinen.',
-            'Feminin (die/eine) dan Netral (das/ein) tidak berubah di Akkusativ.',
-            'Kata kerja umum dengan Akkusativ: haben, kaufen, suchen, essen, trinken, sehen.',
-            'Preposisi khusus Akkusativ: für (untuk), um (sekitar), durch (melalui), gegen (melawan), ohne (tanpa).'
+            '[Reading] Di Akkusativ, hanya maskulin yang berubah: der -> den, ein -> einen, kein -> keinen.',
+            '[Reading] die dan das tetap sama di Akkusativ.',
+            '[Reading] Preposisi Akkusativ: für, um, durch, gegen, ohne.'
           ],
+          listen: {
+            audio: 'Ich kaufe einen Kaffee und ich suche den Schlüssel.',
+            q: 'Was sucht die Person?',
+            opts: ['Den Schlüssel', 'Einen Mantel', 'Eine Zeitung'],
+            ans: 'Den Schlüssel'
+          },
+          writingGuide: 'Gunakan "einen / den" saat objek langsung ber-gender maskulin.',
+          writingPrompt: 'Tulis kalimat: saya membeli kopi dan mencari kunci.',
+          writingModel: 'Model: Ich kaufe einen Kaffee und suche den Schlüssel.',
+          speakingPrompt: 'Katakan apa yang kamu pesan atau beli di kafe.',
+          speakingModel: 'Ich nehme einen Kaffee ohne Zucker, bitte.',
           cards: [
             { front: 'kaufen', back: 'Membeli — Ich kaufe einen Kaffee.' },
             { front: 'suchen', back: 'Mencari — Ich suche den Schlüssel.' },
             { front: 'ohne', back: 'Tanpa (+ Akkusativ) — Kaffee ohne Zucker, bitte.' },
             { front: 'der Schlüssel', back: 'Kunci — Wo ist mein Schlüssel?' },
             { front: 'bezahlen', back: 'Membayar — Ich möchte bitte bezahlen.' }
-          ],
-          quiz: [
-            { q: 'Lengkapi: "Ich trinke ___ (der) Kaffee."', opts: ['der', 'den', 'dem'], ans: 'den' },
-            { q: 'Preposisi "für" selalu diikuti kasus:', opts: ['Nominativ', 'Akkusativ', 'Dativ'], ans: 'Akkusativ' }
           ]
         },
         {
-          id: 'd5', level: 'A2.1', title: 'Perfekt & Dativ Dasar',
-          summary: 'Menceritakan masa lalu dengan haben/sein + Partizip II serta objek Dativ.',
+          id: 'd5', level: 'A2.1 · R/L/W/S', title: 'Perfekt (Lampau) & Dativ',
+          summary: 'Bentuk lampau haben/sein + Partizip II serta preposisi Dativ.',
           yt: 'https://www.youtube.com/results?search_query=German+Perfekt+tense+A2',
           web: 'https://www.germanveryeasy.com/perfekt',
           points: [
-            'Perfekt = haben/sein (posisi 2) + Partizip II (di akhir kalimat).',
-            'Pakai "sein" untuk perpindahan tempat (gehen, fahren, fliegen) atau perubahan kondisi.',
-            'Kata kerja berawalan be-, ver-, er- atau -ieren tidak memakai "ge-" (studiert, besucht).',
-            'Dativ menjawab "Wem?" (kepada siapa): der -> dem | die -> der | das -> dem.',
-            'Preposisi wajib Dativ: aus, bei, mit, nach, seit, von, zu.'
+            '[Reading] Perfekt = haben/sein (posisi 2) + Partizip II (di akhir kalimat).',
+            '[Reading] Pakai "sein" untuk gerak/perpindahan (fahren, gehen) atau perubahan kondisi.',
+            '[Reading] Dativ: der/das -> dem, die -> der, mit + Dativ.'
           ],
+          listen: {
+            audio: 'Gestern bin ich mit dem Zug nach Berlin gefahren.',
+            q: 'Wie ist die Person nach Berlin gefahren?',
+            opts: ['Mit dem Zug', 'Mit dem Schiff', 'Zu Fuß'],
+            ans: 'Mit dem Zug'
+          },
+          writingGuide: 'Tuliskan kejadian kemarin dengan haben/sein di posisi 2 dan Partizip II di akhir.',
+          writingPrompt: 'Ceritakan 1 aktivitas kemarin memakai "gestern" dan "mit dem...".',
+          writingModel: 'Model: Gestern bin ich mit dem Zug gefahren und habe viel gelernt.',
+          speakingPrompt: 'Ceritakan apa yang kamu lakukan kemarin.',
+          speakingModel: 'Gestern habe ich zu Hause gelernt und bin früh ins Bett gegangen.',
           cards: [
             { front: 'gestern', back: 'Kemarin — Gestern bin ich ins Kino gegangen.' },
             { front: 'gemacht', back: 'Telah melakukan — Was hast du gemacht?' },
             { front: 'mit dem Zug', back: 'Dengan kereta — Ich fahre mit dem Zug.' },
             { front: 'seit', back: 'Sejak (+ Dativ) — Ich lerne seit einem Monat Deutsch.' },
             { front: 'gefallen', back: 'Menyukai (+ Dativ) — Das Buch gefällt mir.' }
-          ],
-          quiz: [
-            { q: 'Kata bantu yang tepat: "Ich ___ nach Berlin gefahren."', opts: ['habe', 'bin', 'war'], ans: 'bin' },
-            { q: 'Artikel feminin "die" di Dativ menjadi:', opts: ['dem', 'der', 'den'], ans: 'der' }
           ]
         }
       ],
       ielts: [
         {
-          id: 'i1', level: 'Reading', title: 'Skimming, Scanning & T/F/NG',
-          summary: 'Membaca cepat dan membedakan FALSE vs NOT GIVEN secara akurat.',
-          yt: 'https://www.youtube.com/results?search_query=IELTS+Reading+True+False+Not+Given+E2',
-          web: 'https://ieltsliz.com/ielts-reading-lessons-information-and-tips/',
-          points: [
-            'Skimming untuk ide utama tiap paragraf; Scanning untuk mencari kata kunci atau sinonim.',
-            'TRUE: Pernyataan sesuai dengan makna di teks (sering diparafrase).',
-            'FALSE: Pernyataan bertentangan langsung dengan fakta di teks.',
-            'NOT GIVEN: Tidak ada informasi cukup untuk memastikan benar atau salah; hindari asumsi pribadi.',
-            'Hati-hati dengan kata ekstrem seperti always, only, all, never.'
-          ],
-          cards: [
-            { front: 'ubiquitous', back: 'Ada di mana-mana — Smartphones have become ubiquitous.' },
-            { front: 'contradict', back: 'Bertentangan dengan — The data contradicts his theory.' },
-            { front: 'scarce', back: 'Langka / terbatas — Clean water is scarce in that region.' },
-            { front: 'predominantly', back: 'Sebagian besar / dominan — The area is predominantly rural.' },
-            { front: 'plausible', back: 'Masuk akal — That is a plausible explanation.' }
-          ],
-          quiz: [
-            { q: 'Jika teks tidak menyebut sama sekali, jawabannya:', opts: ['FALSE', 'NOT GIVEN', 'TRUE'], ans: 'NOT GIVEN' },
-            { q: 'Kata "only" atau "always" di soal T/F/NG sering menjadi:', opts: ['Pemicu jebakan ekstrem', 'Penanda pasti TRUE', 'Tidak berpengaruh'], ans: 'Pemicu jebakan ekstrem' }
-          ]
-        },
-        {
-          id: 'i2', level: 'Listening', title: 'Distractors & Section Predictions',
-          summary: 'Menghindari ralat pembicara dan memprediksi jawaban sebelum audio mulai.',
-          yt: 'https://www.youtube.com/results?search_query=IELTS+Listening+distractors+tips',
-          web: 'https://ieltsliz.com/ielts-listening/',
-          points: [
-            'Manfaatkan jeda sebelum audio untuk memprediksi jenis kata (angka, nama, kata benda).',
-            'Waspadai distractor: pembicara sering menyebut opsi awal lalu meralat ("actually...", "sorry, I meant...").',
-            'Patuhi batas kata (misal: NO MORE THAN TWO WORDS AND/OR A NUMBER).',
-            'Perhatikan ejaan dan bentuk jamak (-s) karena memengaruhi ketepatan jawaban.'
-          ],
-          cards: [
-            { front: 'itinerary', back: 'Rencana perjalanan — Let us check the travel itinerary.' },
-            { front: 'accommodation', back: 'Penginapan / tempat tinggal — Student accommodation is limited.' },
-            { front: 'reimburse', back: 'Mengganti uang — The university will reimburse travel costs.' },
-            { front: 'mandatory', back: 'Wajib — Attendance at the orientation is mandatory.' },
-            { front: 'fluctuate', back: 'Naik-turun / berfluktuasi — Prices fluctuate throughout the year.' }
-          ],
-          quiz: [
-            { q: 'Pembicara: "Price was $30... oh sorry, it is $35 now." Jawaban yang benar:', opts: ['$30', '$35', '$65'], ans: '$35' },
-            { q: 'Sebelum audio diputar, sebaiknya kita:', opts: ['Prediksi jenis kata & keyword', 'Tutup soal', 'Lewati instruksi'], ans: 'Prediksi jenis kata & keyword' }
-          ]
-        },
-        {
-          id: 'i3', level: 'Writing Task 1', title: 'Overview & Describing Trends',
-          summary: 'Struktur 4 paragraf Task 1 dan kosakata perubahan data.',
-          yt: 'https://www.youtube.com/results?search_query=IELTS+Writing+Task+1+Academic+Band+7',
-          web: 'https://ieltsliz.com/ielts-writing-task-1-lessons-and-tips/',
-          points: [
-            'Struktur 4 paragraf: Paraphrase -> Overview (tren utama tanpa angka rinci) -> Body 1 -> Body 2.',
-            'Overview sangat krusial untuk skor Task Achievement.',
-            'Hanya laporkan fakta data; jangan masukkan opini pribadi di Task 1.',
-            'Gunakan variasi kata kerja & adverb: rose sharply, declined gradually, remained stable.'
-          ],
-          cards: [
-            { front: 'soar / surge', back: 'Melonjak tajam — Online sales surged in 2020.' },
-            { front: 'plummet', back: 'Anjlok drastis — Tourism numbers plummeted.' },
-            { front: 'plateau', back: 'Mendatar / stagnan — Growth plateaued at 40%.' },
-            { front: 'account for', back: 'Mencakup persentase — Coal accounted for 30% of energy.' },
-            { front: 'respectively', back: 'Secara berturut-turut — Costs were $10 and $20, respectively.' }
-          ],
-          quiz: [
-            { q: 'Di paragraf Overview Task 1, sebaiknya kita:', opts: ['Menulis tren utama tanpa detail angka', 'Menyalin semua angka tabel', 'Menulis opini pribadi'], ans: 'Menulis tren utama tanpa detail angka' },
-            { q: 'Kata untuk menyatakan "anjlok drastis" adalah:', opts: ['plummet', 'plateau', 'fluctuate'], ans: 'plummet' }
-          ]
-        },
-        {
-          id: 'i4', level: 'Writing Task 2', title: 'Essay Structure & PEEL',
-          summary: 'Membangun argumen koheren dan bahasa akademis untuk Task 2.',
-          yt: 'https://www.youtube.com/results?search_query=IELTS+Writing+Task+2+Band+7+structure',
+          id: 'i1', level: 'B2–C1 · Target 7.5', title: 'Nuanced Argumentation & Hedging (Task 2)',
+          summary: 'Menggunakan hedging C1, konsesi, dan posisi analitis tajam untuk Band 7.5+.',
+          yt: 'https://www.youtube.com/results?search_query=IELTS+Writing+Task+2+Band+7.5+8+C1',
           web: 'https://ieltsliz.com/ielts-writing-task-2/',
           points: [
-            'Struktur 4 paragraf: Intro (Paraphrase + Thesis) -> Body 1 -> Body 2 -> Conclusion (ringkasan saja).',
-            'Gunakan pola PEEL: Point -> Explain -> Example -> Link.',
-            'Hindari kontraksi/slang informal (don’t, can’t, kids); gunakan bentuk akademis.',
-            'Target minimal 250 kata dalam waktu sekitar 40 menit.'
+            '[Reading · B2–C1] Band 7.5 menuntut posisi yang jelas dan konsisten serta pengembangan ide yang tidak dangkal.',
+            '[Reading · C1] Hedging (tends to, appears to, may undermine) mencegah klaim terlalu ekstrem.',
+            '[Reading · B2] Akui sisi lawan (concession) sebelum menguatkan argumen utama.'
           ],
+          listen: {
+            audio: 'While mandating remote work may reduce urban congestion, it can inadvertently weaken mentoring for junior staff.',
+            q: 'What potential drawback is highlighted in the audio?',
+            opts: ['Weakened mentoring for junior staff', 'Higher fuel consumption', 'Longer office hours'],
+            ans: 'Weakened mentoring for junior staff'
+          },
+          writingGuide: 'Bangun 1 kalimat konsesi + counter-argument dengan kosakata C1 (undermine, plausible, albeit).',
+          writingPrompt: 'Write a nuanced thesis & concession sentence on whether AI tools improve university research.',
+          writingModel: 'Model: Although AI tools can accelerate literature screening, over-reliance may undermine critical evaluation unless paired with rigorous verification.',
+          speakingPrompt: 'Part 3 (B2–C1): To what extent does rapid technological change widen generational gaps?',
+          speakingModel: 'Model: I would argue it widens the gap to some extent, particularly in digital fluency, yet shared practical tools can also bridge it.',
           cards: [
-            { front: 'mitigate', back: 'Mengurangi dampak buruk — Policies to mitigate climate change.' },
-            { front: 'exacerbate', back: 'Memperparah — Traffic jams exacerbate air pollution.' },
-            { front: 'detrimental', back: 'Merugikan / berbahaya — Excessive screen time is detrimental to health.' },
-            { front: 'viable', back: 'Layak / dapat dijalankan — Solar power is a viable alternative.' },
-            { front: 'consequently', back: 'Akibatnya / oleh karena itu — Costs rose; consequently, demand fell.' }
-          ],
-          quiz: [
-            { q: 'Apakah boleh menambah argumen baru di Conclusion?', opts: ['Tidak, cukup ringkas ulang', 'Ya, wajib 2 ide baru', 'Bebas'], ans: 'Tidak, cukup ringkas ulang' },
-            { q: 'Kata "exacerbate" berarti:', opts: ['Memperbaiki', 'Memperparah', 'Menghilangkan'], ans: 'Memperparah' }
+            { front: 'undermine', back: 'Melemahkan / merusak secara bertahap — Excessive screen time can undermine focus.' },
+            { front: 'albeit', back: 'Meskipun / walaupun — The solution is effective, albeit costly.' },
+            { front: 'prohibitively', back: 'Secara sangat mahal / menghalangi — Housing has become prohibitively expensive.' },
+            { front: 'corroborate', back: 'Menguatkan / mengonfirmasi bukti — Further studies corroborate these findings.' },
+            { front: 'nuanced', back: 'Bernuansa / tidak hitam-putih — Policy debates require a nuanced perspective.' }
           ]
         },
         {
-          id: 'i5', level: 'Speaking', title: 'Part 1, 2 & 3 Fluency',
-          summary: 'Menjawab luwes dengan alasan, contoh, dan struktur yang jelas.',
-          yt: 'https://www.youtube.com/results?search_query=IELTS+Speaking+Band+7+tips+Part+2+3',
+          id: 'i2', level: 'B2–C1 · Target 7.5', title: 'Complex Paraphrasing & T/F/NG Precision',
+          summary: 'Menangani parafrase B2–C1, kualifikasi kata, dan jebakan False vs Not Given.',
+          yt: 'https://www.youtube.com/results?search_query=IELTS+Reading+True+False+Not+Given+Band+8',
+          web: 'https://ieltsliz.com/ielts-reading-lessons-information-and-tips/',
+          points: [
+            '[Reading · B2–C1] Soal Band 7.5 jarang mengulang kata persis; kenali padanan makna & cakupan.',
+            '[Reading · C1] Bandingkan skala cakupan: "a minority" vs "predominantly" vs "exclusively".',
+            '[Reading · B2] NOT GIVEN berarti informasi pembanding atau sebab-akibat tidak hadir di teks.'
+          ],
+          listen: {
+            audio: 'The study followed participants for five years, but funding constraints prevented researchers from tracking long-term career outcomes.',
+            q: 'What did the study NOT measure due to funding limits?',
+            opts: ['Long-term career outcomes', 'Initial participant age', 'Annual survey attendance'],
+            ans: 'Long-term career outcomes'
+          },
+          writingGuide: 'Parafrase frasa sehari-hari menjadi ungkapan B2–C1 tanpa mengubah makna asli.',
+          writingPrompt: 'Paraphrase: "More people are moving to big cities because there are more jobs."',
+          writingModel: 'Model: Urbanization is increasingly driven by broader employment prospects in metropolitan hubs.',
+          speakingPrompt: 'Part 2/3: Why do people sometimes misinterpret statistical reports in the media?',
+          speakingModel: 'Model: Often they overlook sample size or correlation versus causation, which leads to hasty conclusions.',
+          cards: [
+            { front: 'prevalent', back: 'Umum terjadi / lazim — Sleep deprivation is prevalent among shift workers.' },
+            { front: 'discrepancy', back: 'Kesenjangan / ketidaksesuaian — There is a discrepancy between forecast and actual output.' },
+            { front: 'substantiate', back: 'Membuktikan dengan fakta/bukti — Claims must be substantiated by empirical data.' },
+            { front: 'predominantly', back: 'Sebagian besar / dominan — The workforce is predominantly young.' },
+            { front: 'ambiguous', back: 'Bermakna ganda / kurang jelas — The wording of the clause remains ambiguous.' }
+          ]
+        },
+        {
+          id: 'i3', level: 'B2–C1 · Target 7.5', title: 'Data Synthesis & Trend Precision (Task 1)',
+          summary: 'Menyintesis pola perbandingan lintas kategori & waktu di Task 1 untuk Band 7.5+.',
+          yt: 'https://www.youtube.com/results?search_query=IELTS+Writing+Task+1+Band+8+overview',
+          web: 'https://ieltsliz.com/ielts-writing-task-1-lessons-and-tips/',
+          points: [
+            '[Reading · B2–C1] Overview Band 7.5+ merangkum pola utama dan pengecualian menonjol sekaligus.',
+            '[Reading · C1] Gunakan presisi kuantitatif: "roughly a third", "nearly twofold", "converged at".',
+            '[Reading · B2] Hindari pengulangan kata "increase/decrease" terus-menerus.'
+          ],
+          listen: {
+            audio: 'Between 2010 and 2020, wind generation nearly tripled, overtaking hydro power in the final two years.',
+            q: 'What happened to wind generation by the end of the period?',
+            opts: ['It overtook hydro power', 'It fell to zero', 'It stayed below hydro power'],
+            ans: 'It overtook hydro power'
+          },
+          writingGuide: 'Tulis 1–2 kalimat perbandingan data lintas waktu atau kategori dengan presisi.',
+          writingPrompt: 'Describe a shift where Sector A overtook Sector B while both grew overall.',
+          writingModel: 'Model: Although both sectors expanded over the decade, Sector A grew more rapidly and overtook Sector B after 2018.',
+          speakingPrompt: 'Part 3: How useful are charts and statistics in helping ordinary citizens understand public policy?',
+          speakingModel: 'Model: Clear visuals make complex budgets accessible, provided the axes and baselines are presented transparently.',
+          cards: [
+            { front: 'surge / soar', back: 'Melonjak tajam — Renewable capacity surged after 2015.' },
+            { front: 'plummet / plunge', back: 'Anjlok drastis — Printing costs plunged over two decades.' },
+            { front: 'plateau', back: 'Mendatar / stagnan — Adoption plateaued at roughly 70%.' },
+            { front: 'converge', back: 'Saling mendekati / menyatu — The two rates converged in 2022.' },
+            { front: 'proportion', back: 'Proporsi / bagian — A growing proportion of households use fiber internet.' }
+          ]
+        },
+        {
+          id: 'i4', level: 'B2–C1 · Target 7.5', title: 'Cohesion, Inversion & Lexical Range',
+          summary: 'Menjaga alur logis antar-kalimat dan variasi struktur kalimat B2–C1.',
+          yt: 'https://www.youtube.com/results?search_query=IELTS+Band+8+cohesion+and+vocabulary',
+          web: 'https://ieltsliz.com/ielts-writing-task-2/',
+          points: [
+            '[Reading · C1] Kohesi yang kuat memakai rujukan kata (this trend, such measures) secara alami, bukan kaku.',
+            '[Reading · B2–C1] Gabungkan klausa kompleks (subordination, participle clauses) dengan tanda baca yang tepat.',
+            '[Reading · B2] Prioritaskan ketepatan kolokasi (collocation) daripada kata sulit yang janggal.'
+          ],
+          listen: {
+            audio: 'Not only did stricter emissions rules curb pollution, but they also spurred cleaner manufacturing.',
+            q: 'What secondary benefit was noted in the listening item?',
+            opts: ['Cleaner manufacturing was spurred', 'Ticket prices doubled', 'Factories closed permanently'],
+            ans: 'Cleaner manufacturing was spurred'
+          },
+          writingGuide: 'Latih satu kalimat majemuk yang menghubungkan sebab, dampak, dan syarat.',
+          writingPrompt: 'Write 1–2 cohesive sentences about funding preventive healthcare.',
+          writingModel: 'Model: Investing in preventive healthcare reduces long-term hospital pressure, enabling public funds to be allocated more sustainably.',
+          speakingPrompt: 'Part 3: Do you think schools place too much emphasis on exam scores rather than practical skills?',
+          speakingModel: 'Model: In many systems, exam pressure crowds out hands-on problem solving, leaving graduates less prepared for real workplaces.',
+          cards: [
+            { front: 'mitigate', back: 'Mengurangi dampak buruk — Early intervention helps mitigate learning gaps.' },
+            { front: 'exacerbate', back: 'Memperparah — Unregulated sprawl can exacerbate traffic congestion.' },
+            { front: 'viable', back: 'Layak / realistis diterapkan — Public transit is a viable alternative in dense cities.' },
+            { front: 'foster', back: 'Menumbuhkan / mendorong — Collaborative projects foster critical thinking.' },
+            { front: 'detrimental', back: 'Merugikan / berdampak buruk — Chronic sleep loss is detrimental to health.' }
+          ]
+        },
+        {
+          id: 'i5', level: 'B2–C1 · Target 7.5', title: 'Abstract Evaluation & Speaking Fluency (Part 2–3)',
+          summary: 'Menjawab isu abstrak dengan evaluasi seimbang, contoh spesifik, dan kontrol bahasa.',
+          yt: 'https://www.youtube.com/results?search_query=IELTS+Speaking+Band+7.5+8+Part+3',
           web: 'https://ieltsliz.com/ielts-speaking-free-lessons-essential-tips/',
           points: [
-            'Part 1: Jawab langsung lalu beri alasan atau contoh singkat (2–4 kalimat).',
-            'Part 2: Pakai 1 menit persiapan untuk mencatat poin kunci (Past -> Present -> Future).',
-            'Part 3: Jawab pertanyaan abstrak dengan alasan, contoh, dan sudut pandang pembanding.',
-            'Fluency berarti berbicara lancar dan terarah, bukan terburu-buru.'
+            '[Reading · B2–C1] Band 7.5+ pada Speaking ditandai kelancaran tanpa ragu berlebihan dan kosakata idiomatis wajar.',
+            '[Reading · B2] Jawab inti pertanyaan di kalimat pertama, lalu kembangkan dengan alasan dan contoh nyata.',
+            '[Reading · C1] Bandingkan konteks berbeda (misal: kota besar vs daerah, jangka pendek vs panjang).'
           ],
+          listen: {
+            audio: 'In the long run, habits built during adolescence tend to stick, even when routines change.',
+            q: 'What tends to last in the long run according to the speaker?',
+            opts: ['Habits formed in adolescence', 'Short-lived trends', 'Random schedules'],
+            ans: 'Habits formed in adolescence'
+          },
+          writingGuide: 'Susun kerangka poin singkat untuk topik abstrak agar jawaban tetap fokus.',
+          writingPrompt: 'Jot down 2 key points (short-term vs. long-term) on lifelong learning.',
+          writingModel: 'Model: Short-term: keeps skills relevant. Long-term: builds adaptability across career shifts.',
+          speakingPrompt: 'Part 2/3: Describe a habit or routine that has helped you stay disciplined, and explain its long-term value.',
+          speakingModel: 'Model: Reviewing flashcards each morning has been a double-edged sword at times when busy, yet in the long run it builds steady retention.',
           cards: [
-            { front: 'second to none', back: 'Tiada duanya / terbaik — The street food there is second to none.' },
-            { front: 'a double-edged sword', back: 'Pedang bermata dua (ada plus & minus) — Social media is a double-edged sword.' },
-            { front: 'unwind', back: 'Bersantai melepas penat — I listen to music to unwind after work.' },
-            { front: 'in the long run', back: 'Dalam jangka panjang — Learning German will pay off in the long run.' },
-            { front: 'bear in mind', back: 'Perlu diingat — We must bear in mind the environmental cost.' }
-          ],
-          quiz: [
-            { q: 'Berapa lama waktu persiapan Cue Card di Speaking Part 2?', opts: ['30 detik', '1 menit', '3 menit'], ans: '1 menit' },
-            { q: 'Ungkapan "a double-edged sword" berarti sesuatu yang:', opts: ['Punya dampak positif sekaligus negatif', 'Sangat mahal', 'Sangat mudah'], ans: 'Punya dampak positif sekaligus negatif' }
+            { front: 'in the long run', back: 'Dalam jangka panjang — Consistent practice pays off in the long run.' },
+            { front: 'a double-edged sword', back: 'Pedang bermata dua — Automation can be a double-edged sword for workers.' },
+            { front: 'bear in mind', back: 'Perlu diingat — We should bear in mind the cost of maintenance.' },
+            { front: 'second to none', back: 'Tiada duanya / terbaik — The quality of care there is second to none.' },
+            { front: 'unwind', back: 'Bersantai melepas penat — Reading helps me unwind after study.' }
           ]
         }
       ]
@@ -689,14 +782,14 @@
       return [
         { text: `Deutsch (${dMod.level}): ${dMod.title}`, done: false, track: 'd', desk: 'deutsch', lessonType: 'deutsch', lessonId: dMod.id },
         { text: `IELTS (${iMod.level}): ${iMod.title}`, done: false, track: 'i', desk: 'ielts', lessonType: 'ielts', lessonId: iMod.id },
-        { text: `Vocab Review: Hafalkan kosakata hari ini`, done: false, track: 'd', desk: 'vocab', lessonType: 'deutsch', lessonId: dMod.id }
+        { text: `Vocab & 4-Skill Review: ${dMod.title} + ${iMod.title}`, done: false, track: 'd', desk: 'vocab', lessonType: 'ielts', lessonId: iMod.id }
       ];
     }
 
     // Standardized 60-Question Exam Bank (15 x 4 sections per exam)
     const EXAM_BANK = {
       ielts: {
-        name: 'IELTS Academic Simulation',
+        name: 'IELTS Academic Simulation (Target 7.5)',
         durationMin: 165,
         lang: 'en-GB',
         sections: [
@@ -743,29 +836,29 @@
           {
             id: 'writing', title: 'Writing (60 min)', type: 'mixed',
             items: [
-              { kind: 'mcq', q: '[Task 1] Best Overview sentence?', opts: ['In 2012, it was 18.4%.', 'Overall, solar rose while coal fell.', 'I love charts.'], ans: 'Overall, solar rose while coal fell.' },
-              { kind: 'mcq', q: '[Task 1] Academic phrase for "fell very fast":', opts: ['plunged sharply', 'dropped super fast', 'went down loads'], ans: 'plunged sharply' },
-              { kind: 'mcq', q: '[Task 1] Verb for staying flat at 50%:', opts: ['fluctuated', 'remained steady', 'soared'], ans: 'remained steady' },
+              { kind: 'mcq', q: '[Task 1 · Band 7.5+] Best Overview sentence?', opts: ['In 2012, it was 18.4%.', 'Overall, solar rose while coal fell, overtaking hydro late in the period.', 'I love charts.'], ans: 'Overall, solar rose while coal fell, overtaking hydro late in the period.' },
+              { kind: 'mcq', q: '[Task 1 · C1] Academic verb for "fell sharply":', opts: ['plunged', 'dropped super fast', 'went down loads'], ans: 'plunged' },
+              { kind: 'mcq', q: '[Task 1 · B2–C1] Phrase for meeting at the same level:', opts: ['converged at', 'fluctuated wildly', 'soared above'], ans: 'converged at' },
               { kind: 'mcq', q: '[Task 1] "Rates rose ___ 10% to 25%."', opts: ['from', 'by', 'at'], ans: 'from' },
-              { kind: 'mcq', q: '[Task 1] "Men and women scored 7.0 and 6.5 ___."', opts: ['respectively', 'however', 'whereas'], ans: 'respectively' },
-              { kind: 'mcq', q: '[Task 2] Too informal for Academic Task 2:', opts: ['A growing number of', 'Kids these days', 'Furthermore'], ans: 'Kids these days' },
-              { kind: 'mcq', q: '[Task 2] Contrast linker:', opts: ['Conversely', 'Similarly', 'Moreover'], ans: 'Conversely' },
-              { kind: 'mcq', q: '[Task 2] Avoid in Conclusion:', opts: ['Summarizing main points', 'Introducing a new argument', 'Restating stance'], ans: 'Introducing a new argument' },
-              { kind: 'mcq', q: '[Task 2] Grammatically accurate:', opts: ['Despite the rain, we walked.', 'Despite it rained, we walked.', 'Although the rain, we walked.'], ans: 'Despite the rain, we walked.' },
-              { kind: 'mcq', q: '[Task 2] Academic term for "a serious problem":', opts: ['a pressing challenge', 'a huge mess', 'a bad thing'], ans: 'a pressing challenge' },
-              { kind: 'open', q: '[Task 1] Paraphrase: "The table shows internet users in three nations from 2010 to 2020."', model: 'The table compares the number of internet users across three countries over a decade from 2010 to 2020.' },
-              { kind: 'open', q: '[Task 1] 1-sentence Overview: Rail rose from 20% to 55%; car fell from 70% to 35%.', model: 'Overall, rail travel expanded substantially while car usage declined noticeably over the period.' },
-              { kind: 'open', q: '[Task 2] Thesis on public transit investment vs. road expansion:', model: 'Investing in public transit is preferable because it eases congestion and cuts emissions more sustainably than widening roads.' },
-              { kind: 'open', q: '[Task 2] PEEL sentences on benefits of learning a second language:', model: 'Learning a second language strengthens cognitive flexibility and widens career options. Bilingual speakers can collaborate across cultures and access international markets.' },
-              { kind: 'open', q: '[Task 2] 2-sentence conclusion on AI tutors in schools:', model: 'In conclusion, AI tools can support personalized practice, yet they cannot replace human guidance. Combining smart software with skilled teachers yields the best outcome.' }
+              { kind: 'mcq', q: '[Task 1] "Men and women scored 7.5 and 7.0 ___."', opts: ['respectively', 'however', 'whereas'], ans: 'respectively' },
+              { kind: 'mcq', q: '[Task 2 · C1 Hedging] Best Band 7.5+ phrasing:', opts: ['Automation will definitely ruin all jobs.', 'Automation may displace routine roles while creating new technical ones.', 'Kids these days hate work.'], ans: 'Automation may displace routine roles while creating new technical ones.' },
+              { kind: 'mcq', q: '[Task 2 · C1] Concession linker:', opts: ['Albeit', 'Similarly', 'Moreover'], ans: 'Albeit' },
+              { kind: 'mcq', q: '[Task 2] Avoid in Conclusion:', opts: ['Synthesizing key arguments', 'Introducing a brand-new claim', 'Reaffirming thesis'], ans: 'Introducing a brand-new claim' },
+              { kind: 'mcq', q: '[Task 2 · B2–C1] Grammatically accurate:', opts: ['Despite the rain, we walked.', 'Despite it rained, we walked.', 'Although the rain, we walked.'], ans: 'Despite the rain, we walked.' },
+              { kind: 'mcq', q: '[Task 2 · C1] Collocation for "support a claim with evidence":', opts: ['substantiate a claim', 'make a huge mess', 'do a bad thing'], ans: 'substantiate a claim' },
+              { kind: 'open', q: '[Task 1 · B2–C1] Paraphrase: "The table shows internet users in three nations from 2010 to 2020."', model: 'The table compares the proportion of internet users across three nations over a ten-year span from 2010 to 2020.' },
+              { kind: 'open', q: '[Task 1 · B2–C1] Overview: Rail rose from 20% to 55%; car fell from 70% to 35%.', model: 'Overall, rail travel expanded substantially while car usage declined markedly over the period.' },
+              { kind: 'open', q: '[Task 2 · C1] Nuanced thesis on public transit vs. road expansion:', model: 'While expanding roads may offer short-term relief, prioritizing public transit is more sustainable for curbing congestion and emissions.' },
+              { kind: 'open', q: '[Task 2 · C1] PEEL paragraph on benefits of bilingualism:', model: 'Bilingualism strengthens cognitive flexibility and expands career mobility. By navigating two linguistic systems regularly, speakers often adapt more readily to cross-cultural environments.' },
+              { kind: 'open', q: '[Task 2 · C1] Conclusion on AI tutors in higher education:', model: 'In conclusion, although AI tools can support tailored practice, they cannot replace critical mentorship. Pairing adaptive software with human guidance offers the strongest educational value.' }
             ]
           },
           {
             id: 'speaking', title: 'Speaking (15 min)', type: 'open',
             items: Array.from({ length: 15 }, (_, idx) => ({
               kind: 'open',
-              q: `[IELTS Speaking Q${idx + 1}] Answer clearly with reason & example (Part 1 / Cue Card / Part 3).`,
-              model: 'Give a structured response: direct answer, clear reason, concrete example, and natural linking phrases.'
+              q: `[IELTS Speaking B2–C1 Q${idx + 1}] Give a developed, nuanced response with reason, example, and C1 vocabulary.`,
+              model: 'Structure: direct stance/answer -> clear explanation -> concrete example -> balanced evaluation or contrast.'
             }))
           }
         ]
@@ -836,38 +929,39 @@
       }
     };
 
-    const STORE_KEY = 'cmd_center_75_v6';
+    const STORE_KEY = 'cmd_center_75_v7';
     const AVATARS = ['🦊','🦉','🐱','🐼','🐻','🤖','🐸','🦁','🐨','🐧','🦄','🐙'];
     const starterCards = [
       { lang:'Deutsch', word:'der Tisch', mean:'Meja (maskulin)' },
       { lang:'Deutsch', word:'die Sprache', mean:'Bahasa (feminin)' },
-      { lang:'Deutsch', word:'das Buch', mean:'Buku (netral)' },
-      { lang:'IELTS', word:'mitigate', mean:'Mengurangi dampak buruk — mitigate climate risks' },
-      { lang:'IELTS', word:'ubiquitous', mean:'Ada di mana-mana — smartphones are ubiquitous' }
+      { lang:'IELTS', word:'undermine', mean:'Melemahkan / merusak — undermine long-term trust' },
+      { lang:'IELTS', word:'substantiate', mean:'Membuktikan dengan fakta — substantiate a claim' },
+      { lang:'IELTS', word:'nuanced', mean:'Bernuansa / tidak ekstrem — a nuanced viewpoint' }
     ];
 
     function buildCal() {
       const c = {};
-      for (let d = 1; d <= 75; d++) {
-        c[d] = getQuestDayPlan(d);
-      }
+      for (let d = 1; d <= 75; d++) c[d] = getQuestDayPlan(d);
       return c;
     }
 
     let db = JSON.parse(localStorage.getItem(STORE_KEY) || 'null') || {
       dark: true, lowEnergy: false, xp: 0,
-      profile: { name:'Student', day:1, target:'7.0', avatar:'🦊' },
+      profile: { name:'Student', day:1, target:'7.5', avatar:'🦊' },
       cal: buildCal(),
       vocab: starterCards,
-      notes: [{ cat:'Deutsch Grammar', title:'Golden Rule', body:'Always memorize German nouns with der, die, or das.' }],
+      notes: [{ cat:'IELTS Writing', title:'Band 7.5 Target', body:'Use B2–C1 hedging (may, tends to, albeit) and clear cohesion without overcomplicating.' }],
       mocks: [],
       examHistory: [],
       lessonNotes: {},
-      lessonMastery: {}
+      lessonMastery: {},
+      skillDrafts: {}
     };
     if (!db.examHistory) db.examHistory = [];
     if (!db.lessonNotes) db.lessonNotes = {};
     if (!db.lessonMastery) db.lessonMastery = {};
+    if (!db.skillDrafts) db.skillDrafts = {};
+    if (!db.profile.target) db.profile.target = '7.5';
     for (let d = 1; d <= 75; d++) {
       if (!Array.isArray(db.cal[d]) || !db.cal[d].length) db.cal[d] = getQuestDayPlan(d);
     }
@@ -1078,7 +1172,7 @@
 
       const pct = Math.round(((mcqCorrect + openDone * 0.7) / (mcqTotal + openTotal)) * 100);
       const badgeText = curExamKey === 'ielts'
-        ? `Est. Band ${Math.min(9.0, Math.max(4.0, Math.round((4 + (pct / 100) * 5) * 2) / 2)).toFixed(1)}`
+        ? `Est. Band ${Math.min(9.0, Math.max(4.5, Math.round((4.5 + (pct / 100) * 4.5) * 2) / 2)).toFixed(1)}`
         : (pct >= 60 ? `BESTANDEN (${pct}%)` : `BELUM LULUS (${pct}%)`);
 
       db.examHistory.unshift({ date: new Date().toLocaleDateString(), name: ex.name, mode: curExamMode, result: badgeText });
@@ -1128,7 +1222,7 @@
     function saveProfile() {
       db.profile.name = document.getElementById('pName').value.trim() || 'Student';
       db.profile.day = Math.min(75, Math.max(1, parseInt(document.getElementById('pDay').value) || 1));
-      db.profile.target = document.getElementById('pTarget').value.trim() || '7.0';
+      db.profile.target = document.getElementById('pTarget').value.trim() || '7.5';
       db.profile.avatar = tempAvatar;
       selDay = db.profile.day; persist(); renderAll(); closeProfileModal(); showToast('Profile saved! ✓');
     }
@@ -1148,7 +1242,7 @@
       });
       document.getElementById('deskProfileName').textContent = db.profile.name;
       const dMood = document.getElementById('deskMoodText'); dMood.textContent = moodTxt; dMood.className = 'text-[11px] font-semibold truncate ' + moodColor;
-      document.getElementById('headerMoodLine').textContent = `${db.profile.name} · Day ${db.profile.day} · ${moodTxt}`;
+      document.getElementById('headerMoodLine').textContent = `${db.profile.name} · Day ${db.profile.day} · Target Band ${db.profile.target}`;
       document.getElementById('streakStatus').textContent = doneCount > 0 ? 'Avatar is happy today!' : 'Avatar is mad — check 1 task!';
     }
 
@@ -1159,16 +1253,16 @@
         const active = b.dataset.nav === id;
         b.className = 'nav-btn px-2.5 py-2 rounded-xl text-left text-xs md:text-sm shrink-0 ' + (active ? 'font-semibold bg-amber-500/15 text-amber-500' : 'font-medium');
       });
-      const names = { front:'Front Desk', exam:'Exam Simulator (IELTS & Goethe)', deutsch:'Deutsch Desk', ielts:'IELTS Desk', calendar:'75-Day Calendar', vocab:'Vocab Desk', notes:'Note Desk' };
+      const names = { front:'Front Desk', exam:'Exam Simulator (IELTS & Goethe)', deutsch:'Deutsch Desk', ielts:'IELTS B2–C1 Desk', calendar:'75-Day Calendar', vocab:'Vocab Desk', notes:'Note Desk' };
       document.getElementById('deskTitle').textContent = names[id];
       if (id === 'calendar') renderCal();
     }
 
-    // DAILY QUEST MODAL
+    // DAILY QUEST MODAL (4 SKILLS + VOCAB CARDS)
     function switchLessonTab(tab) {
-      ['notes','cards','quiz'].forEach(t => {
+      ['rl','writing','speaking','cards','media'].forEach(t => {
         document.getElementById('lpanel-' + t).classList.toggle('hidden', t !== tab);
-        document.getElementById('ltab-' + t).className = 'py-2 rounded-lg ' + (t === tab ? 'bg-amber-500 text-slate-950' : 'text-slate-400');
+        document.getElementById('ltab-' + t).className = 'py-2 px-1.5 rounded-lg ' + (t === tab ? 'bg-amber-500 text-slate-950' : 'text-slate-400') + (t === 'media' ? ' col-span-2 sm:col-span-1' : '');
       });
     }
     function renderLessonPoints() {
@@ -1195,6 +1289,35 @@
       if (!activeLesson) return;
       db.lessonNotes[activeLesson.id] = document.getElementById('lPersonalNote').value; persist();
     }
+    function saveSkillDraft(skill, val) {
+      if (!activeLesson) return;
+      if (!db.skillDrafts[activeLesson.id]) db.skillDrafts[activeLesson.id] = {};
+      db.skillDrafts[activeLesson.id][skill] = val;
+      persist();
+    }
+    function speakListeningDrill() {
+      if (!activeLesson || !activeLesson.listen) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(activeLesson.listen.audio);
+      u.lang = activeLessonType === 'deutsch' ? 'de-DE' : 'en-GB';
+      u.rate = 0.95;
+      speechSynthesis.speak(u);
+    }
+    function speakSpeakingModel() {
+      if (!activeLesson) return;
+      speechSynthesis.cancel();
+      const clean = (activeLesson.speakingModel || '').replace(/^Model:\s*/i, '');
+      const u = new SpeechSynthesisUtterance(clean);
+      u.lang = activeLessonType === 'deutsch' ? 'de-DE' : 'en-GB';
+      u.rate = 0.95;
+      speechSynthesis.speak(u);
+    }
+    function checkListeningOpt(chosen, ans) {
+      const fb = document.getElementById('lListenFeedback');
+      fb.textContent = chosen === ans ? '✓ Tepat! Listening dipahami.' : '✗ Kurang tepat, coba dengarkan ulang.';
+      fb.className = 'font-semibold ' + (chosen === ans ? 'text-emerald-400' : 'text-rose-400');
+    }
+
     function toggleLessonCardDir() {
       lqReverse = !lqReverse; lqFlipped = false;
       document.getElementById('lqDirBtn').textContent = lqReverse ? '⇄ Arti → Vocab' : '⇄ Vocab → Arti';
@@ -1236,28 +1359,36 @@
       document.getElementById('lWeb').href = mod.web;
 
       renderLessonPoints();
+
+      // Listening drill inside RL tab
+      const lst = mod.listen || { audio: mod.summary, q: 'Main point?', opts: ['Yes','No'], ans: 'Yes' };
+      document.getElementById('lListenText').textContent = `"${lst.audio}"`;
+      document.getElementById('lListenQ').textContent = lst.q;
+      document.getElementById('lListenFeedback').textContent = '';
+      document.getElementById('lListenOpts').innerHTML = lst.opts.map(o => `
+        <button type="button" onclick="checkListeningOpt('${o.replace(/'/g,"\\'")}','${lst.ans.replace(/'/g,"\\'")}')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-cardbg border border-slate-300 dark:border-borderdark text-xs">${o}</button>
+      `).join('');
+
+      // Writing & Speaking tabs
+      const drafts = db.skillDrafts[mod.id] || {};
+      document.getElementById('lWritingGuide').textContent = mod.writingGuide || '';
+      document.getElementById('lWritingPrompt').textContent = mod.writingPrompt || '';
+      document.getElementById('lWritingInput').value = drafts.writing || '';
+      document.getElementById('lWritingModel').textContent = mod.writingModel || '';
+
+      document.getElementById('lSpeakingPrompt').textContent = mod.speakingPrompt || '';
+      document.getElementById('lSpeakingModel').textContent = mod.speakingModel || '';
+      document.getElementById('lSpeakingNotes').value = drafts.speaking || '';
+
+      // Vocab cards
       lessonCards = (mod.cards && mod.cards.length) ? mod.cards : [{ front: mod.title, back: mod.summary }];
       lqIdx = 0; lqFlipped = false; renderLessonCard();
 
-      document.getElementById('lQuizBox').innerHTML = mod.quiz.map((q, qi) => `
-        <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/60 space-y-2">
-          <div class="font-semibold text-xs">Q${qi+1}: ${q.q}</div>
-          <div class="flex flex-wrap gap-1.5">
-            ${q.opts.map(o => `<button onclick="checkLessonQ(this, '${o.replace(/'/g,"\\'")}', '${q.ans.replace(/'/g,"\\'")}')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-cardbg border border-slate-300 dark:border-borderdark text-xs">${o}</button>`).join('')}
-          </div>
-          <div class="q-msg text-xs font-semibold"></div>
-        </div>
-      `).join('');
-
       document.getElementById('lCompleteBtn').classList.toggle('hidden', !activeMissionRef);
-      switchLessonTab('notes');
+      switchLessonTab('rl');
       document.getElementById('lessonModal').classList.remove('hidden');
     }
-    function checkLessonQ(btn, chosen, ans) {
-      const msg = btn.parentElement.nextElementSibling;
-      msg.textContent = chosen === ans ? '✓ Correct!' : '✗ Try again.';
-      msg.className = 'q-msg text-xs font-semibold ' + (chosen === ans ? 'text-emerald-400' : 'text-rose-400');
-    }
+
     function completeLessonMission() {
       if (activeMissionRef) {
         const list = db.cal[activeMissionRef.day] || [];
@@ -1268,11 +1399,16 @@
     }
     function saveLessonToNotes() {
       if (!activeLesson) return;
-      const personal = db.lessonNotes[activeLesson.id] ? `\n\nCatatan Pribadi:\n${db.lessonNotes[activeLesson.id]}` : '';
-      db.notes.unshift({ cat: activeLessonType === 'deutsch' ? 'Deutsch Grammar' : 'IELTS Writing', title: activeLesson.title, body: '• ' + activeLesson.points.join('\n• ') + personal });
+      const drafts = db.skillDrafts[activeLesson.id] || {};
+      const extra = [
+        db.lessonNotes[activeLesson.id] ? `Catatan: ${db.lessonNotes[activeLesson.id]}` : '',
+        drafts.writing ? `Writing Draft: ${drafts.writing}` : '',
+        drafts.speaking ? `Speaking Notes: ${drafts.speaking}` : ''
+      ].filter(Boolean).join('\n\n');
+      db.notes.unshift({ cat: activeLessonType === 'deutsch' ? 'Deutsch Grammar' : 'IELTS Writing', title: activeLesson.title, body: '• ' + activeLesson.points.join('\n• ') + (extra ? '\n\n' + extra : '') });
       persist(); renderNotes(); showToast('Tersimpan di Note Desk! 📝');
     }
-    function closeLesson() { document.getElementById('lessonModal').classList.add('hidden'); }
+    function closeLesson() { speechSynthesis.cancel(); document.getElementById('lessonModal').classList.add('hidden'); }
 
     function toggleTheme() { db.dark = !db.dark; document.documentElement.classList.toggle('dark', db.dark); persist(); }
     function toggleLowEnergy() { db.lowEnergy = !db.lowEnergy; persist(); renderAll(); }
@@ -1293,7 +1429,7 @@
       document.getElementById('energyBtn').textContent = 'Low-Energy: ' + (db.lowEnergy ? 'ON (15m)' : 'OFF');
       document.getElementById('modePill').textContent = db.lowEnergy ? 'Low-Energy (15m)' : 'Standard';
       document.getElementById('targetSpan').textContent = db.profile.target;
-      document.getElementById('missionTitle').textContent = `Day ${db.profile.day} Mission`;
+      document.getElementById('missionTitle').textContent = `Day ${db.profile.day} Mission (R · L · W · S)`;
 
       let streak = 0, dAll = 0, dOk = 0, iAll = 0, iOk = 0;
       for (let d = 1; d <= 75; d++) {
@@ -1354,8 +1490,8 @@
     }
 
     function insertPhrase(txt) { const box = document.getElementById('essayBox'); box.value += (box.value && !box.value.endsWith(' ') ? ' ' : '') + txt; countWords(); }
-    function countWords() { const t = document.getElementById('essayBox').value.trim(); document.getElementById('wordStat').textContent = `Words: ${t ? t.split(/\s+/).length : 0} (Target: 250+)`; }
-    function copyEssayAI() { navigator.clipboard.writeText(`Please grade my IELTS Task 2 essay using official Band descriptors:\n\n${document.getElementById('essayBox').value.trim()}`); showToast('Copied for AI Grading!'); }
+    function countWords() { const t = document.getElementById('essayBox').value.trim(); document.getElementById('wordStat').textContent = `Words: ${t ? t.split(/\s+/).length : 0} (Target: 250–300+)`; }
+    function copyEssayAI() { navigator.clipboard.writeText(`Please grade my IELTS Task 2 essay aiming for Overall Band 7.5 using official Band descriptors:\n\n${document.getElementById('essayBox').value.trim()}`); showToast('Copied for Band 7.5 Grading!'); }
 
     function saveMock() {
       const vals = ['mL','mR','mW','mS'].map(id => parseFloat(document.getElementById(id).value));
