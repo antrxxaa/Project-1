@@ -103,6 +103,42 @@
           </div>
         </div>
 
+        <!-- STANDARDIZED EXAM SIMULATION HUB -->
+        <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5 space-y-3">
+          <div class="flex flex-wrap justify-between items-center gap-2">
+            <div>
+              <h2 class="font-bold">🎯 Simulasi Ujian Terstandarisasi</h2>
+              <p class="text-xs text-slate-400">Uji kemampuanmu dengan format resmi Goethe-Zertifikat & IELTS Academic (+50 XP)</p>
+            </div>
+            <span id="examBestBadge" class="text-[11px] px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 font-semibold">Belum ada riwayat</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="p-4 rounded-xl bg-amber-500/10 border border-amber-500/30 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex justify-between items-center">
+                  <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-amber-500 text-slate-950">Goethe-Zertifikat A1/A2</span>
+                  <span class="text-xs text-slate-400 font-mono">⏱ 15 Menit</span>
+                </div>
+                <div class="font-bold text-sm mt-2">Deutsch Mock Exam (Hören · Lesen · Grammatik)</div>
+                <p class="text-xs text-slate-400 mt-1">6 soal terstandarisasi dengan audio bahasa Jerman & batas lulus 60%.</p>
+              </div>
+              <button onclick="startExam('goethe')" class="w-full py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs hover:opacity-90">Mulai Simulasi Goethe →</button>
+            </div>
+
+            <div class="p-4 rounded-xl bg-teal-500/10 border border-teal-500/30 flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex justify-between items-center">
+                  <span class="text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-teal-500 text-slate-950">IELTS Academic</span>
+                  <span class="text-xs text-slate-400 font-mono">⏱ 15 Menit</span>
+                </div>
+                <div class="font-bold text-sm mt-2">IELTS Mock Exam (Listening · Reading T/F/NG)</div>
+                <p class="text-xs text-slate-400 mt-1">6 soal format resmi dengan audio aksen UK & konversi estimasi Band Score.</p>
+              </div>
+              <button onclick="startExam('ielts')" class="w-full py-2 rounded-xl bg-teal-500 text-slate-950 font-bold text-xs hover:opacity-90">Mulai Simulasi IELTS →</button>
+            </div>
+          </div>
+        </div>
+
         <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5">
           <div class="flex justify-between items-center mb-3">
             <h2 id="missionTitle" class="font-bold">Day 1 Mission</h2>
@@ -247,6 +283,31 @@
     </main>
   </div>
 
+  <!-- STANDARDIZED EXAM MODAL -->
+  <div id="examModal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl max-w-2xl w-full max-h-[92vh] overflow-y-auto p-5 space-y-4">
+      <div class="flex justify-between items-center border-b border-slate-200 dark:border-borderdark pb-3">
+        <div>
+          <span id="examTag" class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-amber-500 text-slate-950">GOETHE</span>
+          <h2 id="examTitle" class="text-base md:text-lg font-bold mt-1">Simulasi Ujian</h2>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="examClock" class="font-mono text-sm font-bold px-3 py-1 rounded-lg bg-rose-500/15 text-rose-400">15:00</span>
+          <button onclick="closeExam()" class="text-slate-400 hover:text-white text-xl font-bold px-1">×</button>
+        </div>
+      </div>
+
+      <div id="examBody" class="space-y-4 text-sm"></div>
+
+      <div id="examResultBox" class="hidden p-4 rounded-xl bg-slate-100 dark:bg-slate-800/80 space-y-2"></div>
+
+      <div class="flex justify-end gap-2 pt-3 border-t border-slate-200 dark:border-borderdark">
+        <button onclick="closeExam()" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-semibold">Tutup</button>
+        <button id="examSubmitBtn" onclick="submitExam()" class="px-5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">Kumpulkan Jawaban ✓</button>
+      </div>
+    </div>
+  </div>
+
   <!-- PROFILE & AVATAR MODAL -->
   <div id="profileModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl max-w-md w-full p-5 space-y-4">
@@ -290,28 +351,24 @@
         <button onclick="closeLesson()" class="text-slate-400 hover:text-white text-xl font-bold px-2">×</button>
       </div>
 
-      <!-- Quest Tabs -->
       <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
         <button onclick="switchLessonTab('notes')" id="ltab-notes" class="py-2 rounded-lg bg-amber-500 text-slate-950">📖 Materi</button>
         <button onclick="switchLessonTab('cards')" id="ltab-cards" class="py-2 rounded-lg text-slate-400">🗂️ Flashcards</button>
         <button onclick="switchLessonTab('quiz')" id="ltab-quiz" class="py-2 rounded-lg text-slate-400">⚡ Quiz & Media</button>
       </div>
 
-      <!-- TAB 1: INTERACTIVE STUDY NOTES -->
       <div id="lpanel-notes" class="space-y-3">
         <div class="flex justify-between items-center text-xs text-slate-400">
           <span>Tap tiap poin kalau kamu sudah paham:</span>
           <span id="lMasteryCount" class="font-bold text-emerald-400">0/0 Paham</span>
         </div>
         <div id="lPoints" class="space-y-2 text-sm"></div>
-
         <div class="pt-2 space-y-1.5">
           <label class="text-xs font-bold text-amber-500">✍️ Catatan Pribadiku Hari Ini (Auto-save)</label>
           <textarea id="lPersonalNote" rows="3" oninput="savePersonalLessonNote()" placeholder="Tulis rangkuman versimu sendiri, contoh kalimat, atau hal yang sering lupa..." class="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-borderdark text-xs"></textarea>
         </div>
       </div>
 
-      <!-- TAB 2: DAILY QUEST FLASHCARDS -->
       <div id="lpanel-cards" class="hidden space-y-3 text-center">
         <div class="flex justify-between items-center text-xs">
           <span id="lqCardCounter" class="text-slate-400 font-semibold">Card 1 / 1</span>
@@ -331,7 +388,6 @@
         </div>
       </div>
 
-      <!-- TAB 3: QUIZ & MEDIA -->
       <div id="lpanel-quiz" class="hidden space-y-4">
         <div class="flex flex-wrap gap-2">
           <a id="lYt" href="#" target="_blank" class="flex-1 text-center px-3 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">▶ Watch on YouTube</a>
@@ -357,12 +413,73 @@
     const STORE_KEY = 'cmd_center_75_v3';
     const AVATARS = ['🦊','🦉','🐱','🐼','🐻','🤖','🐸','🦁','🐨','🐧','🦄','🐙'];
     const starterCards = [
-      { lang:'Deutsch', word:'der Tisch', mean:'the table (masculine)' },
-      { lang:'Deutsch', word:'die Sprache', mean:'the language (feminine)' },
-      { lang:'Deutsch', word:'das Buch', mean:'the book (neuter)' },
-      { lang:'IELTS', word:'mitigate', mean:'make less severe — mitigate climate risks' },
-      { lang:'IELTS', word:'ubiquitous', mean:'found everywhere — smartphones are ubiquitous' }
+      { lang:'Deutsch', word:'der Tisch', mean:'meja (maskulin)' },
+      { lang:'Deutsch', word:'die Sprache', mean:'bahasa (feminin)' },
+      { lang:'Deutsch', word:'das Buch', mean:'buku (netral)' },
+      { lang:'IELTS', word:'mitigate', mean:'mengurangi dampak buruk — mitigate climate risks' },
+      { lang:'IELTS', word:'ubiquitous', mean:'ada di mana-mana — smartphones are ubiquitous' }
     ];
+
+    // STANDARDIZED EXAM MODULES
+    const EXAMS = {
+      goethe: {
+        tag: 'GOETHE-ZERTIFIKAT A1/A2',
+        title: 'Simulasi Goethe-Zertifikat (Hören · Lesen · Grammatik)',
+        lang: 'de-DE',
+        minutes: 15,
+        sections: [
+          {
+            name: 'Teil 1: Hören (Dengarkan Audio Pengumuman Stasiun)',
+            audio: 'Achtung am Gleis vier. Der ICE nach München fährt heute nicht um vierzehn Uhr dreißig, sondern erst um vierzehn Uhr fünfzig ab. Grund dafür ist eine Verspätung. Bitte steigen Sie nicht am Gleis vier, sondern am Gleis sechs ein.',
+            questions: [
+              { id:'g1', q:'Jam berapa kereta ICE ke München akhirnya berangkat?', opts:['14:30', '14:50', '15:40'], ans:'14:50', exp:'Audio menyebut: "nicht um 14:30, sondern erst um 14:50".' },
+              { id:'g2', q:'Penumpang diminta naik dari peron (Gleis) nomor berapa?', opts:['Gleis 4', 'Gleis 5', 'Gleis 6'], ans:'Gleis 6', exp:'Audio menyebut: "nicht am Gleis vier, sondern am Gleis sechs".' }
+            ]
+          },
+          {
+            name: 'Teil 2: Lesen (Baca Email Singkat)',
+            passage: 'Liebe Anna, vielen Dank für deine Einladung zu deiner Geburtstagsparty am Samstag! Ich komme sehr gern, aber ich muss bis 18 Uhr arbeiten. Deshalb kann ich erst um 19:30 Uhr da sein. Soll ich einen Salat oder einen Kuchen mitbringen? Viele Grüße, Lukas.',
+            questions: [
+              { id:'g3', q:'Mengapa Lukas datang terlambat ke pesta Anna?', opts:['Dia sakit', 'Dia harus bekerja sampai jam 18:00', 'Keretanya terlambat'], ans:'Dia harus bekerja sampai jam 18:00', exp:'Teks: "ich muss bis 18 Uhr arbeiten. Deshalb kann ich erst um 19:30 Uhr da sein."' },
+              { id:'g4', q:'Pernyataan "Lukas möchte etwas zum Essen mitbringen" adalah:', opts:['Richtig (Benar)', 'Falsch (Salah)'], ans:'Richtig (Benar)', exp:'Lukas menawarkan membawa salad atau kue ("einen Salat oder einen Kuchen").' }
+            ]
+          },
+          {
+            name: 'Teil 3: Sprachbausteine (Grammatik A1–A2)',
+            questions: [
+              { id:'g5', q:'Ich fahre jeden Tag mit ___ (der) Bus zur Arbeit.', opts:['der', 'den', 'dem'], ans:'dem', exp:'Preposisi "mit" selalu memakai Dativ (der → dem).' },
+              { id:'g6', q:'Er bleibt heute zu Hause, weil er krank ___.', opts:['ist', 'bin', 'sind'], ans:'ist', exp:'Kata sambung "weil" melempar kata kerja terkonjugasi (er ist) ke paling akhir.' }
+            ]
+          }
+        ]
+      },
+      ielts: {
+        tag: 'IELTS ACADEMIC',
+        title: 'Simulasi IELTS Academic (Listening · Reading)',
+        lang: 'en-GB',
+        minutes: 15,
+        sections: [
+          {
+            name: 'Section 1: Listening (University Library Orientation — Watch for Distractors!)',
+            audio: 'Welcome to the university library. Undergraduate students can normally borrow up to eight books at a time, although we recently increased that limit to twelve books for final-year students. The library opens at eight thirty on weekdays, except on Wednesdays when we open at nine for staff training.',
+            questions: [
+              { id:'i1', q:'How many books can a FINAL-YEAR undergraduate borrow at once?', opts:['8 books', '10 books', '12 books'], ans:'12 books', exp:'Distractor: 8 is the normal limit, but it was increased to 12 for final-year students.' },
+              { id:'i2', q:'What time does the library open on Wednesdays?', opts:['8:30 AM', '9:00 AM', '9:30 AM'], ans:'9:00 AM', exp:'Audio: "except on Wednesdays when we open at nine for staff training."' }
+            ]
+          },
+          {
+            name: 'Section 2: Academic Reading (True / False / Not Given & MCQ)',
+            passage: 'Urban vertical farming has gained momentum as cities seek sustainable food sources. By growing crops in stacked indoor layers using LED lighting and hydroponics, vertical farms use up to 95 percent less water than conventional agriculture. However, high electricity consumption remains a major barrier to profitability, and currently only leafy greens and herbs are commercially viable at scale. Staple crops like wheat and rice still require traditional farmland.',
+            questions: [
+              { id:'i3', q:'Vertical farms consume significantly less water than traditional farms.', opts:['TRUE', 'FALSE', 'NOT GIVEN'], ans:'TRUE', exp:'Passage: "vertical farms use up to 95 percent less water than conventional agriculture."' },
+              { id:'i4', q:'Wheat and rice are already being grown profitably in vertical farms.', opts:['TRUE', 'FALSE', 'NOT GIVEN'], ans:'FALSE', exp:'Passage contradicts this: "Staple crops like wheat and rice still require traditional farmland."' },
+              { id:'i5', q:'Most governments subsidize electricity costs for vertical farms.', opts:['TRUE', 'FALSE', 'NOT GIVEN'], ans:'NOT GIVEN', exp:'There is no mention of government subsidies in the text.' },
+              { id:'i6', q:'According to the passage, what is the main obstacle to making vertical farming profitable?', opts:['Lack of water', 'High electricity usage', 'Shortage of urban land'], ans:'High electricity usage', exp:'Passage: "high electricity consumption remains a major barrier to profitability."' }
+            ]
+          }
+        ]
+      }
+    };
 
     function buildCal() {
       const c = {};
@@ -383,11 +500,13 @@
       notes: [{ cat:'Deutsch Grammar', title:'Golden Rule', body:'Always memorize German nouns with der, die, or das.' }],
       mocks: [],
       lessonNotes: {},
-      lessonMastery: {}
+      lessonMastery: {},
+      examLogs: []
     };
     if (!db.profile.avatar) db.profile.avatar = '🦊';
     if (!db.lessonNotes) db.lessonNotes = {};
     if (!db.lessonMastery) db.lessonMastery = {};
+    if (!db.examLogs) db.examLogs = [];
 
     let selDay = db.profile.day || 1, cIdx = 0, flipped = false;
     let tempAvatar = db.profile.avatar;
@@ -397,12 +516,134 @@
     let pomoSec = 1500, pomoRun = null;
     let audioCtx = null, activeNodes = [], audioPlaying = false;
 
+    let activeExamKey = null, examSec = 900, examTimer = null, examAnswers = {};
+
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg; t.classList.remove('hidden');
       setTimeout(() => t.classList.add('hidden'), 2200);
     }
     function persist() { localStorage.setItem(STORE_KEY, JSON.stringify(db)); }
+
+    // STANDARDIZED EXAM ENGINE
+    function startExam(key) {
+      activeExamKey = key;
+      const ex = EXAMS[key];
+      examAnswers = {};
+      examSec = ex.minutes * 60;
+      clearInterval(examTimer);
+      speechSynthesis.cancel();
+
+      document.getElementById('examTag').textContent = ex.tag;
+      document.getElementById('examTag').className = 'text-[10px] font-bold uppercase px-2 py-0.5 rounded text-slate-950 ' + (key === 'goethe' ? 'bg-amber-500' : 'bg-teal-500');
+      document.getElementById('examTitle').textContent = ex.title;
+      document.getElementById('examClock').textContent = fmtTime(examSec);
+      document.getElementById('examResultBox').classList.add('hidden');
+      document.getElementById('examSubmitBtn').classList.remove('hidden');
+
+      let html = '';
+      ex.sections.forEach((sec, sIdx) => {
+        html += `<div class="p-4 rounded-xl bg-slate-100 dark:bg-slate-800/60 space-y-3">
+          <div class="font-bold text-xs uppercase tracking-wider text-amber-500">${sec.name}</div>`;
+        if (sec.audio) {
+          html += `<div class="flex flex-wrap items-center gap-2 p-3 rounded-xl bg-white dark:bg-cardbg border border-slate-300 dark:border-borderdark">
+            <button type="button" onclick="playExamAudio(${sIdx})" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 text-xs font-bold">▶ Putar Audio Soal</button>
+            <button type="button" onclick="speechSynthesis.cancel()" class="px-2.5 py-1.5 rounded-lg bg-slate-200 dark:bg-slate-800 text-xs font-semibold">⏹ Stop</button>
+            <span class="text-[11px] text-slate-400">Dengarkan baik-baik (bisa diputar ulang)</span>
+          </div>`;
+        }
+        if (sec.passage) {
+          html += `<div class="p-3 rounded-xl bg-white dark:bg-cardbg border border-slate-300 dark:border-borderdark text-xs leading-relaxed italic">${sec.passage}</div>`;
+        }
+        sec.questions.forEach((q, qIdx) => {
+          html += `<div class="space-y-1.5 pt-1">
+            <div class="font-semibold text-xs">${qIdx + 1}. ${q.q}</div>
+            <div class="flex flex-wrap gap-2">
+              ${q.opts.map(o => `
+                <label class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white dark:bg-cardbg border border-slate-300 dark:border-borderdark text-xs cursor-pointer hover:border-amber-500">
+                  <input type="radio" name="ex_${q.id}" value="${o.replace(/"/g,'&quot;')}" onchange="examAnswers['${q.id}']=this.value" />
+                  <span>${o}</span>
+                </label>
+              `).join('')}
+            </div>
+            <div id="exp_${q.id}" class="hidden text-[11px] pt-1"></div>
+          </div>`;
+        });
+        html += `</div>`;
+      });
+
+      document.getElementById('examBody').innerHTML = html;
+      document.getElementById('examModal').classList.remove('hidden');
+
+      examTimer = setInterval(() => {
+        examSec--;
+        document.getElementById('examClock').textContent = fmtTime(Math.max(0, examSec));
+        if (examSec <= 0) { clearInterval(examTimer); submitExam(); }
+      }, 1000);
+    }
+
+    function playExamAudio(secIdx) {
+      const ex = EXAMS[activeExamKey];
+      const text = ex.sections[secIdx].audio;
+      if (!text) return;
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = ex.lang;
+      u.rate = 0.92;
+      speechSynthesis.speak(u);
+    }
+
+    function submitExam() {
+      clearInterval(examTimer);
+      speechSynthesis.cancel();
+      const ex = EXAMS[activeExamKey];
+      let total = 0, correct = 0;
+
+      ex.sections.forEach(sec => {
+        sec.questions.forEach(q => {
+          total++;
+          const userAns = examAnswers[q.id];
+          const ok = userAns === q.ans;
+          if (ok) correct++;
+          const expEl = document.getElementById('exp_' + q.id);
+          if (expEl) {
+            expEl.classList.remove('hidden');
+            expEl.className = 'text-[11px] pt-1 font-semibold ' + (ok ? 'text-emerald-400' : 'text-rose-400');
+            expEl.textContent = (ok ? '✓ Benar! ' : `✗ Salah (Jawaban: ${q.ans}). `) + q.exp;
+          }
+        });
+      });
+
+      const pct = Math.round((correct / total) * 100);
+      let summaryLine = '';
+      if (activeExamKey === 'goethe') {
+        const pass = pct >= 60 ? 'BESTANDEN (LULUS) 🎉' : 'BELUM LULUS (Target ≥60%)';
+        summaryLine = `Skor Goethe: ${correct}/${total} (${pct}%) — ${pass}`;
+      } else {
+        const bandMap = [4.0, 4.5, 5.5, 6.0, 7.0, 8.0, 9.0];
+        const estBand = bandMap[correct] || 4.0;
+        summaryLine = `Skor IELTS: ${correct}/${total} (${pct}%) — Estimasi Band ${estBand.toFixed(1)}`;
+      }
+
+      db.xp += 50;
+      db.examLogs.unshift({ type: activeExamKey.toUpperCase(), score: summaryLine, date: new Date().toLocaleDateString() });
+      persist(); renderAll();
+
+      const resBox = document.getElementById('examResultBox');
+      resBox.innerHTML = `
+        <div class="text-sm font-bold text-emerald-400">${summaryLine}</div>
+        <div class="text-xs text-slate-400">+50 XP ditambahkan! Cek pembahasan warna hijau/merah di tiap nomor di atas.</div>
+      `;
+      resBox.classList.remove('hidden');
+      document.getElementById('examSubmitBtn').classList.add('hidden');
+      showToast('Simulasi selesai! +50 XP 🎯');
+    }
+
+    function closeExam() {
+      clearInterval(examTimer);
+      speechSynthesis.cancel();
+      document.getElementById('examModal').classList.add('hidden');
+    }
 
     // Focus Audio Engine
     function stopFocusAudio() {
@@ -587,7 +828,6 @@
           cards.push({ front: `Key Concept #${idx + 1} (${mod.title})`, back: pt });
         }
       });
-      (mod.quiz || []).forEach(q => cards.push({ front: q.q, back: 'Answer: ' + q.ans }));
       return cards.length ? cards : [{ front: mod.title, back: mod.summary }];
     }
 
@@ -626,7 +866,7 @@
       lqIdx = (lqIdx + lessonCards.length) % lessonCards.length;
       const c = lessonCards[lqIdx];
       document.getElementById('lqCardCounter').textContent = `Card ${lqIdx + 1} / ${lessonCards.length}`;
-      document.getElementById('lqCardTag').textContent = lqFlipped ? 'Back (Jawaban / Penjelasan)' : 'Front (Konsep / Pertanyaan)';
+      document.getElementById('lqCardTag').textContent = lqFlipped ? 'Terjemahan & Contoh' : 'Kosakata';
       document.getElementById('lqCardText').textContent = lqFlipped ? c.back : c.front;
     }
     function flipLessonCard() { lqFlipped = !lqFlipped; renderLessonCard(); }
@@ -634,7 +874,7 @@
     function speakLessonCard() {
       if (!lessonCards.length) return;
       const c = lessonCards[lqIdx];
-      const u = new SpeechSynthesisUtterance(lqFlipped ? c.back : c.front);
+      const u = new SpeechSynthesisUtterance(c.front);
       u.lang = activeLessonType === 'deutsch' ? 'de-DE' : 'en-GB';
       speechSynthesis.speak(u);
     }
@@ -720,6 +960,7 @@
       document.getElementById('modePill').textContent = db.lowEnergy ? 'Low-Energy (15m)' : 'Standard';
       document.getElementById('targetSpan').textContent = db.profile.target;
       document.getElementById('missionTitle').textContent = `Day ${db.profile.day} Mission`;
+      document.getElementById('examBestBadge').textContent = db.examLogs.length ? `Terakhir: ${db.examLogs[0].score}` : 'Belum ada riwayat';
 
       let streak = 0, dAll = 0, dOk = 0, iAll = 0, iOk = 0;
       for (let d = 1; d <= 75; d++) {
