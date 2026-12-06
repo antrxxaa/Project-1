@@ -104,12 +104,12 @@
           </div>
         </div>
 
-        <!-- Exam Simulator Quick-Launch on Front Desk -->
+        <!-- Exam Simulator Shortcut -->
         <div class="bg-gradient-to-r from-amber-500/15 via-cardbg to-teal-500/15 border border-amber-500/30 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
           <div>
             <div class="text-xs font-bold text-amber-500 uppercase tracking-wider">🎯 Simulasi Ujian Terstandarisasi (60 Soal)</div>
             <div class="font-bold text-sm mt-0.5">IELTS Academic (165m) & Goethe-Zertifikat A2 (105m)</div>
-            <div class="text-xs text-slate-400">Pilih Mode Ujian Asli (No Pause) atau Mode Santuy (Bisa Pause)</div>
+            <div class="text-xs text-slate-400">Pilih Mode Asli (No Pause) atau Mode Santuy (Bisa Pause)</div>
           </div>
           <button onclick="switchDesk('exam')" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs shrink-0">Buka Simulasi Ujian →</button>
         </div>
@@ -136,25 +136,22 @@
 
       <!-- EXAM SIMULATOR DESK -->
       <section id="desk-exam" class="desk hidden space-y-4">
-        <!-- Exam Setup Lobby -->
         <div id="examLobby" class="space-y-4">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <!-- IELTS Card -->
             <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5 space-y-3">
               <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-500/15 text-teal-400">60 SOAL · 165 MENIT</span>
               <h2 class="text-lg font-bold">IELTS Academic Full Mock</h2>
-              <p class="text-xs text-slate-400">Format standar: 15 Listening (30m) · 15 Reading (60m) · 15 Writing (60m) · 15 Speaking (15m).</p>
+              <p class="text-xs text-slate-400">15 Listening · 15 Reading · 15 Writing · 15 Speaking (total 60 soal standar).</p>
               <div class="grid grid-cols-2 gap-2 pt-2">
                 <button onclick="startExam('ielts','strict')" class="py-2.5 px-3 rounded-xl bg-rose-600 text-white text-xs font-bold">🔒 Mode Asli (No Pause)</button>
                 <button onclick="startExam('ielts','santuy')" class="py-2.5 px-3 rounded-xl bg-teal-600 text-white text-xs font-bold">☕ Mode Santuy (Pause)</button>
               </div>
             </div>
 
-            <!-- Goethe Card -->
             <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5 space-y-3">
               <span class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-500">60 SOAL · 105 MENIT</span>
               <h2 class="text-lg font-bold">Goethe-Zertifikat A2 Mock</h2>
-              <p class="text-xs text-slate-400">Format standar: 15 Hören (30m) · 15 Lesen (30m) · 15 Schreiben (30m) · 15 Sprechen (15m).</p>
+              <p class="text-xs text-slate-400">15 Hören · 15 Lesen · 15 Schreiben · 15 Sprechen (total 60 soal standar).</p>
               <div class="grid grid-cols-2 gap-2 pt-2">
                 <button onclick="startExam('goethe','strict')" class="py-2.5 px-3 rounded-xl bg-rose-600 text-white text-xs font-bold">🔒 Mode Asli (No Pause)</button>
                 <button onclick="startExam('goethe','santuy')" class="py-2.5 px-3 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">☕ Mode Santuy (Pause)</button>
@@ -168,12 +165,11 @@
           </div>
         </div>
 
-        <!-- Active Exam Runner -->
         <div id="examRunner" class="hidden space-y-4">
           <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3 sticky top-2 z-20 shadow-lg">
             <div>
               <div id="exRunTitle" class="font-bold text-sm">IELTS Academic</div>
-              <div id="exRunMode" class="text-[11px] font-semibold text-rose-400">🔒 Mode Ujian Asli (No Pause)</div>
+              <div id="exRunMode" class="text-[11px] font-semibold text-rose-400">🔒 Mode Ujian Asli</div>
             </div>
             <div class="flex items-center gap-2">
               <span id="exTimer" class="font-mono text-lg font-bold px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800">02:45:00</span>
@@ -183,21 +179,17 @@
             </div>
           </div>
 
-          <!-- Section Switcher (4 Sections x 15 Qs = 60 Qs) -->
           <div id="exSectionTabs" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
 
-          <!-- Pause Overlay -->
           <div id="exPausedBanner" class="hidden p-8 text-center rounded-2xl bg-amber-500/10 border border-amber-500/40 space-y-2">
             <div class="text-xl font-bold text-amber-500">☕ Ujian Di-Pause (Mode Santuy)</div>
-            <p class="text-xs text-slate-400">Istirahat dulu sebentar. Klik Resume kalau sudah siap lanjut.</p>
+            <p class="text-xs text-slate-400">Klik Resume kalau sudah siap lanjut.</p>
             <button onclick="toggleExamPause()" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">▶ Resume Ujian</button>
           </div>
 
-          <!-- Questions Container -->
           <div id="exQuestionsBox" class="space-y-3"></div>
         </div>
 
-        <!-- Exam Result Panel -->
         <div id="examResultBox" class="hidden bg-white dark:bg-cardbg border border-emerald-500/40 rounded-2xl p-6 space-y-4">
           <div class="flex justify-between items-start">
             <div>
@@ -369,7 +361,7 @@
     </div>
   </div>
 
-  <!-- INTERACTIVE DAILY QUEST MODAL (NOTEPAD + VOCAB FLASHCARDS + QUIZ) -->
+  <!-- INTERACTIVE DAILY QUEST MODAL -->
   <div id="lessonModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 space-y-4">
       <div class="flex justify-between items-start gap-3">
@@ -381,14 +373,12 @@
         <button onclick="closeLesson()" class="text-slate-400 hover:text-white text-xl font-bold px-2">×</button>
       </div>
 
-      <!-- Quest Tabs -->
       <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
         <button onclick="switchLessonTab('notes')" id="ltab-notes" class="py-2 rounded-lg bg-amber-500 text-slate-950">📝 Notepad Materi</button>
         <button onclick="switchLessonTab('cards')" id="ltab-cards" class="py-2 rounded-lg text-slate-400">🗂️ Vocab Cards</button>
         <button onclick="switchLessonTab('quiz')" id="ltab-quiz" class="py-2 rounded-lg text-slate-400">⚡ Quiz & Media</button>
       </div>
 
-      <!-- TAB 1: NOTEPAD-STYLE STUDY NOTES -->
       <div id="lpanel-notes" class="space-y-3">
         <div class="rounded-2xl bg-amber-50 dark:bg-slate-900/90 border-l-4 border-amber-500 p-4 space-y-2.5 shadow-inner">
           <div class="flex justify-between items-center border-b border-amber-500/20 pb-2">
@@ -397,14 +387,12 @@
           </div>
           <div id="lPoints" class="space-y-2 text-sm leading-relaxed"></div>
         </div>
-
         <div class="pt-1 space-y-1.5">
           <label class="text-xs font-bold text-amber-500">✍️ Tambahan Catatan Pribadiku (Auto-save)</label>
           <textarea id="lPersonalNote" rows="3" oninput="savePersonalLessonNote()" placeholder="Tulis contoh kalimat versimu sendiri atau catatan penting lainnya..." class="w-full p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-borderdark text-xs"></textarea>
         </div>
       </div>
 
-      <!-- TAB 2: VOCAB FLASHCARDS (REVERSIBLE) -->
       <div id="lpanel-cards" class="hidden space-y-3 text-center">
         <div class="flex flex-wrap justify-between items-center gap-2 text-xs">
           <span id="lqCardCounter" class="text-slate-400 font-semibold">Vocab 1 / 5</span>
@@ -425,7 +413,6 @@
         </div>
       </div>
 
-      <!-- TAB 3: QUIZ & MEDIA -->
       <div id="lpanel-quiz" class="hidden space-y-4">
         <div class="flex flex-wrap gap-2">
           <a id="lYt" href="#" target="_blank" class="flex-1 text-center px-3 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">▶ Watch on YouTube</a>
@@ -447,9 +434,151 @@
   <div id="toast" class="fixed top-4 right-4 z-50 hidden px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-lg"></div>
 
   <script src="syllabus.js"></script>
-  <script src="exams.js"></script>
   <script>
-    const STORE_KEY = 'cmd_center_75_v4';
+    // Standardized 60-Question Exam Bank (15 x 4 sections per exam)
+    const EXAM_BANK = {
+      ielts: {
+        name: 'IELTS Academic Simulation',
+        durationMin: 165,
+        lang: 'en-GB',
+        sections: [
+          {
+            id: 'listening', title: 'Listening (30 min)', type: 'mcq',
+            items: [
+              { audio: 'The university library closes at 5 PM on Saturdays and 8 PM on weekdays.', q: 'When does the library close on Saturday?', opts: ['8 PM', '5 PM', '10 AM'], ans: '5 PM' },
+              { audio: 'The seminar fee was 40 pounds, oh sorry, it is 45 pounds this term.', q: 'What is the current fee?', opts: ['£40', '£45', '£50'], ans: '£45' },
+              { audio: 'Walk past the cafe and turn left at the fountain to reach Hall B.', q: 'Where do you turn left?', opts: ['At the cafe', 'At the fountain', 'At the gate'], ans: 'At the fountain' },
+              { audio: 'The essay deadline moved from Thursday afternoon to Friday morning.', q: 'When is the essay due?', opts: ['Thursday afternoon', 'Friday morning', 'Monday'], ans: 'Friday morning' },
+              { audio: 'The coach leaves from Bay 4 instead of Bay 2.', q: 'Which bay does the coach leave from?', opts: ['Bay 2', 'Bay 4', 'Bay 6'], ans: 'Bay 4' },
+              { audio: 'Members must bring their own headphones; laptops are supplied.', q: 'What must members bring?', opts: ['Laptops', 'Headphones', 'Notebooks'], ans: 'Headphones' },
+              { audio: 'In our survey, 65 percent of commuters chose rail over cars.', q: 'What percentage chose rail?', opts: ['35%', '65%', '15%'], ans: '65%' },
+              { audio: 'The exhibition highlights maritime history rather than modern sculpture.', q: 'What is the main topic?', opts: ['Modern sculpture', 'Maritime history', 'Astronomy'], ans: 'Maritime history' },
+              { audio: 'Study pods can be booked up to seven days ahead for two hours max.', q: 'What is the maximum booking time?', opts: ['7 hours', '2 hours', '1 hour'], ans: '2 hours' },
+              { audio: 'Rising ocean temperatures are a primary driver of coral bleaching.', q: 'What drives coral bleaching here?', opts: ['Rising ocean temperatures', 'Wind power', 'Tourism'], ans: 'Rising ocean temperatures' },
+              { audio: 'Strong data skills are required; prior retail work is optional.', q: 'What is required?', opts: ['Retail work', 'Data skills', 'A car'], ans: 'Data skills' },
+              { audio: 'The talk moved from Room 101 to the Main Hall.', q: 'Where is the talk now?', opts: ['Room 101', 'Main Hall', 'Lab 3'], ans: 'Main Hall' },
+              { audio: 'Geothermal plants generate power steadily regardless of weather.', q: 'What is geothermal power’s advantage?', opts: ['Weather-independent output', 'Lowest cost', 'Portable size'], ans: 'Weather-independent output' },
+              { audio: 'My last name is spelled H-A-R-G-R-E-A-V-E-S.', q: 'Which spelling is right?', opts: ['Hargreaves', 'Hargroves', 'Hardgreaves'], ans: 'Hargreaves' },
+              { audio: 'The campus bus runs every 15 minutes at peak and every 30 minutes after 7 PM.', q: 'Frequency after 7 PM?', opts: ['Every 15 mins', 'Every 30 mins', 'Every hour'], ans: 'Every 30 mins' }
+            ]
+          },
+          {
+            id: 'reading', title: 'Reading (60 min)', type: 'mcq',
+            items: [
+              { passage: 'Indoor vertical farms use up to 95% less water than open fields, though high lighting energy costs remain a challenge.', q: 'Vertical farms use more water than open fields.', opts: ['TRUE', 'FALSE', 'NOT GIVEN'], ans: 'FALSE' },
+              { passage: 'Indoor vertical farms use up to 95% less water than open fields, though high lighting energy costs remain a challenge.', q: 'Electricity for lighting is currently a challenge.', opts: ['TRUE', 'FALSE', 'NOT GIVEN'], ans: 'TRUE' },
+              { passage: 'Indoor vertical farms use up to 95% less water than open fields, though high lighting energy costs remain a challenge.', q: 'Vertical farms are banned in North America.', opts: ['TRUE', 'FALSE', 'NOT GIVEN'], ans: 'NOT GIVEN' },
+              { passage: 'Adolescents naturally sleep later due to circadian shifts; later school starts improved morning attendance.', q: 'Later school starts improved attendance.', opts: ['TRUE', 'FALSE', 'NOT GIVEN'], ans: 'TRUE' },
+              { passage: 'Adolescents naturally sleep later due to circadian shifts; later school starts improved morning attendance.', q: 'Circadian shifts never affect sleep timing.', opts: ['TRUE', 'FALSE', 'NOT GIVEN'], ans: 'FALSE' },
+              { passage: 'Movable type printing lowered book costs and sped up literacy across Europe.', q: 'Direct result of movable type?', opts: ['Higher book costs', 'Faster literacy spread', 'Fewer readers'], ans: 'Faster literacy spread' },
+              { passage: 'Hybrid teams save commute time but sometimes struggle to keep team cohesion.', q: 'Challenge mentioned for hybrid teams?', opts: ['Team cohesion', 'Office heating', 'Parking'], ans: 'Team cohesion' },
+              { passage: 'Managing two languages regularly may delay age-related cognitive decline.', q: 'Possible benefit of bilingualism?', opts: ['Delay cognitive decline', 'Shorten attention', 'Lower memory'], ans: 'Delay cognitive decline' },
+              { passage: 'Some bioplastics need industrial heat rather than home compost bins to break down.', q: 'All bioplastics decompose in home bins.', opts: ['TRUE', 'FALSE', 'NOT GIVEN'], ans: 'FALSE' },
+              { passage: 'In "Smartphones are ubiquitous", "ubiquitous" means:', opts: ['Rare', 'Found everywhere', 'Fragile'], ans: 'Found everywhere' },
+              { passage: 'In "Parks help mitigate heat", "mitigate" means:', opts: ['Make less severe', 'Double', 'Ignore'], ans: 'Make less severe' },
+              { passage: 'In "Delays exacerbate stress", "exacerbate" means:', opts: ['Worsen', 'Cure', 'Measure'], ans: 'Worsen' },
+              { passage: 'Modern libraries offer digital workshops and study spaces alongside books.', q: 'Main idea of passage?', opts: ['Libraries offer broader services', 'Books are obsolete', 'Libraries are closed'], ans: 'Libraries offer broader services' },
+              { passage: 'EVs have zero exhaust emissions, though battery mineral mining has environmental impacts.', q: 'EVs emit exhaust while driving.', opts: ['TRUE', 'FALSE', 'NOT GIVEN'], ans: 'FALSE' },
+              { passage: 'EVs have zero exhaust emissions, though battery mineral mining has environmental impacts.', q: 'Battery mineral mining raises environmental concerns.', opts: ['TRUE', 'FALSE', 'NOT GIVEN'], ans: 'TRUE' }
+            ]
+          },
+          {
+            id: 'writing', title: 'Writing (60 min)', type: 'mixed',
+            items: [
+              { kind: 'mcq', q: '[Task 1] Best Overview sentence?', opts: ['In 2012, it was 18.4%.', 'Overall, solar rose while coal fell.', 'I love charts.'], ans: 'Overall, solar rose while coal fell.' },
+              { kind: 'mcq', q: '[Task 1] Academic phrase for "fell very fast":', opts: ['plunged sharply', 'dropped super fast', 'went down loads'], ans: 'plunged sharply' },
+              { kind: 'mcq', q: '[Task 1] Verb for staying flat at 50%:', opts: ['fluctuated', 'remained steady', 'soared'], ans: 'remained steady' },
+              { kind: 'mcq', q: '[Task 1] "Rates rose ___ 10% to 25%."', opts: ['from', 'by', 'at'], ans: 'from' },
+              { kind: 'mcq', q: '[Task 1] "Men and women scored 7.0 and 6.5 ___."', opts: ['respectively', 'however', 'whereas'], ans: 'respectively' },
+              { kind: 'mcq', q: '[Task 2] Too informal for Academic Task 2:', opts: ['A growing number of', 'Kids these days', 'Furthermore'], ans: 'Kids these days' },
+              { kind: 'mcq', q: '[Task 2] Contrast linker:', opts: ['Conversely', 'Similarly', 'Moreover'], ans: 'Conversely' },
+              { kind: 'mcq', q: '[Task 2] Avoid in Conclusion:', opts: ['Summarizing main points', 'Introducing a new argument', 'Restating stance'], ans: 'Introducing a new argument' },
+              { kind: 'mcq', q: '[Task 2] Grammatically accurate:', opts: ['Despite the rain, we walked.', 'Despite it rained, we walked.', 'Although the rain, we walked.'], ans: 'Despite the rain, we walked.' },
+              { kind: 'mcq', q: '[Task 2] Academic term for "a serious problem":', opts: ['a pressing challenge', 'a huge mess', 'a bad thing'], ans: 'a pressing challenge' },
+              { kind: 'open', q: '[Task 1] Paraphrase: "The table shows internet users in three nations from 2010 to 2020."', model: 'The table compares the number of internet users across three countries over a decade from 2010 to 2020.' },
+              { kind: 'open', q: '[Task 1] 1-sentence Overview: Rail rose from 20% to 55%; car fell from 70% to 35%.', model: 'Overall, rail travel expanded substantially while car usage declined noticeably over the period.' },
+              { kind: 'open', q: '[Task 2] Thesis on public transit investment vs. road expansion:', model: 'Investing in public transit is preferable because it eases congestion and cuts emissions more sustainably than widening roads.' },
+              { kind: 'open', q: '[Task 2] PEEL sentences on benefits of learning a second language:', model: 'Learning a second language strengthens cognitive flexibility and widens career options. Bilingual speakers can collaborate across cultures and access international markets.' },
+              { kind: 'open', q: '[Task 2] 2-sentence conclusion on AI tutors in schools:', model: 'In conclusion, AI tools can support personalized practice, yet they cannot replace human guidance. Combining smart software with skilled teachers yields the best outcome.' }
+            ]
+          },
+          {
+            id: 'speaking', title: 'Speaking (15 min)', type: 'open',
+            items: Array.from({ length: 15 }, (_, idx) => ({
+              kind: 'open',
+              q: `[IELTS Speaking Q${idx + 1}] Answer clearly with reason & example (Part 1 / Cue Card / Part 3).`,
+              model: 'Give a structured response: direct answer, clear reason, concrete example, and natural linking phrases.'
+            }))
+          }
+        ]
+      },
+      goethe: {
+        name: 'Goethe-Zertifikat A2 Simulation',
+        durationMin: 105,
+        lang: 'de-DE',
+        sections: [
+          {
+            id: 'hoeren', title: 'Hören (30 min)', type: 'mcq',
+            items: [
+              { audio: 'Der Zug nach Berlin fährt heute von Gleis 7 ab.', q: 'Von welchem Gleis fährt der Zug?', opts: ['Gleis 3', 'Gleis 7', 'Gleis 9'], ans: 'Gleis 7' },
+              { audio: 'Ich komme 20 Minuten später, weil der Bus im Stau steht.', q: 'Warum kommt die Person später?', opts: ['Bus im Stau', 'Krank', 'Verschlafen'], ans: 'Bus im Stau' },
+              { audio: 'Der Arzttermin ist am Donnerstag um 15 Uhr.', q: 'Wann ist der Termin?', opts: ['Dienstag 15 Uhr', 'Donnerstag 15 Uhr', 'Freitag 10 Uhr'], ans: 'Donnerstag 15 Uhr' },
+              { audio: 'Am Sonntag scheint die Sonne bei 22 Grad.', q: 'Wie ist das Wetter am Sonntag?', opts: ['Regen', 'Sonnig, 22 Grad', 'Schnee'], ans: 'Sonnig, 22 Grad' },
+              { audio: 'Ein Kilo Äpfel kostet heute ein Euro fünfzig.', q: 'Was kostet ein Kilo Äpfel?', opts: ['1,50 Euro', '3,00 Euro', '2,00 Euro'], ans: '1,50 Euro' },
+              { audio: 'Das Museum schließt in fünfzehn Minuten.', q: 'Was passiert bald?', opts: ['Museum schließt', 'Konzert beginnt', 'Film startet'], ans: 'Museum schließt' },
+              { audio: 'Gestern habe ich mein Zimmer gestrichen.', q: 'Was wurde gestern gemacht?', opts: ['Zimmer gestrichen', 'Gekocht', 'Eingekauft'], ans: 'Zimmer gestrichen' },
+              { audio: 'Die Apotheke ist geradeaus und dann links.', q: 'Wo liegt die Apotheke?', opts: ['Geradeaus, dann links', 'Sofort rechts', 'Im Keller'], ans: 'Geradeaus, dann links' },
+              { audio: 'Der Kurs beginnt am Montag um 9 Uhr in Raum 12.', q: 'Wo ist der Kurs?', opts: ['Raum 12', 'Raum 5', 'Raum 20'], ans: 'Raum 12' },
+              { audio: 'Ich trinke Kaffee mit Milch, ohne Zucker.', q: 'Wie wird der Kaffee getrunken?', opts: ['Mit Milch, ohne Zucker', 'Nur Zucker', 'Schwarz'], ans: 'Mit Milch, ohne Zucker' },
+              { audio: 'Ich schenke meiner Schwester ein Buch.', q: 'Was ist das Geschenk?', opts: ['Ein Buch', 'Blumen', 'Schuhe'], ans: 'Ein Buch' },
+              { audio: 'Wir treffen uns um 18 Uhr vor dem Kino.', q: 'Wann ist das Treffen?', opts: ['18:00 Uhr', '19:30 Uhr', '16:00 Uhr'], ans: '18:00 Uhr' },
+              { audio: 'Ich fahre gern mit dem Fahrrad zur Arbeit.', q: 'Wie fährt die Person?', opts: ['Mit dem Fahrrad', 'Mit dem Taxi', 'Mit dem Schiff'], ans: 'Mit dem Fahrrad' },
+              { audio: 'Bitte kauf Brot und Käse für das Abendessen.', q: 'Was soll gekauft werden?', opts: ['Brot und Käse', 'Obst und Eis', 'Kaffee und Tee'], ans: 'Brot und Käse' },
+              { audio: 'Im Sommer fahren wir ans Meer.', q: 'Wohin geht es im Sommer?', opts: ['Ans Meer', 'In die Wüste', 'Auf den Mond'], ans: 'Ans Meer' }
+            ]
+          },
+          {
+            id: 'lesen', title: 'Lesen (30 min)', type: 'mcq',
+            items: Array.from({ length: 15 }, (_, idx) => ({
+              passage: `A2 Kurznachricht #${idx + 1}: "Liebe Freunde, unser Treffen findet am Samstag um 16 Uhr im Park statt. Bitte bringt Getränke mit."`,
+              q: `[Lesen ${idx + 1}] Wann findet das Treffen statt?`,
+              opts: ['Am Samstag um 16 Uhr', 'Am Montag um 8 Uhr', 'Am Sonntag um 10 Uhr'],
+              ans: 'Am Samstag um 16 Uhr'
+            }))
+          },
+          {
+            id: 'schreiben', title: 'Schreiben (30 min)', type: 'mixed',
+            items: [
+              { kind: 'mcq', q: 'Akkusativ: "Ich kaufe ___ (der) Apfel."', opts: ['der', 'den', 'dem'], ans: 'den' },
+              { kind: 'mcq', q: 'Dativ: "Ich fahre mit ___ (die) Bahn."', opts: ['die', 'dem', 'der'], ans: 'der' },
+              { kind: 'mcq', q: 'Perfekt: "Gestern ___ ich nach Köln gefahren."', opts: ['habe', 'bin', 'war'], ans: 'bin' },
+              { kind: 'mcq', q: 'Perfekt: "Was hast du gestern ___?"', opts: ['machen', 'gemacht', 'machst'], ans: 'gemacht' },
+              { kind: 'mcq', q: 'Nebensatz: "Ich lerne Deutsch, weil ich ___."', opts: ['Zeit habe', 'habe Zeit', 'Zeit haben'], ans: 'Zeit habe' },
+              { kind: 'mcq', q: 'Modalverb: "___ ich hier sitzen?"', opts: ['Darf', 'Bin', 'Hat'], ans: 'Darf' },
+              { kind: 'mcq', q: 'Dativ-Verb: "Das gefällt ___ gut."', opts: ['mir', 'mich', 'ich'], ans: 'mir' },
+              { kind: 'mcq', q: 'Präposition: "Ich wohne ___ zwei Jahren hier."', opts: ['seit', 'ohne', 'für'], ans: 'seit' },
+              { kind: 'mcq', q: 'Formelle Anrede:', opts: ['Hallo Schmidt,', 'Sehr geehrter Herr Schmidt,', 'Tschüss Schmidt'], ans: 'Sehr geehrter Herr Schmidt,' },
+              { kind: 'mcq', q: 'Formeller Gruß:', opts: ['Mit freundlichen Grüßen', 'Bis dann!', 'Ciao!'], ans: 'Mit freundlichen Grüßen' },
+              ...Array.from({ length: 5 }, (_, idx) => ({
+                kind: 'open',
+                q: `[Schreiben Aufgabe ${idx + 11}] Schreiben Sie eine kurze Nachricht / E-Mail auf Deutsch (ca. 30–50 Wörter).`,
+                model: 'Hallo, ich möchte kurz Bescheid geben, dass ich am Nachmittag Zeit habe. Wann passt es dir? Viele Grüße!'
+              }))
+            ]
+          },
+          {
+            id: 'sprechen', title: 'Sprechen (15 min)', type: 'open',
+            items: Array.from({ length: 15 }, (_, idx) => ({
+              kind: 'open',
+              q: `[Sprechen A2 #${idx + 1}] Sprechen Sie auf Deutsch über Alltag, Hobbys oder Verabredungen.`,
+              model: 'Ich lerne jeden Tag Deutsch und mache gern Sport. Wollen wir uns am Wochenende treffen?'
+            }))
+          }
+        ]
+      }
+    };
+
+    const STORE_KEY = 'cmd_center_75_v5';
     const AVATARS = ['🦊','🦉','🐱','🐼','🐻','🤖','🐸','🦁','🐨','🐧','🦄','🐙'];
     const starterCards = [
       { lang:'Deutsch', word:'der Tisch', mean:'Meja (maskulin)' },
@@ -490,10 +619,9 @@
     let activeLesson = null, activeLessonType = 'deutsch', activeMissionRef = null;
     let lessonCards = [], lqIdx = 0, lqFlipped = false, lqReverse = false;
 
-    // Exam State
     let curExamKey = null, curExamMode = 'strict', curExamSec = 0;
     let exSecLeft = 0, exTimerInt = null, exPaused = false;
-    let exAnswers = {}; // key: "secIdx-qIdx" -> value
+    let exAnswers = {};
 
     let pomoSec = 1500, pomoRun = null;
     let audioCtx = null, activeNodes = [], audioPlaying = false;
@@ -518,9 +646,7 @@
       const AC = window.AudioContext || window.webkitAudioContext;
       if (!audioCtx) audioCtx = new AC();
       if (audioCtx.state === 'suspended') audioCtx.resume();
-      const master = audioCtx.createGain();
-      master.gain.value = 0.14;
-      master.connect(audioCtx.destination);
+      const master = audioCtx.createGain(); master.gain.value = 0.14; master.connect(audioCtx.destination);
       activeNodes.push(master);
       if (mode === 'binaural') {
         const oscL = audioCtx.createOscillator(), oscR = audioCtx.createOscillator();
@@ -533,8 +659,7 @@
       } else {
         const bufSize = audioCtx.sampleRate * 2;
         const buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate);
-        const data = buf.getChannelData(0);
-        let last = 0;
+        const data = buf.getChannelData(0); let last = 0;
         for (let i = 0; i < bufSize; i++) { const w = Math.random()*2-1; data[i] = (last + 0.03*w)/1.03; last = data[i]; data[i] *= 3.2; }
         const src = audioCtx.createBufferSource(); src.buffer = buf; src.loop = true;
         const filter = audioCtx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = mode === 'rain' ? 950 : 380;
@@ -576,11 +701,10 @@
       stopFocusAudio();
     }
 
-    // EXAM SIMULATOR ENGINE
+    // EXAM ENGINE
     function startExam(key, mode) {
-      if (!window.EXAMS || !window.EXAMS[key]) return alert('Pastikan file exams.js sudah ada di repo!');
       curExamKey = key; curExamMode = mode; curExamSec = 0; exPaused = false; exAnswers = {};
-      const ex = window.EXAMS[key];
+      const ex = EXAM_BANK[key];
       exSecLeft = ex.durationMin * 60;
 
       document.getElementById('examLobby').classList.add('hidden');
@@ -626,7 +750,7 @@
     function speakExamAudio(text) {
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = window.EXAMS[curExamKey].lang;
+      u.lang = EXAM_BANK[curExamKey].lang;
       u.rate = 0.95;
       speechSynthesis.speak(u);
     }
@@ -637,7 +761,7 @@
     }
 
     function renderExamSection() {
-      const ex = window.EXAMS[curExamKey];
+      const ex = EXAM_BANK[curExamKey];
       document.getElementById('exSectionTabs').innerHTML = ex.sections.map((s, idx) => `
         <button onclick="curExamSec=${idx};renderExamSection()" class="p-2.5 rounded-xl text-xs font-bold border transition ${idx===curExamSec ? 'bg-amber-500 text-slate-950 border-amber-500' : 'bg-white dark:bg-cardbg border-slate-200 dark:border-borderdark text-slate-400'}">
           ${s.title}
@@ -672,11 +796,9 @@
     }
 
     function finishExam() {
-      clearInterval(exTimerInt);
-      speechSynthesis.cancel();
-      const ex = window.EXAMS[curExamKey];
-      let mcqTotal = 0, mcqCorrect = 0, openTotal = 0, openDone = 0;
-      let reviewHtml = '';
+      clearInterval(exTimerInt); speechSynthesis.cancel();
+      const ex = EXAM_BANK[curExamKey];
+      let mcqTotal = 0, mcqCorrect = 0, openTotal = 0, openDone = 0, reviewHtml = '';
 
       ex.sections.forEach((sec, sIdx) => {
         reviewHtml += `<div class="font-bold text-amber-500 pt-2">${sec.title}</div>`;
@@ -685,8 +807,8 @@
           const isOpen = sec.type === 'open' || item.kind === 'open';
           if (isOpen) {
             openTotal++;
-            if (val.length >= 10) openDone++;
-            reviewHtml += `<div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/60"><div><strong>Q${qIdx+1}:</strong> ${item.q}</div><div class="text-emerald-400 mt-1">Model Answer: ${item.model}</div></div>`;
+            if (val.length >= 8) openDone++;
+            reviewHtml += `<div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/60"><div><strong>Q${qIdx+1}:</strong> ${item.q}</div><div class="text-emerald-400 mt-1">Model: ${item.model}</div></div>`;
           } else {
             mcqTotal++;
             const ok = val === item.ans;
@@ -697,17 +819,12 @@
       });
 
       const pct = Math.round(((mcqCorrect + openDone * 0.7) / (mcqTotal + openTotal)) * 100);
-      let badgeText = '';
-      if (curExamKey === 'ielts') {
-        const band = Math.min(9.0, Math.max(4.0, Math.round((4 + (pct / 100) * 5) * 2) / 2));
-        badgeText = `Est. Band ${band.toFixed(1)}`;
-      } else {
-        badgeText = pct >= 60 ? `BESTANDEN (${pct}%)` : `BELUM LULUS (${pct}%)`;
-      }
+      const badgeText = curExamKey === 'ielts'
+        ? `Est. Band ${Math.min(9.0, Math.max(4.0, Math.round((4 + (pct / 100) * 5) * 2) / 2)).toFixed(1)}`
+        : (pct >= 60 ? `BESTANDEN (${pct}%)` : `BELUM LULUS (${pct}%)`);
 
-      db.examHistory.unshift({ date: new Date().toLocaleDateString(), name: ex.name, mode: curExamMode, result: badgeText, mcq: `${mcqCorrect}/${mcqTotal}` });
-      db.xp += 100;
-      persist(); renderAll();
+      db.examHistory.unshift({ date: new Date().toLocaleDateString(), name: ex.name, mode: curExamMode, result: badgeText });
+      db.xp += 100; persist(); renderAll();
 
       document.getElementById('examRunner').classList.add('hidden');
       document.getElementById('examResultBox').classList.remove('hidden');
@@ -715,7 +832,7 @@
       document.getElementById('exResSummary').innerHTML = `
         <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800"><div class="text-[11px] text-slate-400">Hasil Akhir</div><div class="font-bold text-emerald-400">${badgeText}</div></div>
         <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800"><div class="text-[11px] text-slate-400">MCQ Benar</div><div class="font-bold">${mcqCorrect} / ${mcqTotal}</div></div>
-        <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800"><div class="text-[11px] text-slate-400">Writing/Speaking Diisi</div><div class="font-bold">${openDone} / ${openTotal}</div></div>
+        <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800"><div class="text-[11px] text-slate-400">Writing/Speaking</div><div class="font-bold">${openDone} / ${openTotal}</div></div>
         <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800"><div class="text-[11px] text-slate-400">Bonus XP</div><div class="font-bold text-amber-500">+100 XP</div></div>
       `;
       document.getElementById('exResReview').innerHTML = reviewHtml;
@@ -723,7 +840,7 @@
     }
 
     function exitExam() {
-      if (confirm('Keluar dari simulasi ujian? Progress ujian saat ini tidak akan disimpan.')) {
+      if (confirm('Keluar dari simulasi ujian?')) {
         clearInterval(exTimerInt); speechSynthesis.cancel();
         document.getElementById('examRunner').classList.add('hidden');
         document.getElementById('examLobby').classList.remove('hidden');
@@ -755,8 +872,7 @@
       db.profile.day = Math.min(75, Math.max(1, parseInt(document.getElementById('pDay').value) || 1));
       db.profile.target = document.getElementById('pTarget').value.trim() || '7.0';
       db.profile.avatar = tempAvatar;
-      selDay = db.profile.day;
-      persist(); renderAll(); closeProfileModal(); showToast('Profile saved! ✓');
+      selDay = db.profile.day; persist(); renderAll(); closeProfileModal(); showToast('Profile saved! ✓');
     }
 
     function updateAvatarMood(streak) {
@@ -790,7 +906,7 @@
       if (id === 'calendar') renderCal();
     }
 
-    // DAILY QUEST MODAL (NOTEPAD + VOCAB FLASHCARDS)
+    // DAILY QUEST MODAL
     function switchLessonTab(tab) {
       ['notes','cards','quiz'].forEach(t => {
         document.getElementById('lpanel-' + t).classList.toggle('hidden', t !== tab);
@@ -815,13 +931,11 @@
       const list = db.lessonMastery[activeLesson.id] || [];
       const pos = list.indexOf(idx);
       if (pos >= 0) list.splice(pos, 1); else list.push(idx);
-      db.lessonMastery[activeLesson.id] = list;
-      persist(); renderLessonPoints();
+      db.lessonMastery[activeLesson.id] = list; persist(); renderLessonPoints();
     }
     function savePersonalLessonNote() {
       if (!activeLesson) return;
-      db.lessonNotes[activeLesson.id] = document.getElementById('lPersonalNote').value;
-      persist();
+      db.lessonNotes[activeLesson.id] = document.getElementById('lPersonalNote').value; persist();
     }
     function toggleLessonCardDir() {
       lqReverse = !lqReverse; lqFlipped = false;
@@ -842,8 +956,7 @@
     function speakLessonCard() {
       if (!lessonCards.length) return;
       const u = new SpeechSynthesisUtterance(lessonCards[lqIdx].front);
-      u.lang = activeLessonType === 'deutsch' ? 'de-DE' : 'en-GB';
-      speechSynthesis.speak(u);
+      u.lang = activeLessonType === 'deutsch' ? 'de-DE' : 'en-GB'; speechSynthesis.speak(u);
     }
     function addLessonCardToVocab() {
       if (!lessonCards.length) return;
@@ -867,8 +980,7 @@
 
       renderLessonPoints();
       lessonCards = (mod.cards && mod.cards.length) ? mod.cards : [{ front: mod.title, back: mod.summary }];
-      lqIdx = 0; lqFlipped = false;
-      renderLessonCard();
+      lqIdx = 0; lqFlipped = false; renderLessonCard();
 
       document.getElementById('lQuizBox').innerHTML = mod.quiz.map((q, qi) => `
         <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/60 space-y-2">
