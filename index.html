@@ -278,4 +278,627 @@
           <textarea id="noteBody" rows="3" placeholder="Write note..." class="w-full p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-sm"></textarea>
           <button onclick="saveNote()" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">Save Note</button>
         </div>
-        <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p
+        <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl p-5 space-y-3">
+          <div class="flex justify-between items-center">
+            <h2 class="font-bold">Saved Notes</h2>
+            <select id="noteFilter" onchange="renderNotes()" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-xs">
+              <option value="All">All</option>
+              <option value="Deutsch Grammar">Deutsch Grammar</option>
+              <option value="IELTS Writing">IELTS Writing</option>
+              <option value="Mistakes Log">Mistakes Log</option>
+            </select>
+          </div>
+          <div id="notesContainer" class="space-y-2"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- PROFILE & AVATAR MODAL -->
+  <div id="profileModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl max-w-md w-full p-5 space-y-4">
+      <div class="flex justify-between items-center">
+        <h2 class="text-lg font-bold">Profile & Study Buddy</h2>
+        <button onclick="closeProfileModal()" class="text-slate-400 hover:text-white text-xl font-bold px-2">×</button>
+      </div>
+      <div>
+        <label class="text-xs text-slate-400 block mb-2">Choose Your Avatar</label>
+        <div id="avatarPicker" class="grid grid-cols-6 gap-2"></div>
+      </div>
+      <div class="space-y-2.5">
+        <div>
+          <label class="text-xs text-slate-400">Your Name</label>
+          <input id="pName" type="text" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-borderdark text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="text-xs text-slate-400">Current Day (1–75)</label>
+            <input id="pDay" type="number" min="1" max="75" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-borderdark text-sm" />
+          </div>
+          <div>
+            <label class="text-xs text-slate-400">IELTS Target Band</label>
+            <input id="pTarget" type="text" class="w-full mt-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-borderdark text-sm" />
+          </div>
+        </div>
+      </div>
+      <button onclick="saveProfile()" class="w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm">Save Profile</button>
+    </div>
+  </div>
+
+  <!-- DAILY QUEST MODAL (NOTEPAD MATERI + VOCAB FLASHCARDS + QUIZ) -->
+  <div id="lessonModal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-cardbg border border-slate-200 dark:border-borderdark rounded-2xl max-w-xl w-full max-h-[90vh] overflow-y-auto p-5 space-y-4">
+      <div class="flex justify-between items-start gap-3">
+        <div>
+          <span id="lBadge" class="text-xs px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-500 font-bold">A1</span>
+          <h2 id="lTitle" class="text-lg font-bold mt-2">Lesson Title</h2>
+          <p id="lSummary" class="text-xs text-slate-400 mt-1"></p>
+        </div>
+        <button onclick="closeLesson()" class="text-slate-400 hover:text-white text-xl font-bold px-2">×</button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold">
+        <button onclick="switchLessonTab('notes')" id="ltab-notes" class="py-2 rounded-lg bg-amber-500 text-slate-950">📖 Materi Notepad</button>
+        <button onclick="switchLessonTab('cards')" id="ltab-cards" class="py-2 rounded-lg text-slate-400">🗂️ Vocab Cards</button>
+        <button onclick="switchLessonTab('quiz')" id="ltab-quiz" class="py-2 rounded-lg text-slate-400">⚡ Quiz & Media</button>
+      </div>
+
+      <!-- TAB 1: NOTEPAD MATERI -->
+      <div id="lpanel-notes" class="space-y-3">
+        <div class="rounded-xl bg-amber-50/90 dark:bg-slate-900 border border-amber-500/30 p-4 max-h-64 overflow-y-auto">
+          <pre id="lNotepadContent" class="whitespace-pre-wrap font-sans text-xs md:text-sm leading-relaxed text-slate-800 dark:text-slate-200"></pre>
+        </div>
+        <div class="space-y-1">
+          <label class="text-xs font-bold text-amber-500">✍️ Catatan Tambahanmu (Auto-save)</label>
+          <textarea id="lPersonalNote" rows="2" oninput="savePersonalLessonNote()" placeholder="Tulis catatan pribadimu di sini..." class="w-full p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-borderdark text-xs"></textarea>
+        </div>
+      </div>
+
+      <!-- TAB 2: VOCAB FLASHCARDS (KOSAKATA <-> ARTI) -->
+      <div id="lpanel-cards" class="hidden space-y-3 text-center">
+        <div class="flex flex-wrap justify-between items-center gap-2 text-xs">
+          <span id="lqCardCounter" class="text-slate-400 font-semibold">Vocab 1 / 1</span>
+          <div class="flex gap-1.5">
+            <button onclick="toggleLessonCardDir()" id="lqDirBtn" class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 font-semibold">⇄ Kosakata → Arti</button>
+            <button onclick="speakLessonCard()" class="px-2.5 py-1 rounded-lg bg-slate-200 dark:bg-slate-800 font-semibold">🔊</button>
+            <button onclick="addLessonCardToVocab()" class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-500 font-bold">+ Save</button>
+          </div>
+        </div>
+        <div onclick="flipLessonCard()" class="min-h-[150px] flex flex-col items-center justify-center p-6 rounded-2xl bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900 border border-amber-500/30 cursor-pointer select-none">
+          <div id="lqCardTag" class="text-[10px] uppercase tracking-wider font-bold text-amber-500 mb-2">Kosakata Baru</div>
+          <div id="lqCardText" class="text-xl md:text-2xl font-bold leading-snug"></div>
+          <div class="text-[11px] text-slate-400 mt-4">(Tap kartu untuk balik 🔄)</div>
+        </div>
+        <div class="flex justify-between items-center">
+          <button onclick="moveLessonCard(-1)" class="px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-bold">← Prev</button>
+          <button onclick="moveLessonCard(1)" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold">Next →</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: QUIZ & MEDIA -->
+      <div id="lpanel-quiz" class="hidden space-y-4">
+        <div class="flex flex-wrap gap-2">
+          <a id="lYt" href="#" target="_blank" class="flex-1 text-center px-3 py-2.5 rounded-xl bg-rose-600 text-white text-xs font-bold">▶ Watch on YouTube</a>
+          <a id="lWeb" href="#" target="_blank" class="flex-1 text-center px-3 py-2.5 rounded-xl bg-teal-600 text-white text-xs font-bold">🌐 Open Web Material</a>
+        </div>
+        <div id="lQuizBox" class="space-y-3 text-sm"></div>
+      </div>
+
+      <div class="flex justify-between items-center pt-3 border-t border-slate-200 dark:border-borderdark">
+        <button onclick="saveLessonToNotes()" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-xs font-semibold">+ Kirim ke Note Desk</button>
+        <button id="lCompleteBtn" onclick="completeLessonMission()" class="px-4 py-2 rounded-xl bg-emerald-600 text-white text-xs font-bold">✓ Complete Quest (+20 XP)</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="fixed top-4 right-4 z-50 hidden px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold shadow-lg"></div>
+
+  <script src="syllabus.js"></script>
+  <script src="exam.js"></script>
+  <script>
+    const STORE_KEY = 'cmd_center_75_v4';
+    const AVATARS = ['🦊','🦉','🐱','🐼','🐻','🤖','🐸','🦁','🐨','🐧','🦄','🐙'];
+    const starterCards = [
+      { lang:'Deutsch', word:'der Tisch', mean:'Meja (maskulin)' },
+      { lang:'Deutsch', word:'die Sprache', mean:'Bahasa (feminin)' },
+      { lang:'Deutsch', word:'das Buch', mean:'Buku (netral)' },
+      { lang:'IELTS', word:'mitigate', mean:'Mengurangi dampak buruk' },
+      { lang:'IELTS', word:'ubiquitous', mean:'Ada di mana-mana' }
+    ];
+
+    function buildCal() {
+      const c = {};
+      for (let d = 1; d <= 75; d++) {
+        c[d] = window.SYLLABUS ? window.SYLLABUS.getDayPlan(d) : [
+          { text:`Deutsch Day ${d}`, done:false, track:'d', desk:'deutsch' },
+          { text:`IELTS Day ${d}`, done:false, track:'i', desk:'ielts' }
+        ];
+      }
+      return c;
+    }
+
+    let db = JSON.parse(localStorage.getItem(STORE_KEY) || 'null') || {
+      dark: true, lowEnergy: false, xp: 0,
+      profile: { name:'Student', day:1, target:'7.0', avatar:'🦊' },
+      cal: buildCal(),
+      vocab: starterCards,
+      notes: [{ cat:'Deutsch Grammar', title:'Golden Rule', body:'Always memorize German nouns with der, die, or das.' }],
+      examHistory: [],
+      lessonNotes: {}
+    };
+    if (!db.examHistory) db.examHistory = [];
+    if (!db.lessonNotes) db.lessonNotes = {};
+
+    let selDay = db.profile.day || 1, cIdx = 0, flipped = false, vocabReverse = false;
+    let tempAvatar = db.profile.avatar || '🦊';
+    let activeLesson = null, activeLessonType = 'deutsch', activeMissionRef = null;
+    let lessonCards = [], lqIdx = 0, lqFlipped = false, lqReverse = false;
+
+    // Exam State
+    let examMode = 'strict', examSec = 3600, examTimer = null, examPaused = false;
+    let examActiveSec = 0, examAnswers = {};
+
+    // Pomodoro & Audio State
+    let pomoSec = 1500, pomoRun = null, audioCtx = null, activeNodes = [], audioPlaying = false;
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg; t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+    function persist() { localStorage.setItem(STORE_KEY, JSON.stringify(db)); }
+    function fmtTime(s) { return String(Math.floor(s/60)).padStart(2,'0') + ':' + String(s%60).padStart(2,'0'); }
+
+    // ================= EXAM SIMULATION ENGINE =================
+    function startExam(mode) {
+      if (!window.EXAM_BANK) return alert('Pastikan file exam.js sudah ada di repository!');
+      examMode = mode;
+      examSec = window.EXAM_BANK.durationSec;
+      examPaused = false;
+      examActiveSec = 0;
+      examAnswers = {};
+
+      document.getElementById('examLobby').classList.add('hidden');
+      document.getElementById('examResultBox').classList.add('hidden');
+      document.getElementById('examRunner').classList.remove('hidden');
+      document.getElementById('examPausedOverlay').classList.add('hidden');
+      document.getElementById('examQuestionsWrap').classList.remove('hidden');
+
+      const badge = document.getElementById('examModeBadge');
+      const pauseBtn = document.getElementById('examPauseBtn');
+      if (mode === 'strict') {
+        badge.textContent = '🔥 STRICT (NO PAUSE)';
+        badge.className = 'text-xs px-2.5 py-1 rounded-full bg-rose-500/15 text-rose-400 font-bold';
+        pauseBtn.classList.add('hidden');
+      } else {
+        badge.textContent = '☕ SANTUY (BISA PAUSE)';
+        badge.className = 'text-xs px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 font-bold';
+        pauseBtn.classList.remove('hidden');
+        pauseBtn.textContent = '⏸ Pause';
+      }
+
+      document.getElementById('examClock').textContent = fmtTime(examSec);
+      clearInterval(examTimer);
+      examTimer = setInterval(() => {
+        if (examPaused) return;
+        examSec--;
+        document.getElementById('examClock').textContent = fmtTime(examSec);
+        if (examSec <= 0) submitExam();
+      }, 1000);
+
+      renderExamSection();
+    }
+
+    function toggleExamPause() {
+      if (examMode === 'strict') return;
+      examPaused = !examPaused;
+      document.getElementById('examPauseBtn').textContent = examPaused ? '▶ Resume' : '⏸ Pause';
+      document.getElementById('examPausedOverlay').classList.toggle('hidden', !examPaused);
+      document.getElementById('examQuestionsWrap').classList.toggle('hidden', examPaused);
+    }
+
+    function playExamAudio(text) {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-GB';
+      u.rate = 0.95;
+      speechSynthesis.speak(u);
+    }
+
+    function selectExamAns(secIdx, qIdx, opt) {
+      examAnswers[`${secIdx}-${qIdx}`] = opt;
+      renderExamSection();
+    }
+
+    function renderExamSection() {
+      const secs = window.EXAM_BANK.sections;
+      document.getElementById('examSecTabs').innerHTML = secs.map((s, idx) => {
+        const answered = s.questions.filter((_, qi) => examAnswers[`${idx}-${qi}`]).length;
+        const active = idx === examActiveSec;
+        return `<button onclick="examActiveSec=${idx};renderExamSection()" class="py-2 px-2 rounded-xl border ${active ? 'bg-amber-500 text-slate-950 border-amber-500' : 'bg-slate-100 dark:bg-slate-800 border-transparent text-slate-400'}">${s.name} (${answered}/${s.questions.length})</button>`;
+      }).join('');
+
+      const cur = secs[examActiveSec];
+      document.getElementById('examQuestionsWrap').innerHTML = cur.questions.map((item, qi) => {
+        const picked = examAnswers[`${examActiveSec}-${qi}`];
+        const audioBtn = item.audio ? `<button type="button" onclick="playExamAudio('${item.audio.replace(/'/g,"\\'")}')" class="mb-2 px-3 py-1.5 rounded-lg bg-teal-600 text-white text-xs font-bold">🔊 Play Listening Audio</button>` : '';
+        return `
+          <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800/70 space-y-2">
+            ${audioBtn}
+            <div class="text-xs md:text-sm font-semibold">${qi + 1}. ${item.q}</div>
+            <div class="flex flex-wrap gap-2">
+              ${item.opts.map(o => {
+                const isSel = picked === o;
+                return `<button type="button" onclick="selectExamAns(${examActiveSec},${qi},'${o.replace(/'/g,"\\'")}')" class="px-3 py-1.5 rounded-lg text-xs font-medium border transition ${isSel ? 'bg-amber-500 text-slate-950 border-amber-500 font-bold' : 'bg-white dark:bg-cardbg border-slate-300 dark:border-borderdark'}">${o}</button>`;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function submitExam() {
+      clearInterval(examTimer); examTimer = null;
+      speechSynthesis.cancel();
+      const secs = window.EXAM_BANK.sections;
+      let totalCorrect = 0, totalQ = 0;
+      const breakdown = secs.map((s, si) => {
+        let ok = 0;
+        s.questions.forEach((q, qi) => {
+          totalQ++;
+          if (examAnswers[`${si}-${qi}`] === q.ans) { ok++; totalCorrect++; }
+        });
+        return { name: s.name.split(' ')[0], ok, total: s.questions.length };
+      });
+
+      const pct = totalCorrect / totalQ;
+      const band = (Math.round((4.0 + pct * 5.0) * 2) / 2).toFixed(1);
+
+      document.getElementById('examRunner').classList.add('hidden');
+      document.getElementById('examResultBox').classList.remove('hidden');
+      document.getElementById('examFinalScore').textContent = `${totalCorrect} / ${totalQ}`;
+      document.getElementById('examBandEst').textContent = `Estimated Band: ${band} · Mode: ${examMode.toUpperCase()}`;
+      document.getElementById('examBreakdown').innerHTML = breakdown.map(b =>
+        `<div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800"><div class="text-slate-400">${b.name}</div><div class="text-base font-bold text-amber-500">${b.ok}/${b.total}</div></div>`
+      ).join('');
+
+      db.examHistory.unshift({ date: new Date().toLocaleDateString(), mode: examMode, score: `${totalCorrect}/${totalQ}`, band });
+      db.xp += 50;
+      persist(); renderAll(); showToast('Simulasi selesai! +50 XP 🎉');
+    }
+
+    function resetExamToLobby() {
+      document.getElementById('examResultBox').classList.add('hidden');
+      document.getElementById('examLobby').classList.remove('hidden');
+    }
+
+    function renderExamHistory() {
+      const box = document.getElementById('examHistoryBox');
+      if (!db.examHistory.length) { box.innerHTML = ''; return; }
+      box.innerHTML = '<div class="font-bold text-slate-400 mb-1">Riwayat Simulasi:</div>' + db.examHistory.slice(0,5).map(h =>
+        `<div class="p-2 rounded-lg bg-slate-100 dark:bg-slate-800 flex justify-between"><span>${h.date} · ${h.mode.toUpperCase()}</span><strong>${h.score} (Band ${h.band})</strong></div>`
+      ).join('');
+    }
+
+    // ================= FOCUS AUDIO & POMODORO =================
+    function stopFocusAudio() {
+      activeNodes.forEach(n => { try { n.stop ? n.stop() : n.disconnect(); } catch(e){} });
+      activeNodes = []; audioPlaying = false;
+      document.getElementById('soundToggleBtn').textContent = 'Play';
+    }
+    function startFocusAudio() {
+      stopFocusAudio();
+      const mode = document.getElementById('soundSelect').value;
+      if (mode === 'none') return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!audioCtx) audioCtx = new AC();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const master = audioCtx.createGain(); master.gain.value = 0.14; master.connect(audioCtx.destination); activeNodes.push(master);
+      if (mode === 'binaural') {
+        const oscL = audioCtx.createOscillator(), oscR = audioCtx.createOscillator();
+        oscL.frequency.value = 200; oscR.frequency.value = 210;
+        oscL.connect(master); oscR.connect(master); oscL.start(); oscR.start(); activeNodes.push(oscL, oscR);
+      } else {
+        const bufSize = audioCtx.sampleRate * 2, buf = audioCtx.createBuffer(1, bufSize, audioCtx.sampleRate), data = buf.getChannelData(0);
+        let last = 0;
+        for (let i = 0; i < bufSize; i++) { const w = Math.random()*2-1; data[i] = (last + 0.03*w)/1.03; last = data[i]; data[i] *= 3.2; }
+        const src = audioCtx.createBufferSource(); src.buffer = buf; src.loop = true;
+        const f = audioCtx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = mode === 'rain' ? 950 : 380;
+        src.connect(f).connect(master); src.start(); activeNodes.push(src);
+      }
+      audioPlaying = true; document.getElementById('soundToggleBtn').textContent = 'Mute';
+    }
+    function changeSound() { if (audioPlaying || pomoRun) startFocusAudio(); }
+    function toggleAudioManual() {
+      if (audioPlaying) stopFocusAudio();
+      else { if (document.getElementById('soundSelect').value === 'none') document.getElementById('soundSelect').value = 'binaural'; startFocusAudio(); }
+    }
+    function togglePomodoro() {
+      const btn = document.getElementById('pomoMainBtn');
+      if (pomoRun) { clearInterval(pomoRun); pomoRun = null; btn.textContent = '▶ Resume'; btn.className = 'px-3 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-semibold'; stopFocusAudio(); return; }
+      if (document.getElementById('soundSelect').value !== 'none') startFocusAudio();
+      btn.textContent = '⏸ Pause'; btn.className = 'px-3 py-1.5 rounded-xl bg-rose-600 text-white font-semibold';
+      pomoRun = setInterval(() => {
+        pomoSec--; document.getElementById('pomoClock').textContent = fmtTime(pomoSec);
+        if (pomoSec <= 0) { restartPomodoro(); db.xp += 30; persist(); renderAll(); showToast('Pomodoro done! +30 XP 🎉'); }
+      }, 1000);
+    }
+    function restartPomodoro() {
+      clearInterval(pomoRun); pomoRun = null; pomoSec = 1500;
+      document.getElementById('pomoClock').textContent = '25:00';
+      const btn = document.getElementById('pomoMainBtn'); btn.textContent = '▶ Start'; btn.className = 'px-3 py-1.5 rounded-xl bg-emerald-600 text-white font-semibold';
+      stopFocusAudio();
+    }
+
+    // ================= PROFILE & NAV =================
+    function openProfileModal() {
+      tempAvatar = db.profile.avatar || '🦊';
+      document.getElementById('pName').value = db.profile.name;
+      document.getElementById('pDay').value = db.profile.day;
+      document.getElementById('pTarget').value = db.profile.target;
+      document.getElementById('avatarPicker').innerHTML = AVATARS.map(a =>
+        `<button type="button" onclick="tempAvatar='${a}';openProfileModal()" class="text-2xl p-2 rounded-xl bg-slate-100 dark:bg-slate-800 ${a===tempAvatar ? 'ring-2 ring-amber-500 bg-amber-500/20' : ''}">${a}</button>`
+      ).join('');
+      document.getElementById('profileModal').classList.remove('hidden');
+    }
+    function closeProfileModal() { document.getElementById('profileModal').classList.add('hidden'); }
+    function saveProfile() {
+      db.profile.name = document.getElementById('pName').value.trim() || 'Student';
+      db.profile.day = Math.min(75, Math.max(1, parseInt(document.getElementById('pDay').value) || 1));
+      db.profile.target = document.getElementById('pTarget').value.trim() || '7.0';
+      db.profile.avatar = tempAvatar; selDay = db.profile.day;
+      persist(); renderAll(); closeProfileModal(); showToast('Profile saved! ✓');
+    }
+
+    function updateAvatarMood(streak) {
+      const todayTasks = db.cal[db.profile.day] || [], doneCount = todayTasks.filter(t => t.done).length;
+      const allDone = todayTasks.length > 0 && doneCount === todayTasks.length;
+      let badge = '💢', ring = 'ring-rose-500', moodTxt = 'Mad! Study Day ' + db.profile.day + '!', moodColor = 'text-rose-400';
+      if (allDone) { badge = '🌟'; ring = 'ring-emerald-500'; moodTxt = 'Super proud! Streak ' + streak + 'd'; moodColor = 'text-emerald-400'; }
+      else if (doneCount > 0) { badge = '😊'; ring = 'ring-amber-500'; moodTxt = 'Happy! Keep going!'; moodColor = 'text-amber-400'; }
+      ['deskAvatarEmoji','mobAvatarEmoji'].forEach(id => document.getElementById(id).textContent = db.profile.avatar);
+      ['deskMoodBadge','mobMoodBadge'].forEach(id => document.getElementById(id).textContent = badge);
+      ['deskAvatarWrap','mobAvatarWrap'].forEach(id => { const el = document.getElementById(id); el.classList.remove('ring-rose-500','ring-amber-500','ring-emerald-500'); el.classList.add(ring); });
+      document.getElementById('deskProfileName').textContent = db.profile.name;
+      const dMood = document.getElementById('deskMoodText'); dMood.textContent = moodTxt; dMood.className = 'text-[11px] font-semibold truncate ' + moodColor;
+      document.getElementById('headerMoodLine').textContent = `${db.profile.name} · Day ${db.profile.day} · ${moodTxt}`;
+      document.getElementById('streakStatus').textContent = doneCount > 0 ? 'Avatar is happy today!' : 'Avatar is mad — check 1 task!';
+    }
+
+    function switchDesk(id) {
+      document.querySelectorAll('.desk').forEach(d => d.classList.add('hidden'));
+      document.getElementById('desk-' + id).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        const active = b.dataset.nav === id;
+        b.className = 'nav-btn px-2.5 py-2 rounded-xl text-left text-xs md:text-sm shrink-0 ' + (active ? 'font-semibold bg-amber-500/15 text-amber-500' : 'font-medium');
+      });
+      const names = { front:'Front Desk', exam:'Simulasi Ujian (60 Soal)', deutsch:'Deutsch Desk', ielts:'IELTS Desk', calendar:'75-Day Calendar', vocab:'Vocab Desk', notes:'Note Desk' };
+      document.getElementById('deskTitle').textContent = names[id];
+      if (id === 'calendar') renderCal();
+    }
+
+    // ================= DAILY QUEST MODAL =================
+    function switchLessonTab(tab) {
+      ['notes','cards','quiz'].forEach(t => {
+        document.getElementById('lpanel-' + t).classList.toggle('hidden', t !== tab);
+        document.getElementById('ltab-' + t).className = 'py-2 rounded-lg ' + (t === tab ? 'bg-amber-500 text-slate-950' : 'text-slate-400');
+      });
+    }
+    function savePersonalLessonNote() {
+      if (!activeLesson) return;
+      db.lessonNotes[activeLesson.id] = document.getElementById('lPersonalNote').value;
+      persist();
+    }
+    function toggleLessonCardDir() {
+      lqReverse = !lqReverse; lqFlipped = false;
+      document.getElementById('lqDirBtn').textContent = lqReverse ? '⇄ Arti → Kosakata' : '⇄ Kosakata → Arti';
+      renderLessonCard();
+    }
+    function renderLessonCard() {
+      if (!lessonCards.length) return;
+      lqIdx = (lqIdx + lessonCards.length) % lessonCards.length;
+      const c = lessonCards[lqIdx];
+      const showMeaning = lqReverse ? !lqFlipped : lqFlipped;
+      document.getElementById('lqCardCounter').textContent = `Vocab ${lqIdx + 1} / ${lessonCards.length}`;
+      document.getElementById('lqCardTag').textContent = showMeaning ? 'Arti (Bahasa Indonesia)' : 'Kosakata Baru';
+      document.getElementById('lqCardText').textContent = showMeaning ? c.back : c.front;
+    }
+    function flipLessonCard() { lqFlipped = !lqFlipped; renderLessonCard(); }
+    function moveLessonCard(step) { lqFlipped = false; lqIdx += step; renderLessonCard(); }
+    function speakLessonCard() {
+      if (!lessonCards.length) return;
+      const u = new SpeechSynthesisUtterance(lessonCards[lqIdx].front);
+      u.lang = activeLessonType === 'deutsch' ? 'de-DE' : 'en-GB';
+      speechSynthesis.speak(u);
+    }
+    function addLessonCardToVocab() {
+      if (!lessonCards.length) return;
+      const c = lessonCards[lqIdx];
+      db.vocab.unshift({ lang: activeLessonType === 'deutsch' ? 'Deutsch' : 'IELTS', word: c.front, mean: c.back });
+      persist(); renderVocab(); showToast('Kosakata ditambahkan ke Vocab Desk!');
+    }
+
+    function openLesson(type, id, day = null, taskIdx = null) {
+      if (!window.SYLLABUS) return alert('Pastikan syllabus.js ada di repository.');
+      const mod = window.SYLLABUS.getLesson(type, id);
+      activeLesson = mod; activeLessonType = type;
+      activeMissionRef = (day !== null && taskIdx !== null) ? { day, taskIdx } : null;
+
+      document.getElementById('lBadge').textContent = `${type.toUpperCase()} · ${mod.level}`;
+      document.getElementById('lTitle').textContent = mod.title;
+      document.getElementById('lSummary').textContent = mod.summary;
+      document.getElementById('lNotepadContent').textContent = mod.notepad || mod.summary;
+      document.getElementById('lPersonalNote').value = db.lessonNotes[mod.id] || '';
+      document.getElementById('lYt').href = mod.yt;
+      document.getElementById('lWeb').href = mod.web;
+
+      lessonCards = mod.cards || [];
+      lqIdx = 0; lqFlipped = false;
+      renderLessonCard();
+
+      document.getElementById('lQuizBox').innerHTML = mod.quiz.map((q, qi) => `
+        <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/60 space-y-2">
+          <div class="font-semibold text-xs">Q${qi+1}: ${q.q}</div>
+          <div class="flex flex-wrap gap-1.5">
+            ${q.opts.map(o => `<button onclick="checkLessonQ(this, '${o.replace(/'/g,"\\'")}', '${q.ans.replace(/'/g,"\\'")}')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-cardbg border border-slate-300 dark:border-borderdark text-xs">${o}</button>`).join('')}
+          </div>
+          <div class="q-msg text-xs font-semibold"></div>
+        </div>
+      `).join('');
+
+      document.getElementById('lCompleteBtn').classList.toggle('hidden', !activeMissionRef);
+      switchLessonTab('notes');
+      document.getElementById('lessonModal').classList.remove('hidden');
+    }
+    function checkLessonQ(btn, chosen, ans) {
+      const msg = btn.parentElement.nextElementSibling;
+      msg.textContent = chosen === ans ? '✓ Correct!' : '✗ Try again.';
+      msg.className = 'q-msg text-xs font-semibold ' + (chosen === ans ? 'text-emerald-400' : 'text-rose-400');
+    }
+    function completeLessonMission() {
+      if (activeMissionRef) {
+        const t = db.cal[activeMissionRef.day][activeMissionRef.taskIdx];
+        if (!t.done) { t.done = true; db.xp += 20; persist(); renderAll(); showToast('Quest complete! +20 XP'); }
+      }
+      closeLesson();
+    }
+    function saveLessonToNotes() {
+      if (!activeLesson) return;
+      const personal = db.lessonNotes[activeLesson.id] ? `\n\nCatatan Pribadi:\n${db.lessonNotes[activeLesson.id]}` : '';
+      db.notes.unshift({ cat: activeLessonType === 'deutsch' ? 'Deutsch Grammar' : 'IELTS Writing', title: activeLesson.title, body: (activeLesson.notepad || '') + personal });
+      persist(); renderNotes(); showToast('Tersimpan di Note Desk! 📝');
+    }
+    function closeLesson() { document.getElementById('lessonModal').classList.add('hidden'); }
+
+    // ================= GENERAL RENDER =================
+    function toggleTheme() { db.dark = !db.dark; document.documentElement.classList.toggle('dark', db.dark); persist(); }
+    function toggleLowEnergy() { db.lowEnergy = !db.lowEnergy; persist(); renderAll(); }
+    function toggleTask(day, idx) { const t = db.cal[day][idx]; t.done = !t.done; db.xp = Math.max(0, db.xp + (t.done ? 15 : -15)); persist(); renderAll(); }
+    function launchTask(day, idx) { const t = db.cal[day][idx]; if (t.lessonType && t.lessonId) openLesson(t.lessonType, t.lessonId, day, idx); else switchDesk(t.desk || 'vocab'); }
+
+    function renderAll() {
+      document.documentElement.classList.toggle('dark', db.dark);
+      document.getElementById('xpBadge').textContent = db.xp + ' XP';
+      document.getElementById('energyBtn').textContent = 'Low-Energy: ' + (db.lowEnergy ? 'ON (15m)' : 'OFF');
+      document.getElementById('modePill').textContent = db.lowEnergy ? 'Low-Energy (15m)' : 'Standard';
+      document.getElementById('targetSpan').textContent = db.profile.target;
+      document.getElementById('missionTitle').textContent = `Day ${db.profile.day} Mission`;
+
+      let streak = 0, dAll = 0, dOk = 0, iAll = 0, iOk = 0;
+      for (let d = 1; d <= 75; d++) {
+        const list = db.cal[d] || [];
+        if (list.some(x => x.done)) streak++;
+        list.forEach(x => { if (x.track==='d'){dAll++;if(x.done)dOk++;} if (x.track==='i'){iAll++;if(x.done)iOk++;} });
+      }
+      document.getElementById('streakVal').textContent = streak + (streak === 1 ? ' Day' : ' Days');
+      const dPct = dAll ? Math.round((dOk/dAll)*100) : 0, iPct = iAll ? Math.round((iOk/iAll)*100) : 0;
+      document.getElementById('dPct').textContent = dPct + '%'; document.getElementById('dBar').style.width = dPct + '%';
+      document.getElementById('iPct').textContent = iPct + '%'; document.getElementById('iBar').style.width = iPct + '%';
+      updateAvatarMood(streak);
+
+      const tasks = db.cal[db.profile.day] || [], shown = db.lowEnergy ? tasks.slice(0, 1) : tasks;
+      document.getElementById('missionList').innerHTML = shown.map((t, i) => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/70">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${db.profile.day},${i})" />
+            <span class="${t.done ? 'line-through text-slate-400' : ''}">${t.text}</span>
+          </label>
+          <button onclick="launchTask(${db.profile.day},${i})" class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-500 text-xs font-bold shrink-0">Open Quest →</button>
+        </div>
+      `).join('');
+
+      const hm = document.getElementById('heatmapGrid'); hm.innerHTML = '';
+      for (let d = 1; d <= 75; d++) {
+        const list = db.cal[d] || [], ok = list.filter(x => x.done).length;
+        let bg = 'bg-slate-200 dark:bg-slate-800 text-slate-500';
+        if (ok > 0 && ok === list.length) bg = 'bg-emerald-500 text-slate-950 font-bold';
+        else if (ok > 0) bg = 'bg-amber-500 text-slate-950 font-bold';
+        const cell = document.createElement('button'); cell.className = `h-7 rounded text-[10px] ${bg}`; cell.textContent = d;
+        cell.onclick = () => { selDay = d; switchDesk('calendar'); }; hm.appendChild(cell);
+      }
+
+      if (window.SYLLABUS) {
+        document.getElementById('deutschSyllabusList').innerHTML = window.SYLLABUS.deutschModules.map(m =>
+          `<button onclick="openLesson('deutsch','${m.id}')" class="text-left p-3 rounded-xl bg-slate-100 dark:bg-slate-800/70 hover:ring-2 hover:ring-amber-500"><span class="text-[10px] font-bold text-amber-500">${m.level}</span><div class="font-semibold">${m.title}</div><div class="text-xs text-slate-400 mt-0.5">${m.summary}</div></button>`
+        ).join('');
+        document.getElementById('ieltsSyllabusList').innerHTML = window.SYLLABUS.ieltsModules.map(m =>
+          `<button onclick="openLesson('ielts','${m.id}')" class="text-left p-3 rounded-xl bg-slate-100 dark:bg-slate-800/70 hover:ring-2 hover:ring-teal-500"><span class="text-[10px] font-bold text-teal-400">${m.level}</span><div class="font-semibold">${m.title}</div><div class="text-xs text-slate-400 mt-0.5">${m.summary}</div></button>`
+        ).join('');
+      }
+      renderExamHistory(); renderVocab(); renderNotes(); renderCal();
+    }
+
+    function countWords() { const t = document.getElementById('essayBox').value.trim(); document.getElementById('wordStat').textContent = `Words: ${t ? t.split(/\s+/).length : 0} (Target: 250+)`; }
+    function copyEssayAI() { navigator.clipboard.writeText(`Grade my IELTS Task 2 essay:\n\n${document.getElementById('essayBox').value.trim()}`); showToast('Copied for AI Grading!'); }
+
+    function renderCal() {
+      const grid = document.getElementById('calButtons'); grid.innerHTML = '';
+      for (let d = 1; d <= 75; d++) {
+        const list = db.cal[d] || [], ok = list.filter(x => x.done).length;
+        let cls = 'bg-slate-100 dark:bg-slate-800';
+        if (ok > 0 && ok === list.length) cls = 'bg-emerald-500/20 text-emerald-400 border-emerald-500';
+        else if (ok > 0) cls = 'bg-amber-500/20 text-amber-400 border-amber-500';
+        const b = document.createElement('button'); b.className = `p-2 rounded-xl border border-slate-300 dark:border-borderdark text-xs font-bold ${cls} ${d===selDay ? 'ring-2 ring-amber-500' : ''}`;
+        b.textContent = 'D' + d; b.onclick = () => { selDay = d; renderCal(); }; grid.appendChild(b);
+      }
+      document.getElementById('calDayHeading').textContent = `Day ${selDay} Tasks`;
+      document.getElementById('calDayTasks').innerHTML = (db.cal[selDay]||[]).map((t, i) => `
+        <div class="flex items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/60">
+          <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleTask(${selDay},${i})" /><span class="${t.done ? 'line-through text-slate-400' : ''}">${t.text}</span></label>
+          <button onclick="launchTask(${selDay},${i})" class="text-xs text-amber-500 font-bold shrink-0">Open →</button>
+        </div>
+      `).join('');
+    }
+    function addCalTask() { const inp = document.getElementById('customTaskIn'); if (!inp.value.trim()) return; db.cal[selDay].push({ text: inp.value.trim(), done:false, track:'d', desk:'notes' }); inp.value = ''; persist(); renderAll(); }
+
+    function toggleVocabDirection() {
+      vocabReverse = !vocabReverse; flipped = false;
+      document.getElementById('vocabDirBtn').textContent = vocabReverse ? '⇄ Arti → Word' : '⇄ Word → Arti';
+      renderVocab();
+    }
+    function renderVocab() {
+      if (!db.vocab.length) return;
+      cIdx = (cIdx + db.vocab.length) % db.vocab.length;
+      const c = db.vocab[cIdx];
+      document.getElementById('cardLang').textContent = c.lang;
+      document.getElementById('cardFront').textContent = vocabReverse ? c.mean : c.word;
+      document.getElementById('cardBack').textContent = vocabReverse ? c.word : c.mean;
+      document.getElementById('cardBack').classList.toggle('hidden', !flipped);
+      document.getElementById('cardCounter').textContent = `${cIdx+1} / ${db.vocab.length}`;
+      document.getElementById('vocabDeckList').innerHTML = db.vocab.map((v, i) => `
+        <div class="flex justify-between items-center p-2 rounded-xl bg-slate-100 dark:bg-slate-800/60">
+          <div><span class="text-xs font-bold text-amber-500">[${v.lang}]</span> <strong>${v.word}</strong> — <span class="text-slate-400 text-xs">${v.mean}</span></div>
+          <button onclick="db.vocab.splice(${i},1);persist();renderVocab()" class="text-xs text-rose-400 px-2">×</button>
+        </div>
+      `).join('');
+    }
+    function flipCard() { flipped = !flipped; renderVocab(); }
+    function moveCard(step) { flipped = false; cIdx += step; renderVocab(); }
+    function speakWord() { const c = db.vocab[cIdx]; const u = new SpeechSynthesisUtterance(c.word); u.lang = c.lang === 'Deutsch' ? 'de-DE' : 'en-GB'; speechSynthesis.speak(u); }
+    function addCard() {
+      const lang = document.getElementById('newVLang').value, word = document.getElementById('newVWord').value.trim(), mean = document.getElementById('newVMean').value.trim();
+      if (!word || !mean) return;
+      db.vocab.unshift({ lang, word, mean }); document.getElementById('newVWord').value = ''; document.getElementById('newVMean').value = '';
+      cIdx = 0; flipped = false; persist(); renderVocab(); showToast('Vocab saved!');
+    }
+
+    function saveNote() {
+      const cat = document.getElementById('noteCat').value, title = document.getElementById('noteTitle').value.trim(), body = document.getElementById('noteBody').value.trim();
+      if (!title || !body) return;
+      db.notes.unshift({ cat, title, body }); document.getElementById('noteTitle').value = ''; document.getElementById('noteBody').value = '';
+      persist(); renderNotes(); showToast('Note saved!');
+    }
+    function renderNotes() {
+      const f = document.getElementById('noteFilter').value;
+      document.getElementById('notesContainer').innerHTML = db.notes.filter(n => f === 'All' || n.cat === f).map(n =>
+        `<div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800/70"><div class="flex justify-between text-xs mb-1"><strong>${n.title}</strong><span class="text-amber-500">${n.cat}</span></div><p class="text-xs text-slate-300 whitespace-pre-wrap">${n.body}</p></div>`
+      ).join('');
+    }
+
+    function exportData() { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'})); a.download = 'study-hub-backup.json'; a.click(); }
+    function importData(e) { const f = e.target.files[0]; if (!f) return; const r = new FileReader(); r.onload = ev => { try { db = JSON.parse(ev.target.result); persist(); renderAll(); showToast('Backup restored!'); } catch { alert('Invalid JSON'); } }; r.readAsText(f); }
+
+    renderAll();
+  </script>
+</body>
+</html>
